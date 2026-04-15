@@ -1,0 +1,54 @@
+﻿@using ControlViewModel.Proyectos.proyectos
+@model ModeloMetaProduccion
+
+    <form role="form" id="frmMetaProduccion">
+        <input type="hidden" name="IdProyecto" id="IdProyecto" value="@Model.IdProyecto" />
+        <input type="hidden" name="Id" id="Id" value="@Model.Id" />
+        <input type="hidden" name="TipoObjetoNombre" id="TipoObjetoNombre" value="" />
+
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" name="Nombre" id="Nombre" value="@Model.Nombre" class="form-control" />
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Inicio</label>
+                    <input type="text" name="Inicio" id="Inicio" value="@Model.Inicio.ToString("dd/MM/yyyy")" class="form-control dtpick-date" />
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Fin</label>
+                    <input type="text" name="Fin" id="Fin" value="@Model.Fin.ToString("dd/MM/yyyy")" class="form-control dtpick-date" />
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Tipo entregable</label>
+                    <select name="TipoObjeto" id="TipoObjeto" class="form-control">
+                        <option value="0" @(Model.TipoObjeto==0?"selected":"" )>Caja</option>
+                        <option value="1" @(Model.TipoObjeto==1?"selected":"" )>Expediente</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Cantidad</label>
+                    <input type="number" name="Cantidad" id="Cantidad" value="@Model.Cantidad" class="form-control" />
+                </div>
+            </div>
+
+
+        </div>
+
+</form>
+

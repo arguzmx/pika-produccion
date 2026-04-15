@@ -1,0 +1,77 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<TurnoHorarioLaboral>
+@{
+    ViewBag.Title = "HorariosProyecto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("~/Areas/Proyectos/Views/proyectos/MenuProyectos.cshtml")
+<br />
+<div>
+    <p>
+        @Html.ActionLink("Crear Nuevo", "CreateHorario", new { IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto }, new { id = "create_link", name = "create_link" })
+    </p>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Horario</th>
+                <th>Sitio</th>
+                <th>Default</th>
+                <th>Días</th>
+                <th>Turno</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (TurnoHorarioLaboral turno in Model)
+            {
+                <tr>
+                    <td>@turno.HorarioLaboral.Nombre</td>
+                    <td>
+                        @if (turno.HorarioLaboral.SitioLaboral != null)
+                        {
+                            @turno.HorarioLaboral.SitioLaboral.Nombre
+                        }
+                    </td>
+                    <td></td>
+                    <td>
+                        @foreach (DiaHorarioLaboral dia in turno.DiaHorarioLaboral)
+                        {
+                            switch (dia.Dia)
+                            {
+                                case (short)DayOfWeek.Sunday:
+                                    <p>Domingo @dia.HoraInicio.ToShortTimeString() - @dia.HoraFinal.ToShortTimeString() &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                                    break;
+                                case (short)DayOfWeek.Monday:
+                                    <p>Lunes @dia.HoraInicio.ToShortTimeString() - @dia.HoraFinal.ToShortTimeString() &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                                    break;
+                                case (short)DayOfWeek.Tuesday:
+                                    <p>Martes @dia.HoraInicio.ToShortTimeString() - @dia.HoraFinal.ToShortTimeString() &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                                    break;
+                                case (short)DayOfWeek.Wednesday:
+                                    <p>Miércoles @dia.HoraInicio.ToShortTimeString() - @dia.HoraFinal.ToShortTimeString() &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                                    break;
+                                case (short)DayOfWeek.Thursday:
+                                    <p>Jueves @dia.HoraInicio.ToShortTimeString() - @dia.HoraFinal.ToShortTimeString() &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                                    break;
+                                case (short)DayOfWeek.Friday:
+                                    <p>Viernes @dia.HoraInicio.ToShortTimeString() - @dia.HoraFinal.ToShortTimeString() &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                                    break;
+                                case (short)DayOfWeek.Saturday:
+                                    <p>Sábado @dia.HoraInicio.ToShortTimeString() - @dia.HoraFinal.ToShortTimeString() &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                                    break;
+                            }
+                        }
+                    </td>
+                    <td>@turno.Nombre</td>
+                    <td>
+                        @Html.ActionLink("Modificar", "EditHorario", new { IdHorarioLaboral = turno.HorarioLaboral.IdHorarioLaboral, IdTurnoHorarioLaboral = turno.IdTurnoHorarioLaboral }, new { id = "edit_link", name = "edit_link" }) |
+                        @Html.ActionLink("Remover", "DeleteHorario", new { IdTurnoHorarioLaboral = turno.IdTurnoHorarioLaboral }, new { id = "remove_link", name = "remove_link" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

@@ -1,0 +1,102 @@
+﻿@using ControlViewModel.Operacion.Lotes
+@using ControlViewModel.Comunes
+@using ControlDefiniciones.enums
+@model PaginaResultados<CajaTableRow>
+@{
+
+    List<int> PageSizes = new List<int>() { 5, 10, 25, 50, 100 };
+
+}
+
+<div id="tablaCajas">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-lg-12">
+            <div class="table-container">
+                <table class="table table-striped table-responsive">
+                    <thead id="tableheader" onmouseout="cursorNormal(this)" onmousemove="cursorFinger(this)">
+                        <tr>
+                            <th>
+                                <div class="checkbox  c-checkbox">
+                                    <label>
+                                        <input type="checkbox" name="rowidtoggle" onclick="TablaCajas.ToggleSelection()">
+                                        <span class="fa fa-times"></span>
+                                    </label>
+                                </div>
+                            </th>
+                            <th onclick='TablaCajas.sortcolumn("CodigoInterno")' style='@Html.VisibleColumn("CodigoInterno", Model.Columnas)'>
+                                @Html.Raw(@Html.SortedTableHeader("CodigoInterno", "Código interno", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Resultados)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="checkbox c-checkbox">
+                                        <label>
+                                            <input type="checkbox" class="select-rowid" id="asset-@item.IdCaja">
+                                            <span class="fa fa-times"></span>
+                                        </label>
+                                    </div>
+                                </td>
+                                <td style='@Html.VisibleColumn("CodigoInterno", Model.Columnas)'>
+                                    @Html.DisplayFor(modelItem => item.CodigoInterno)
+                                    @if (item.Filtered) {
+                                        <span class="text-info"><i class="fa fa-filter"></i></span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 col-sm-12 col-md-12">
+            <hr />
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 text-gray-darker text-bold" style="padding-top:6px;">
+            <span id="conteoregistros">@Model.ConteoTotal.ToString() Registros</span>
+        </div>
+        <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="col-lg-6 col-md-6 col-sm-6 pull-left" style="padding-top:6px;">
+                <label>Mostrar</label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 pull-right">
+                <select name="tamanopagina" id="tamanopagina" class="form-control" onchange="TablaCajas.ChangePageSize()">
+                    @foreach (int ps in PageSizes)
+                    {
+                        string s = Model.TamanoPagina == ps ? "selected" : "";
+                        <option @s value="@ps">@ps</option>
+                    }
+                </select>
+            </div>
+
+        </div>
+        <div class="col-lg-4  col-md-12 col-sm-12">
+            <table class="pull-right">
+                <tr>
+                    <td>
+                        <span class="text-gray-darker text-bold">Página&nbsp;&nbsp;</span>
+                    </td>
+                    <td>
+                        <select name="paginas" id="paginas" class="form-control" onchange="TablaCajas.ChangePageIndex()">
+                            @for (int i = 1; i <= Model.Paginas; i++)
+                            {
+
+                                string s = Model.PaginaActual == i ? "selected" : "";
+                                <option @s value="@i">@i.ToString()</option>
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        <span class="text-bold text-gray-darker">&nbsp;&nbsp;/&nbsp;&nbsp;@Model.Paginas</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,193 @@
+﻿@using ControlViewModel.Proyectos.Admin
+@using DBModelSQL.DataModel
+@model ModeloVisorPermisos
+@{
+    List<string> GruposModulos = new List<string>();
+    foreach (var item in Model.Modulos.OrderBy(x => x.Texto))
+    {
+
+        if (item.Id.EndsWith("|"))
+        {
+            GruposModulos.Add(item.Id);
+        }
+    }
+
+    string IdRol = Model.Roles[0].Id;
+    string SecGroup = "";
+}
+
+
+<div role="tabpanel">
+    <!-- Nav tabs-->
+    <ul role="tablist" class="nav nav-tabs" id="permtab">
+        @{
+
+            int idx = 0;
+            foreach (string IdModulo in GruposModulos)
+            {
+                var grupo = Model.Modulos.Where(x => x.Id == IdModulo).First();
+                string TabId = "Tab-" + grupo.Id.Split('|')[0];
+                string TabActivo = "";
+                if (idx == 0)
+                {
+                    SecGroup = "#" + TabId;
+                    TabActivo = "active";
+                    idx++;
+                }
+                <li role="presentation" class="@TabActivo">
+                    <a href="#@TabId" aria-controls="@TabId" role="tab" data-toggle="tab">@grupo.Texto</a>
+                </li>
+            }
+
+        }
+    </ul>
+    <!-- Tab panes-->
+    <div class="tab-content">
+        @{ int idxt = 0;
+
+        }
+        @foreach (string IdModulo in GruposModulos)
+        {
+            var grupo = Model.Modulos.Where(x => x.Id == IdModulo).First();
+            string TabId = "Tab-" + grupo.Id.Split('|')[0];
+            string TabActivo = "";
+            if (idxt == 0)
+            {
+                TabActivo = "active";
+                idxt++;
+            }
+            <div id="@TabId" role="tabpanel" class="tab-pane @TabActivo">
+
+                <table class="table table-bordered table-striped" id="tablaseguridad">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Módulo</th>
+                            <th class="text-center">Leer</th>
+                            <th class="text-center">Modificar</th>
+                            <th class="text-center">Eliminar</th>
+                            @*<th class="text-center">Administrar</th>*@
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Modulos.Where(x => x.Id.EndsWith("|" + IdModulo.Split('|')[0])).OrderBy(x => x.Texto).ToList())
+                        {
+                            string ItemId = item.Id.Split('|')[0];
+                            string ItemIdR = ItemId + "|R";
+                            string ItemIdW = ItemId + "|W";
+                            string ItemIdD = ItemId + "|D";
+                            string ItemIdA = ItemId + "|A";
+
+                            PermisoModulo p = Model.Permisos.Where(x => x.IdModuloSistema == ItemId && x.IdRol == IdRol).Take(1).SingleOrDefault();
+                            if (p == null)
+                            {
+                                p = new PermisoModulo() { Lectura = false, Escritura = false, Eliminacion = false, Administrar = false };
+                            }
+
+                            <tr>
+                                <td><span class="text-bold text-dark">@item.Texto</span> </td>
+                                <td class="text-center">
+                                    <div class="checkbox c-checkbox">
+                                        <label>
+                                            <input type="checkbox" name="chk-@ItemIdR" id="chk-@ItemIdR" class="opt" @(p.Lectura ? "checked" : "")>
+                                            <span class="fa fa-check text-gray-dark"></span>
+                                        </label>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="checkbox c-checkbox">
+                                        <label>
+                                            <input type="checkbox" name="chk-@ItemIdW" id="chk-@ItemIdW" class="opt" @(p.Escritura ? "checked" : "")>
+                                            <span class="fa fa-check text-gray-dark"></span>
+                                        </label>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="checkbox c-checkbox">
+                                        <label>
+                                            <input type="checkbox" name="chk-@ItemIdD" id="chk-@ItemIdD" class="opt" @(p.Eliminacion ? "checked" : "")>
+                                            <span class="fa fa-check text-gray-dark"></span>
+                                        </label>
+                                    </div>
+                                </td>
+                                @*<td class="text-center">
+                                    <div class="checkbox c-checkbox">
+                                        <label>
+                                            <input type="checkbox" name="chk-@ItemIdA" id="chk-@ItemIdA" class="opt" @(p.Administrar ? "checked" : "")>
+                                            <span class="fa fa-check text-gray-dark"></span>
+                                        </label>
+                                    </div>
+                                </td>*@
+                            </tr>
+
+
+                            if(Model.Modulos.Where(x => x.Id.EndsWith("|" + ItemId)).Count() > 0)
+                            {
+                                foreach (var subitem in Model.Modulos.Where(x => x.Id.EndsWith("|" + ItemId)).ToList())
+                                {
+                                    string SubItemId = subitem.Id.Split('|')[0];
+                                     ItemIdR = SubItemId + "|R";
+                                    ItemIdW = SubItemId + "|W";
+                                    ItemIdD = SubItemId + "|D";
+                                    ItemIdA = SubItemId + "|A";
+
+                                    p = Model.Permisos.Where(x => x.IdModuloSistema == SubItemId && x.IdRol == IdRol).Take(1).SingleOrDefault();
+                                    if (p == null)
+                                    {
+                                        p = new PermisoModulo() { Lectura = false, Escritura = false, Eliminacion = false, Administrar = false };
+                                    }
+
+                                    <tr>
+                                        <td><span class="text-dark"><i class="fa fa-chevron-right text-gray"></i>&nbsp;@subitem.Texto</span> </td>
+                                        <td class="text-center">
+                                            <div class="checkbox c-checkbox">
+                                                <label>
+                                                    <input type="checkbox" name="chk-@ItemIdR" id="chk-@ItemIdR" class="opt" @(p.Lectura ? "checked" : "")>
+                                                    <span class="fa fa-check text-gray-dark"></span>
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="checkbox c-checkbox">
+                                                <label>
+                                                    <input type="checkbox" name="chk-@ItemIdW" id="chk-@ItemIdW" class="opt" @(p.Escritura ? "checked" : "")>
+                                                    <span class="fa fa-check text-gray-dark"></span>
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="checkbox c-checkbox">
+                                                <label>
+                                                    <input type="checkbox" name="chk-@ItemIdD" id="chk-@ItemIdD" class="opt" @(p.Eliminacion ? "checked" : "")>
+                                                    <span class="fa fa-check text-gray-dark"></span>
+                                                </label>
+                                            </div>
+                                        </td>
+                                        @*<td class="text-center">
+                                            <div class="checkbox c-checkbox">
+                                                <label>
+                                                    <input type="checkbox" name="chk-@ItemIdA" id="chk-@ItemIdA" class="opt" @(p.Administrar ? "checked" : "")>
+                                                    <span class="fa fa-check text-gray-dark"></span>
+                                                </label>
+                                            </div>
+                                        </td>*@
+                                    </tr>
+                                }
+                            }
+
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+        }
+
+
+
+    </div>
+</div>
+
+<input type="hidden" id="secgroup" value="@SecGroup" />

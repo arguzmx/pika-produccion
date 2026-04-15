@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<asmv1:assembly xsi:schemaLocation="urn:schemas-microsoft-com:asm.v1 assembly.adaptive.xsd" manifestVersion="1.0" xmlns:asmv1="urn:schemas-microsoft-com:asm.v1" xmlns="urn:schemas-microsoft-com:asm.v2" xmlns:asmv2="urn:schemas-microsoft-com:asm.v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:co.v1="urn:schemas-microsoft-com:clickonce.v1" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xmlns:co.v2="urn:schemas-microsoft-com:clickonce.v2">
+  <asmv1:assemblyIdentity name="ProcesadorPika.exe" version="1.0.0.0" publicKeyToken="a75a8175fb9c8990" language="neutral" processorArchitecture="msil" type="win32" />
+  <description asmv2:iconFile="Custom-Icon-Design-Flatastic-8-Schedule.ico" xmlns="urn:schemas-microsoft-com:asm.v1" />
+  <application />
+  <entryPoint>
+    <assemblyIdentity name="ProcesadorPika" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+    <commandLine file="ProcesadorPika.exe" parameters="" />
+  </entryPoint>
+  <trustInfo>
+    <security>
+      <applicationRequestMinimum>
+        <PermissionSet Unrestricted="true" ID="Custom" SameSite="site" />
+        <defaultAssemblyRequest permissionSetReference="Custom" />
+      </applicationRequestMinimum>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!--
+          Opciones del manifiesto de Control de cuentas de usuario
+          Si desea cambiar el nivel de Control de cuentas de usuario de Windows, reemplace el 
+          nodo requestedExecutionLevel por alguno de los siguientes.
+
+        <requestedExecutionLevel  level="asInvoker" uiAccess="false" />
+        <requestedExecutionLevel  level="requireAdministrator" uiAccess="false" />
+        <requestedExecutionLevel  level="highestAvailable" uiAccess="false" />
+
+         Si desea usar la virtualización de archivos y del Registro para la 
+         compatibilidad con versiones anteriores, elimine el nodo requestedExecutionLevel.
+    -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <dependency>
+    <dependentOS>
+      <osVersionInfo>
+        <os majorVersion="5" minorVersion="1" buildNumber="2600" servicePackMajor="0" />
+      </osVersionInfo>
+    </dependentOS>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="preRequisite" allowDelayedBinding="true">
+      <assemblyIdentity name="Microsoft.Windows.CommonLanguageRuntime" version="4.0.30319.0" />
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="preRequisite" allowDelayedBinding="true">
+      <assemblyIdentity name="itextsharp" version="4.1.7.0" publicKeyToken="3F98B3EAEE6C16A6" language="neutral" processorArchitecture="msil" />
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="AgenteProcesamiento.dll" size="105472">
+      <assemblyIdentity name="AgenteProcesamiento" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>b3x73lq3fNHrdIRAfwJpOdpqWaYAHg3QZi0CBJ1WNE8=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="ControlDefiniciones.dll" size="9728">
+      <assemblyIdentity name="ControlDefiniciones" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>n1jwB2ZINc/ka+Zt9iqG2iUbj0jeQurZ6gsXq9+FnL0=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="ControlUtil.dll" size="9728">
+      <assemblyIdentity name="ControlUtil" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>NY5XVT1Ar0d79CsGBgChHgaqfbd8qasZKgBK2VjYBv4=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DBModelSQL.dll" size="492544">
+      <assemblyIdentity name="DBModelSQL" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>6POZBGXl+08ydbeZRE/Vig3gdW4HbrSpF/Q4yYShcGk=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="EntityFramework.dll" size="5225168">
+      <assemblyIdentity name="EntityFramework" version="6.0.0.0" publicKeyToken="B77A5C561934E089" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>nCD7KthqdgsMauvZMByQCYkdAq4UcgqTkmwLU1uK0Js=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="GdPicture.NET.dll" size="1624128">
+      <assemblyIdentity name="GdPicture.NET" version="8.5.0.16" publicKeyToken="B7F298A24D8F9345" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>g7dYm8YX3441800+JFN54s/onSRjy+Gw/FqNQu3m5fE=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="GdPicture.NET.barcode.1d.writer.dll" size="103488">
+      <assemblyIdentity name="GdPicture.NET.barcode.1d.writer" version="2.0.0.1" publicKeyToken="E8BB32F622D7E512" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>128ypl44e+43AqZ4WXxWBNcnhSgzciq0p5//1nTUeic=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="GdPicture.NET.PDF.dll" size="4226624">
+      <assemblyIdentity name="GdPicture.NET.PDF" version="1.0.0.33" publicKeyToken="8585D00CF40C0F9F" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>9i1sdNeZOsK/x9Xvf8hzqtPuCh+traYt1EduelYboQk=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="itextsharp.dll" size="4071424">
+      <assemblyIdentity name="itextsharp" version="5.5.12.0" publicKeyToken="8354AE6D2174DDCA" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>nuJqPOO6EUGgCtyLhPL0+qdQc6ejhEbc9vrmEIanQOs=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="LaserficheIO.dll" size="28160">
+      <assemblyIdentity name="LaserficheIO" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>2ste0cF8Ec+urux1b/I6a8Z/gVsWZmFXYXkajnnJzbU=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Newtonsoft.Json.dll" size="662528">
+      <assemblyIdentity name="Newtonsoft.Json" version="11.0.0.0" publicKeyToken="30AD4FE6B2A6AEED" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>9Yw3T/yq5ONtdA2Q+/f+cNCrtzKM2a86CntwgD6ZS6Q=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PdfExporter.dll" size="131360">
+      <assemblyIdentity name="PdfExporter" version="10.0.0.0" publicKeyToken="3F98B3EAEE6C16A6" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>y8GSmOPpOhpLASLIuXLFoSlkkCtuNeoD5KHyAIfrXYE=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="ProcesadorPika.exe" size="588784">
+      <assemblyIdentity name="ProcesadorPika" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>0gE6KLQsEXHvFgY8xn5tr31ZdLrR0In3P+Bd5nsbGdQ=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <file name="Custom-Icon-Design-Flatastic-8-Schedule.ico" size="179878">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>5g/rgYPi4Z33N8NPTbRTOtcJ7IH541slu71MzRXVYYI=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="ProcesadorPika.exe.config" size="3502">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>iXTSFKr2S7F/21HN2c1DGahW24XM00/gln+0WASLZtY=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P1.JPG" size="379970">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>G2AFUX+l0juhk1vHLg9rJ8cJ7Ciz92q7S1g8UmFunZA=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P2.jpg" size="537786">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>fTkR/mme3egSd/AfMr6uLuJOA5R+UBn9H1uimi+oWlU=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P3.jpg" size="578627">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>IdiBAK6v+wOyN408eKl5/3QJmmJTJA0Fcu3ibxAHiws=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P4.jpg" size="533953">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>QJ6ufCIzrb+obPvzUPwNQmKEgtq9IgiXRvbibKmYMtg=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P5.jpg" size="571005">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>hTmzhG66BGglu8+ACqY384v6WoFfcrkUNfltgyfUQ2o=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P6.jpg" size="552304">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>5MLWDkD+Po2H1Ywo/uXgaFGfTQJecwYHt8Tw6BhCtKs=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P7.jpg" size="467066">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>HT9Oj+ttXfxxjOhgZCGQiiNhRm05PJUSeW9OTAVCQm0=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Templates\Patch1\300\P8.jpg" size="533139">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>OiIVAet68WAwHGl8U+axwwbpKbqWdaYITFnETxINYN0=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Treetog-Junior-Document-application.ico" size="189843">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>HOVW+XnzLICOueGdahRBOAhZrkjCuTle0NKU16R7Vuc=</dsig:DigestValue>
+    </hash>
+  </file>
+<publisherIdentity name="CN=DESKTOP-TOUKH9H\oswaldo" issuerKeyHash="378f6896f217de6db985b3d80053f8745eda01a2" /><Signature Id="StrongNameSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>WgX+ly9PiFRQJ2JUEIq0nDXWiyQO8Cl/SA/SeyR7ZZI=</DigestValue></Reference></SignedInfo><SignatureValue>Aw4zDOadrZfdCCXjQcCJu6LVduIAegtzSzRXaen8FskhxFN5rqNAul5SKUFQbSbFhpHk6tVCZBBq48a/Xa7a2Lz8u5Y9rB99WAgX3fUg5wUy38fO/Ecux+jhectHw2k3DmMW+KLqZ6ZZ90+qrrCbhNqKABvFa00GgtB6hvldZSo=</SignatureValue><KeyInfo Id="StrongNameKeyInfo"><KeyValue><RSAKeyValue><Modulus>/SBrJNk7tvAThhZf8xGqLMdeW4Ue9hbUM210E3pJeG0+pjvlyzIADKvwHiYYhCQ1sIL6NBaN3WF52/BVyDrbnBX6w8uccZAcTzTkS3MH6I8IQD+ZnZ2wSOcx7gPdBdAz5ReBALBXdeSSwWRzO8A+rM6Qa12kPM1w13DU5uQQP9k=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><msrel:RelData xmlns:msrel="http://schemas.microsoft.com/windows/rel/2005/reldata"><r:license xmlns:r="urn:mpeg:mpeg21:2003:01-REL-R-NS" xmlns:as="http://schemas.microsoft.com/windows/pki/2005/Authenticode"><r:grant><as:ManifestInformation Hash="92657b247bd20f487f29f00e248bd6359cb48a105462275054884f2f97fe055a" Description="" Url=""><as:assemblyIdentity name="ProcesadorPika.exe" version="1.0.0.0" publicKeyToken="a75a8175fb9c8990" language="neutral" processorArchitecture="msil" type="win32" /></as:ManifestInformation><as:SignedBy /><as:AuthenticodePublisher><as:X509SubjectName>CN=DESKTOP-TOUKH9H\oswaldo</as:X509SubjectName></as:AuthenticodePublisher></r:grant><r:issuer><Signature Id="AuthenticodeSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>kyD23HVqig+Erst7uTqj/RDWcOYUusT/6NqsGyweRxk=</DigestValue></Reference></SignedInfo><SignatureValue>YsJHTsdJJ/pkmDn052yPOls5753cFXVLa5ALEbUSAx7LR4wybH522aVYBajvD4A5ES8NHzlf8irJb6NVGX21Ex3Z4Iif7D/FqkSm626fNZVdzje2ZI/kZ3h7BK/WfLlZ+sGPO6LoftbpQd2wZq4Xa426h0hkXjUEdrjE0aBTZBE=</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>/SBrJNk7tvAThhZf8xGqLMdeW4Ue9hbUM210E3pJeG0+pjvlyzIADKvwHiYYhCQ1sIL6NBaN3WF52/BVyDrbnBX6w8uccZAcTzTkS3MH6I8IQD+ZnZ2wSOcx7gPdBdAz5ReBALBXdeSSwWRzO8A+rM6Qa12kPM1w13DU5uQQP9k=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIB9TCCAV6gAwIBAgIQY88MGke21ItPaM2Vj3M6iDANBgkqhkiG9w0BAQsFADA5MTcwNQYDVQQDHi4ARABFAFMASwBUAE8AUAAtAFQATwBVAEsASAA5AEgAXABvAHMAdwBhAGwAZABvMB4XDTE4MDQwNTE3NDM1OFoXDTE5MDQwNTIzNDM1OFowOTE3MDUGA1UEAx4uAEQARQBTAEsAVABPAFAALQBUAE8AVQBLAEgAOQBIAFwAbwBzAHcAYQBsAGQAbzCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA/SBrJNk7tvAThhZf8xGqLMdeW4Ue9hbUM210E3pJeG0+pjvlyzIADKvwHiYYhCQ1sIL6NBaN3WF52/BVyDrbnBX6w8uccZAcTzTkS3MH6I8IQD+ZnZ2wSOcx7gPdBdAz5ReBALBXdeSSwWRzO8A+rM6Qa12kPM1w13DU5uQQP9kCAwEAATANBgkqhkiG9w0BAQsFAAOBgQB90GXnMfKEOuyfmjymlnHDFdluJyj3SnDHPfe/hj7VWvR8UwW1Okv+cWkNH7zqmvVYgdF/g+iWK7dabNnf2k1fdrSf0x/K3WdiIbUJyTcM6ofivhvpr0WpIu6tGeZEAAv/SYwJ/jgeuxFlpJ7LDtwCK1N5EJYIPXZQkKmcwdGkuw==</X509Certificate></X509Data></KeyInfo></Signature></r:issuer></r:license></msrel:RelData></KeyInfo></Signature></asmv1:assembly>

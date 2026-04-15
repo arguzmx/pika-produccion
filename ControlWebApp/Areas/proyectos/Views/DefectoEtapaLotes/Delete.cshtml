@@ -1,0 +1,74 @@
+﻿@model DBModelSQL.DataModel.DefectoEtapaLote
+@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    EtapaProceso etapa = (EtapaProceso)ViewData["etapa"];
+}
+
+<h2>Etapa <span class="text-danger"> @etapa.Etapa</span></h2>
+
+<h3>¿Está seguro de eliminar el defecto?</h3>
+<div>
+    @if ((int)ViewData["linked"] > 0)
+    {
+        <h4>Al eliminar el defecto, borrará todo el historial relacionado para @ViewData["linked"] reportes</h4>
+    }
+    else
+    {
+        <h4>No hay historial relacionado para el defecto</h4>
+    }
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Severidad)
+        </dt>
+
+        <dd>
+            @switch (Model.Severidad)
+            {
+                case 0:
+                    <span>Baja</span>
+                    break;
+
+                case 5:
+                    <span>Media</span>
+                    break;
+
+
+                case 10:
+                    <span>Alta</span>
+                    break;
+            }
+        </dd>
+
+    </dl>
+
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-default" /> |
+            @Html.ActionLink("Regresar", "Index", "DefectoEtapaLotes", new { area = "proyectos", l = ViewData["idlote"], p = ViewData["idetapa"] }, new { })
+        </div>
+    }
+</div>

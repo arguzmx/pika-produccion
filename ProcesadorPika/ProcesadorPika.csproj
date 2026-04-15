@@ -1,0 +1,402 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7B297674-7B51-4204-BE9D-351E27069335}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ProcesadorPika</RootNamespace>
+    <AssemblyName>PIkaCapturaQA</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publicar\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Papirus-Team-Papirus-Apps-Github-philip-scott-spice-up.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>9F59AFFF04F9E377467F7CCF72F66A065342A623</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>ProcesadorPika_ClaveTemporal.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GdPicture.NET, Version=8.5.0.16, Culture=neutral, PublicKeyToken=b7f298a24d8f9345, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\GdPicture.NET 8\Redist\Framework 4.0\GdPicture.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.6\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.6\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Connected Services\pika.api\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\VisorImagenes.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\VisorImagenes.Designer.cs">
+      <DependentUpon>VisorImagenes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\AbrirCaja.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\AbrirCaja.Designer.cs">
+      <DependentUpon>AbrirCaja.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\CapturasPrevias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\CapturasPrevias.Designer.cs">
+      <DependentUpon>CapturasPrevias.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\CreaExpediente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\CreaExpediente.Designer.cs">
+      <DependentUpon>CreaExpediente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\WindowEsperar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\WindowEsperar.Designer.cs">
+      <DependentUpon>WindowEsperar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\EditorCaja.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\EditorCaja.Designer.cs">
+      <DependentUpon>EditorCaja.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\SelectorCaja.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\SelectorCaja.Designer.cs">
+      <DependentUpon>SelectorCaja.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\SepararFolder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\SepararFolder.Designer.cs">
+      <DependentUpon>SepararFolder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formas\Dialogos\UnirFolder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formas\Dialogos\UnirFolder.Designer.cs">
+      <DependentUpon>UnirFolder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\ConteoPagina.cs" />
+    <Compile Include="Modelo\Enums.cs" />
+    <Compile Include="Modelo\Par.cs" />
+    <Compile Include="Modelo\RevisionCaja.cs" />
+    <Compile Include="Modelo\RevisionFolder.cs" />
+    <Compile Include="Modelo\RevisionExpedienteAgente.cs" />
+    <Compile Include="Modelo\RevisionCajaAgente.cs" />
+    <Compile Include="Modelo\TemplateInfo.cs" />
+    <Compile Include="Modelo\UIConfig.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Servicios\ApiService.cs" />
+    <Compile Include="Servicios\AppCache.cs" />
+    <Compile Include="Servicios\ServicioAlmacenamiento.cs" />
+    <Compile Include="Servicios\ServicioImagenes.cs" />
+    <EmbeddedResource Include="Controles\VisorImagenes.resx">
+      <DependentUpon>VisorImagenes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\AbrirCaja.resx">
+      <DependentUpon>AbrirCaja.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\CapturasPrevias.resx">
+      <DependentUpon>CapturasPrevias.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\CreaExpediente.resx">
+      <DependentUpon>CreaExpediente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\WindowEsperar.resx">
+      <DependentUpon>WindowEsperar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\EditorCaja.resx">
+      <DependentUpon>EditorCaja.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\SelectorCaja.resx">
+      <DependentUpon>SelectorCaja.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\SepararFolder.resx">
+      <DependentUpon>SepararFolder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formas\Dialogos\UnirFolder.resx">
+      <DependentUpon>UnirFolder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Connected Services\pika.api\kiosk.wsdl" />
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.AsignacionPlugin.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.Caja.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.CajaAgente.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.DuplaKiosko.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.EmpleadoProyecto.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.EstadoAsignacion.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.EstadoCaptura.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.EstadoFinalizacion.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.EtapaProceso.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.ExpedienteAgente.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.HistorialCaJa.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.ListaDuplas.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.Plugin.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.Proyecto.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.RespuestaAPI.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.ResultadoBusquedaElementoEtapa.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\pika.api\ProcesadorPika.pika.api.TipoLote.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="ProcesadorPika_ClaveTemporal.pfx" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Templates\ocr\eng.traineddata">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Templates\ocr\spa.traineddata">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AgenteProcesamiento\AgenteProcesamiento.csproj">
+      <Project>{0203da2c-46cd-40a7-8bec-038b241588ad}</Project>
+      <Name>AgenteProcesamiento</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ControlUtil\ControlUtil.csproj">
+      <Project>{0ba5f3c8-4511-4c0a-804c-233e69c836de}</Project>
+      <Name>ControlUtil</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\pika.api\kiosk.disco" />
+    <None Include="Connected Services\pika.api\configuration91.svcinfo" />
+    <None Include="Connected Services\pika.api\configuration.svcinfo" />
+    <None Include="Connected Services\pika.api\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Custom-Icon-Design-Flatastic-8-Schedule.ico" />
+    <Content Include="Double-J-Design-Diagram-Free-Barcode.ico" />
+    <None Include="Resources\loading_apple.gif" />
+    <None Include="Resources\sign-check-icon-16.png" />
+    <None Include="Resources\search-icon.png" />
+    <Content Include="Papirus-Team-Papirus-Apps-Github-philip-scott-spice-up.ico" />
+    <None Include="Resources\page-white-add-icon.png" />
+    <None Include="Resources\Actions-document-new-icon.png" />
+    <None Include="Resources\Actions-document-close-icon.png" />
+    <None Include="Resources\Actions-document-new-icon 32.png" />
+    <None Include="Resources\Actions-document-close-icon32.png" />
+    <None Include="Resources\preferences-system-windows-move-icon.png" />
+    <None Include="Resources\preferences-system-windows-move-icon %281%29.png" />
+    <None Include="Resources\workspace-switcher-right-bottom-icon.png" />
+    <None Include="Resources\workspace-switcher-left-bottom-icon.png" />
+    <None Include="Resources\workspace-switcher-right-top-icon.png" />
+    <None Include="Resources\workspace-switcher-top-left-icon.png" />
+    <None Include="Resources\workspace-switcher-top-left-icon %281%29.png" />
+    <None Include="Resources\workspace-switcher-right-top-icon %281%29.png" />
+    <None Include="Resources\workspace-switcher-left-bottom-icon %281%29.png" />
+    <None Include="Resources\workspace-switcher-right-bottom-icon %281%29.png" />
+    <Content Include="Templates\Patch1\300\P1.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\300\P2.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\300\P3.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\300\P4.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\300\P5.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\300\P6.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\300\P7.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\300\P8.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\Base\00000001.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Templates\Patch1\Base\00000002.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Treetog-Junior-Document-application.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\pika.api\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

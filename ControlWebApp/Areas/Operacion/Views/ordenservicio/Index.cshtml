@@ -1,0 +1,154 @@
+﻿@model ControlViewModel.Operacion.ordenservicio.ModeloOrdenServicio
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h3>Orden de servicio</h3>
+
+<div class="col-lg-12">
+
+    <div class="row" id="divListas">
+        @using (Html.BeginForm("", "ordenservicio", FormMethod.Post, new { id = "formOperacion" }))
+        {
+            @Html.AntiForgeryToken()
+            <div class="col-md-12">
+                @*<div class="col-md-4">
+                    <label>Proyecto</label>
+                    @Html.DropDownList("IdProyecto", ViewData["selectProyectos"] as SelectList, new { @class = "form-control" })
+                </div>
+                <div class="col-md-4">
+                    <label>Sitio laboral</label>
+                    @Html.DropDownList("IdSitioLaboral", ViewData["selectSitios"] as SelectList, new { @class = "form-control" })
+                </div>
+                <div class="col-md-4">
+                    <label>Tipo de Lote</label>
+                    @Html.DropDownList("IdTipoLote", ViewData["selectTipoLotes"] as SelectList, new { @class = "form-control" })
+                </div>*@
+                <div class="col-md-6">
+                    <label>Lote</label>
+                    @Html.DropDownList("IdLote", ViewData["selectLote"] as SelectList, new { @class = "form-control" })
+                </div>
+                <div class="col-md-6">
+                    <br />
+                    <a class="ladda-button btn btn-primary" data-style="expand-right" id="btnSolicitarCajas" data-toggle="tooltip" data-placement="bottom" title="Solicitar más cajas">
+                        Solicitar más cajas
+                    </a>
+                    <a class="ladda-button btn btn-info" data-style="expand-right" id="btnListoLote" data-toggle="tooltip" data-placement="bottom" title="Finalizar lote">
+                        Finalizar
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="row" id="ZonaCajas">
+        <div class="col-md-12">
+            <div class="col-md-4">
+                <label>Caja</label>
+                @Html.DropDownList("IdCaja", ViewData["selectCajas"] as SelectList, new { @class = "form-control" })
+            </div>
+            <div class="col-md-4">
+                <div class="row">
+                    <br />
+                    @*<div class="pull-left">
+                        <a class="ladda-button btn btn-bitbucket btn-primary" data-style="expand-right" id="btnAddCaja" data-toggle="tooltip" data-placement="bottom" title="Agregar caja">
+                            <i class="fa fa-plus"></i>
+                        </a>
+                        <a class="ladda-button btn btn-bitbucket btn-primary" data-style="expand-right" id="btnAddMultiplesCajas" data-toggle="tooltip" data-placement="bottom" title="Agregar múltiples cajas">
+                            <i class="fa fa-clone"></i>
+                        </a>
+                        <a class="ladda-button btn btn-bitbucket btn-warning" data-style="expand-right" id="btnDeleteCaja" data-toggle="tooltip" data-placement="bottom" title="Eliminar caja">
+                            <i class="fa fa-minus"></i>
+                        </a>
+                        <a class="ladda-button btn btn-bitbucket btn-danger" data-style="expand-right" id="btnEditCaja" data-toggle="tooltip" data-placement="bottom" title="Modificar caja">
+                            <i class="fa fa-pencil"></i>
+                        </a>
+                    </div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div class="row" id="ZonaExpedientes">
+        <div class="col-md-12">
+            <div class="col-md-4">
+                <h4>Expedientes</h4>
+            </div>
+            <div class="col-md-4">
+                @Html.Hidden("hdnIdExpediente")
+                <div class="row">
+                    <div class="pull-left">
+                        <a class="ladda-button btn btn-bitbucket btn-primary" data-style="expand-right" id="btnAddExpediente" data-toggle="tooltip" data-placement="bottom" title="Agregar expediente">
+                            <i class="fa fa-plus"></i>
+                        </a>
+                        <a class="ladda-button btn btn-bitbucket btn-primary" data-style="expand-right" id="btnAddVarios" data-toggle="tooltip" data-placement="bottom" title="Agregar múltiples expedientes">
+                            <i class="fa fa-clone"></i>
+                        </a>
+                        <a class="ladda-button btn btn-bitbucket btn-warning" data-style="expand-right" id="btnDeleteExp" data-toggle="tooltip" data-placement="bottom" title="Eliminar expediente">
+                            <i class="fa fa-minus"></i>
+                        </a>
+                        <a class="ladda-button btn btn-bitbucket btn-danger" data-style="expand-right" id="btnEditExp" data-toggle="tooltip" data-placement="bottom" title="Modificar expediente">
+                            <i class="fa fa-pencil"></i>
+                        </a>
+                        <a class="ladda-button btn btn-bitbucket btn-default" data-style="expand-right" id="btnDownloadExp" data-toggle="tooltip" data-placement="bottom" title="Exportar expedientes">
+                            <i class="fa fa-download"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div id="divListaExpedientes">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hide">
+    @Html.AntiForgeryToken()
+    @Html.ActionLink("linkINdex", "index", "ordenservicio", null, new { id = "linkIndex" });
+    <div class="modal fade in" id="modalCrud" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" id="divModalSize">
+            <div class="modal-content">
+                @*<div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                        <i class="fa fa-laptop modal-icon"></i>
+                        <h4 class="modal-title">Asignar caja</h4>
+                    </div>*@
+                <div class="modal-body">
+                    <div id='contentModalOperacion'>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+@section styles{
+    @Styles.Render("~/plugins/laddaStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    <link href="~/Content/plugins/sweetalert/sweetalert.css" rel="stylesheet" />
+    <link href="~/Content/plugins/jqGrid/ui.jqgrid-bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/plugins/toastr/toastr.min.css" rel="stylesheet" />
+}
+
+@section scripts{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    @Scripts.Render("~/plugins/ladda")
+    @Scripts.Render("~/plugins/dataTables")
+    <script src="~/Scripts/app/comunes/CRUDAjaxHelper.js"></script>
+    <script src="~/Scripts/plugins/modal/modal.js"></script>
+    <script src="~/Scripts/plugins/sweetalert/sweetalert.min.js"></script>
+    <script src="~/Scripts/plugins/jqGrid/i18n/grid.locale-es.js"></script>
+    <script src="~/Scripts/plugins/jqGrid/jquery.jqGrid.min.js"></script>
+    <script src="~/Scripts/app/comunes/JQGridControllerjs.js"></script>
+    <script src="~/Scripts/plugins/toastr/toastr.min.js"></script>
+
+    <script src="~/Scripts/app/operacion/OrdenServicio/ControladorCajas.js"></script>
+    <script src="~/Scripts/app/operacion/OrdenServicio/ControladorExpedientes.js"></script>
+    @*<script src="~/Scripts/app/operacion/OrdenServicio/ControladorPrecarga.js"></script>*@
+
+}

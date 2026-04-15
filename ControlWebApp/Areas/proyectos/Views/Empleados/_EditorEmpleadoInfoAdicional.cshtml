@@ -1,0 +1,127 @@
+﻿@using DBModelSQL.DataModel
+@using ControlDefiniciones.enums
+
+@model Empleado
+
+<div id="modalEmpInfoAd" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h3 class="modal-title"><i class="fa fa-info text-warning"></i>&nbsp;&nbsp;<span id="lblempAdic">Editar</span></h3>
+            </div>
+            <div class="modal-body">
+                <form role="form" id="frmEmpInfoAdic">
+                    <input type="hidden" name="empleadoidA" id="empleadoidA" value="0" />
+                    <div class="row">
+                        <div class="col-lg-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label>Estado civil</label>
+                                <select id="EstadoCivil" name="EstadoCivil" class="form-control">
+                                    <option value="@(((int)EstadoCivil.solterx).ToString())">Soltero(a)</option>
+                                    <option value="@(((int)EstadoCivil.comprometidx).ToString())">Comprometido(a)</option>
+                                    <option value="@(((int)EstadoCivil.casadx).ToString())">Casado(a)</option>
+                                    <option value="@(((int)EstadoCivil.divorciadx).ToString())">Divorciado(a)</option>
+                                    <option value="@(((int)EstadoCivil.viudx).ToString())">Viudo(a)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label>Género</label>
+                                <select id="Genero" name="Genero" class="form-control">
+                                    <option value="@(((int)Genero.masculino).ToString())">Masculino</option>
+                                    <option value="@(((int)Genero.femenino).ToString())">Femenino</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label>Fecha de nacimiento</label>
+
+                            <div id="dtpfechanac" class="input-group date dtpick-date-modal">
+                                @{
+                                    string fn = Model.FechaNamiento != null ? Model.FechaNamiento.ToString("dd/MM/yyyy") : "";
+                                    fn = fn == "01/01/0001" ? "" : fn;
+                                }
+                                <input type="text" id="FechaNamiento" name="FechaNamiento" placeholder="" value="@fn" class="form-control" />
+                                <span class="input-group-addon">
+                                    <span class="fa fa-calendar"></span>
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label>Lugar de nacimiento</label>
+                                <input type="text" id="LugarNacimiento" name="LugarNacimiento" value="@Model.LugarNacimiento" placeholder="Lugar de nacimiento" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label>Nss</label>
+                                <input type="text" id="Nss" name="Nss" value="@Model.Nss" placeholder="Número de seguridad social" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label>CURP</label>
+                                <input type="text" id="Curp" name="Curp" value="@Model.Curp" placeholder="CURP de empleado" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="divider"><h4>Dirección postal</h4></div>
+                    <div class="row">
+                        <div class="col-lg-8 col-md-8 col-sm-6">
+                            <div class="form-group">
+                                <label>Calle</label>
+                                <input type="text" id="Calle" name="Calle" value="@Model.Calle" placeholder="Calle" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label>Número</label>
+                                <input type="text" id="Numero" name="Numero" value="@Model.Numero" placeholder="Calle" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8 col-md-8 col-sm-6">
+                            <div class="form-group">
+                                <label>Colonia</label>
+                                <input type="text" id="Colonia" name="Colonia" value="@Model.Colonia" placeholder="Colonia" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label>Código Postal</label>
+                                <input type="text" id="CP" name="CP" value="@Model.CP" placeholder="Código postal" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>Municipio</label>
+                                <input type="text" id="Municipio" name="Municipio" value="@Model.Municipio" placeholder="Municipio" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>Estado</label>
+                                <input type="text" id="EstadoDireccion" name="EstadoDireccion" value="@Model.EstadoDireccion" placeholder="Estado de residencia" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="btnEditInfoAdic">Actualizar</button>
+            </div>
+        </div>
+    </div>
+</div>

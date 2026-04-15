@@ -1,0 +1,803 @@
+﻿@using DBModelSQL.DataModel
+@using DBModelSQL.DataModel.Costos
+@using ControlViewModel.Login
+@using Angle.Helpers
+@using Angle.Models
+@model DBModelSQL.DataModel.SitioLaboral
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    Proyecto p = ViewBag.proyecto as Proyecto;
+    List<HorarioLaboral> horarios = ViewBag.horarios as List<HorarioLaboral>;
+    List<HorarioProyecto> horariosp = ViewBag.horariosp as List<HorarioProyecto>;
+    List<TipoLote> tiposlote = ViewBag.tiposlote as List<TipoLote>;
+    List<Moneda> Monedas = ViewBag.Monedas as List<Moneda>;
+    bool frommgr = (bool)ViewBag.frommgr;
+
+    bool ActiveSelected = false;
+    var cookie = CookieManager.readUserCookie(Request.Cookies[CookieManager.USRCOOKIENAME].Value, true);
+    string IdProyecto = Request.Cookies[CookieManager.PROYECTOCOOKIE].Value;
+    PermisosAcceso PProyecto = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcos).Take(1).SingleOrDefault();
+    PermisosAcceso PCostos = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcosCostos).Take(1).SingleOrDefault();
+    PermisosAcceso PCostosDash = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcosCostosDash).Take(1).SingleOrDefault();
+    PermisosAcceso PSitios = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcosSitiosHorarios).Take(1).SingleOrDefault();
+    PermisosAcceso PPersonal = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcosEmpleados).Take(1).SingleOrDefault();
+    PermisosAcceso PProd = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcosProduccion).Take(1).SingleOrDefault();
+    PermisosAcceso PNomina = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcosNomina).Take(1).SingleOrDefault();
+    PermisosAcceso PInventario = UserCache.GetUser(cookie.IdEmpleado).Permisos.Where(x => x.IdProyecto==IdProyecto && x.IdModuloSistema == ListaModulos.IdAdminProyetcosInventario).Take(1).SingleOrDefault();
+
+    if (cookie.SysAdmin) {
+        PProyecto = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+        PCostos = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+        PCostosDash = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+        PSitios = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+        PPersonal = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+        PProd = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+        PNomina = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+        PInventario = new PermisosAcceso() { Administrar = true, Eliminacion = true, Escritura = true, Lectura = true };
+    }
+
+}
+
+<div class="content-heading" id="content-heading">
+    <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            @if (frommgr)
+            {
+                <span id="GoBack"><i id="goback" name="goback" class="text-info  fa  fa-chevron-left"></i>&nbsp;</span>
+            }
+
+            <span class="text-dark">@p.Nombre</span>
+            @if (PProyecto != null)
+            {
+                if (PProyecto.Escritura)
+                {
+                    <button type="button" id="editproyecto" class="btn btn-default"><i class="fa fa-pencil"></i></button>
+                }
+
+            }
+
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            @if (PCostosDash != null && PCostosDash.Lectura)
+            {
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                    <button type="button" id="toggleindicadores" data-toggle="button" aria-pressed="false" class="btn btn-default"><i class="fa fa-eye-slash"></i>&nbsp;Indicadores</button>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                    <div class="pull-right">
+                        <select name="idmoneda" id="idmoneda" class="form-control col-lg-2">
+                            @foreach (var item in Monedas)
+                            {
+                                <option value="@item.Id" @(item.Id == "MXP" ? "selected" : "")> @item.Nombre</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    @Html.AntiForgeryToken()
+</div>
+
+@if (PCostosDash != null && PCostosDash.Lectura)
+{
+
+<div id="indicadores">
+    <div class="row">
+        <div class="col-lg-4 col-sm-6">
+            <div class="panel widget bg-primary">
+                <div class="row row-table">
+                    <div class="col-xs-4 text-center bg-primary-dark pv-lg">
+                        <em class="icon-calendar fa-3x"></em>
+                    </div>
+                    <div class="col-xs-8 pv-lg">
+                        <div class="h2 mt0">
+                            @{
+                                if (p.FechaInicio.HasValue && p.FechaFinalizacion.HasValue)
+                                {
+                                    <span>@((int)(((DateTime)p.FechaFinalizacion - (DateTime)p.FechaInicio).TotalDays))</span>
+                                    <span class="text-sm">@(((DateTime)p.FechaInicio).ToString("dd/MM/yy"))&nbsp;AL&nbsp;@(((DateTime)p.FechaFinalizacion).ToString("dd/MM/yy"))</span>
+                                }
+                                else
+                                {
+                                    <span>No hay fechas</span>
+                                }
+                            }
+                        </div>
+                        <div class="text-uppercase">
+                            Días de proyecto
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6" id="widgettotal">
+            <div class="panel widget bg-gray-dark">
+                <div class="row row-table">
+                    <div class="col-xs-4 text-center bg-gray-darker pv-lg">
+                        <em class="fa fa-usd fa-3x"></em>
+                    </div>
+                    <div class="col-xs-8 pv-lg">
+                        <div class="h2 mt0">
+                            <div id="total">
+                                ?
+                            </div>
+
+                        </div>
+                        <div class="text-uppercase">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    Costo total
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6">
+            <div class="panel widget bg-green">
+                <div class="row row-table">
+                    <div class="col-xs-4 text-center bg-green-dark pv-lg">
+                        <em class="fa fa-group fa-3x"></em>
+                    </div>
+                    <div class="col-xs-8 pv-lg">
+                        <div class="h2 mt0">
+                            <div id="headcount">
+                                ?
+                            </div>
+
+                        </div>
+                        <div class="text-uppercase">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    Empleados
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6" id="widgetcosto">
+            <div class="panel widget bg-purple">
+                <div class="row row-table">
+                    <div class="col-xs-4 text-center bg-purple-dark pv-lg">
+                        <em class="fa fa-usd fa-3x"></em>
+                    </div>
+                    <div class="col-xs-8 pv-lg">
+                        <div class="h2 mt0">
+                            <div id="costototal">
+                                ?
+                            </div>
+
+                        </div>
+                        <div class="text-uppercase">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    Nómina
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6" id="widgetcostoinv">
+            <div class="panel widget bg-purple">
+                <div class="row row-table">
+                    <div class="col-xs-4 text-center bg-purple-dark pv-lg">
+                        <em class="fa fa-usd fa-3x"></em>
+                    </div>
+                    <div class="col-xs-8 pv-lg">
+                        <div class="h2 mt0">
+                            <div id="costototalinv">
+                                ?
+                            </div>
+
+                        </div>
+                        <div class="text-uppercase">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    Inventario
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6" id="widgetcostovarios">
+            <div class="panel widget bg-purple">
+                <div class="row row-table">
+                    <div class="col-xs-4 text-center bg-purple-dark pv-lg">
+                        <em class="fa fa-usd fa-3x"></em>
+                    </div>
+                    <div class="col-xs-8 pv-lg">
+                        <div class="h2 mt0">
+                            <div id="costototalvarios">
+                                ?
+                            </div>
+
+                        </div>
+                        <div class="text-uppercase">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    Costos ejecuión
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+}
+
+
+
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="panel b">
+            <div class="panel-heading bg-gray-dark  text-bold">Configuración</div>
+            <div class="list-group">
+                @if (PSitios != null)
+                {
+                    <a href="#tabconfig" data-toggle="tab" class="list-group-item"><i class="text-info fa fa-building"></i> Sitios y horarios</a>
+                }
+
+                @if (PPersonal != null)
+                {
+                    <a href="#tablemp" data-toggle="tab" class="list-group-item"><i class="text-info fa fa-group"></i> Personal</a>
+                }
+
+                @if (PProd != null)
+                {
+                    <a href="#tabprod" data-toggle="tab" class="list-group-item"><i class="text-info fa fa-gears"></i> Producción</a>
+                }
+                @if (PNomina != null)
+                {
+                    <a href="#tabnomina" data-toggle="tab" class="list-group-item"><i class="text-info fa fa-credit-card"></i> Nómina</a>
+                }
+                @if (PInventario != null)
+                {
+                    <a href="#tabinvetario" data-toggle="tab" class="list-group-item"><i class="text-info fa fa-cubes"></i> Inventario</a>
+                }
+                @if (PCostos != null)
+                {
+                    <a href="#tabcostos" data-toggle="tab" class="list-group-item"><i class="text-info fa fa-usd"></i>&nbsp;&nbsp;&nbsp;Costos</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="tab-content p0 b0">
+            @if (PSitios != null)
+                {
+                    
+                <div id="tabconfig" class="tab-pane @(!ActiveSelected? "active":"")">
+                    <div class="panel b">
+                        <div class="panel-heading bg-gray-dark text-bold"><i class="text-info fa fa-building"></i>&nbsp;Sitios y horarios</div>
+                        <div class="panel-body">
+
+                            <div class="row">
+                                <div class="col-lg-12" id="sitios">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-sm-12 bg-gray-light" style="padding-top:5px;">
+                                            <span class=""><strong>Sitios</strong></span>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                    @if (PSitios.Escritura)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Añade un nuevo sitio"
+                                                                class="btn btn-default" id="BtnAddSitio">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Editar el sitio seleccionado"
+                                                                class="btn btn-default" id="BtnEditSitio">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    }
+                                                    @if (PSitios.Eliminacion)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Eliminar los sitios seleccionados"
+                                                                class="btn btn-default" id="BtnDelSitio">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    }
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div id="listaSitios" class="col-lg-12">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <span>&nbsp;</span>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12" id="horarios">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-sm-12 bg-gray-light" style="padding-top:5px;">
+                                            <span class=""><strong>Horarios</strong></span>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <select name="horarioid" id="horarioid" class="form-control col-lg-4">
+                                                @foreach (var item in horarios)
+                                                {
+                                                    <option value="@item.IdHorarioLaboral">@item.Nombre</option>
+                                                }
+                                            </select>
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                    @if (PSitios.Escritura)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Añade un nuevo sitio"
+                                                                class="btn btn-default" id="BtnAddHorario">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
+
+                                                    }
+                                                    @if (PSitios.Eliminacion)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Eliminar los sitios seleccionados"
+                                                                class="btn btn-default" id="BtnDelHorario">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    }
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div id="listaSHorarios" class="col-lg-12">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                ActiveSelected = true;
+            }
+
+            @if (PPersonal != null)
+            {
+                
+                <div id="tablemp" class="tab-pane @(!ActiveSelected? "active":"")">
+                    <div class="panel b">
+                        <div class="panel-heading bg-gray-dark text-bold"><i class="text-info fa fa-group"></i> Personal</div>
+                        <div class="panel-body" id="empleados">
+
+                            <div class="row">
+
+                                <div class="col-lg-8 col-md-12 col-sm-12">
+                                    <div id="buscarempleado">
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-12 col-sm-12" style="padding-top:25px;">
+
+                                    <div class="pull-right" style="margin-top:5px;">
+                                        <div class="btn-group">
+                                            <button type="button"
+                                                    data-toggle="tooltip" data-placement="top" title="Buscar empleados"
+                                                    class="btn btn-default" id="BtnSearcempleado">
+                                                <i class="fa fa-search"></i>
+                                            </button>
+                                            @if (PPersonal.Escritura)
+                                            {
+                                                <button type="button"
+                                                        data-toggle="tooltip" data-placement="top" title="Edita el eempleado seleccionado"
+                                                        class="btn btn-default" id="BtneditEmpleado">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                                <button type="button"
+                                                        data-toggle="tooltip" data-placement="top" title="Añade un nuevo empelado"
+                                                        class="btn btn-default" id="BtnAddEmpleado">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+
+                                            }
+                                            @if (PPersonal.Eliminacion)
+                                            {
+                                                <button type="button"
+                                                        data-toggle="tooltip" data-placement="top" title="Remueve los empleados seleccionados"
+                                                        class="btn btn-default" id="BtnDelEmpleado">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+
+                                            }
+
+                                        </div>
+                                    </div>
+                                    <div class="pull-right" style="margin-top:5px;">
+                                        <div class="btn-group">
+                                            @if (PPersonal.Escritura)
+                                            {
+                                                <button type="button"
+                                                        data-toggle="tooltip" data-placement="top" title="Cambiar contraeña"
+                                                        class="btn btn-default" id="BtnChangePass">
+                                                    <i class="fa fa-key"></i>
+                                                </button>
+                                            }
+                                            <button type="button"
+                                                    data-toggle="tooltip" data-placement="top" title="Código de barras"
+                                                    class="btn btn-default" id="BtnBarcode">
+                                                <i class="fa fa-qrcode"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div id="listaEmpleados" class="col-lg-12">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                ActiveSelected = true;
+            }
+
+            @if (PProd != null)
+            {
+                <div id="tabprod" class="tab-pane @(!ActiveSelected? "active":"")">
+                    <div class="panel b">
+                        <div class="panel-heading bg-gray-dark text-bold"><i class="text-info fa fa-gears"></i>&nbsp;Producción</div>
+                        <div class="panel-body">
+
+                            <div class="row">
+                                <div class="col-lg-12" id="metasprod">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-sm-12 bg-gray-light" style="padding-top:5px;">
+                                            <span class=""><strong>Metas producción</strong></span>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                    @if (PProd.Escritura)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Añade un nuevo sitio"
+                                                                class="btn btn-default" id="BtnAddMP">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Editar el sitio seleccionado"
+                                                                class="btn btn-default" id="BtnEditMP">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    }
+                                                    @if (PProd.Eliminacion)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Eliminar los sitios seleccionados"
+                                                                class="btn btn-default" id="BtnDelMP">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    }
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div id="listametasprod" class="col-lg-12">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <span>&nbsp;</span>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12" id="tiposlote">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-6 col-sm-12 bg-gray-light" style="padding-top:5px;">
+                                            <span class=""><strong>Tipos de lote</strong></span>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            @if (PProd.Escritura)
+                                            {
+                                                <select name="tipoloteid" id="tipoloteid" class="form-control col-lg-4">
+                                                    @foreach (var item in tiposlote)
+                                                    {
+                                                        <option value="@item.IdTipoLote">@item.Nombre</option>
+                                                    }
+                                                </select>
+
+                                            }
+
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                    @if (PProd.Escritura)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Añade un nuevo sitio"
+                                                                class="btn btn-default" id="BtnAddTipoLote">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
+                                                    }
+
+                                                    @if (PProd.Eliminacion)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Eliminar los sitios seleccionados"
+                                                                class="btn btn-default" id="BtnDelTipoLote">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    }
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div id="listatiposlote" class="col-lg-12">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                ActiveSelected = true;
+            }
+
+            @if (PNomina != null)
+            {
+                <div id="tabnomina" class="tab-pane @(!ActiveSelected? "active":"")">
+                    <div class="panel b">
+                        <div class="panel-heading bg-gray-dark text-bold"><i class="text-info fa fa-credit-card"></i>&nbsp;&nbsp;Nómina</div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-lg-12" id="nomina">
+                                    <div class="row">
+
+                                        <div class="col-lg-12 col-md-12 col-sm-12">
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                    @if (PNomina.Escritura)
+                                                    {
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Editar el sitio seleccionado"
+                                                                class="btn btn-default" id="BtnEditNomina">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    }
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div id="listnomina" class="col-lg-12">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <span>&nbsp;</span>
+                        </div>
+
+                    </div>
+                </div>
+                ActiveSelected = true;
+            }
+
+            @if (PInventario != null)
+            {
+                <div id="tabinvetario" class="tab-pane @(!ActiveSelected? "active":"")">
+                    <div class="panel b">
+                        <div class="panel-heading bg-gray-dark text-bold"><i class="text-info fa fa-cubes"></i>&nbsp;&nbsp;Inventario</div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-lg-12" id="inventario">
+                                    <div class="row">
+
+                                        <div class="col-lg-12 col-md-12 col-sm-12">
+                                            <div class="pull-right">
+                                                @if (PInventario.Escritura)
+                                                {
+
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Añadir invetario"
+                                                                class="btn btn-default" id="BtnAddInvetario">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Editar el activo seleccionado"
+                                                                class="btn btn-default" id="BtnEdiInventario">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    </div>
+                                                }
+                                                @if (PInventario.Eliminacion)
+                                                {
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Elimina los activos seleccionado"
+                                                                class="btn btn-default" id="BtnRemoveInventario">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </div>
+
+                                                }
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div id="listainventario" class="col-lg-12">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <span>&nbsp;</span>
+                        </div>
+
+                    </div>
+                </div>
+                ActiveSelected = true;
+            }
+
+            @if (PCostos != null)
+            {
+                <div id="tabcostos" class="tab-pane @(!ActiveSelected? "active":"")">
+                    <div class="panel b">
+                        <div class="panel-heading bg-gray-dark text-bold"><i class="text-info fa fa-usd"></i>&nbsp;&nbsp;Costos</div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-lg-12" id="costos">
+                                    <div class="row">
+
+                                        <div class="col-lg-12 col-md-12 col-sm-12">
+                                            <div class="pull-right">
+                                                @if (PCostos.Escritura)
+                                                {
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Añadir un nuevo costo"
+                                                                class="btn btn-default" id="BtnAddCosto">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Editar el costo seleccionado"
+                                                                class="btn btn-default" id="BtnEdicosto">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    </div>
+                                                }
+                                                @if (PCostos.Eliminacion)
+                                                {
+                                                    <div class="btn-group">
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Elimina los costos seleccionado"
+                                                                class="btn btn-default" id="BtnRemoveCosto">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </div>
+
+                                                }
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div id="listacostos" class="col-lg-12">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <span>&nbsp;</span>
+                        </div>
+
+                    </div>
+                </div>
+                 ActiveSelected = true;
+            }
+
+        </div>
+    </div>
+</div>
+
+
+<div class="hide">
+    <input type="hidden" name="idproyecto" id="idproyecto" value="@p.IdProyecto" />
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+    @if (p.FechaInicio.HasValue)
+    {
+        <input type="hidden" name="fechainicio" id="fechainicio" value="@(((DateTime)p.FechaInicio).ToString("o"))" />
+    }
+    else
+    {
+        <input type="hidden" name="fechainicio" id="fechainicio" value="" />
+    }
+
+    @if (p.FechaFinalizacion.HasValue)
+    {
+        <input type="hidden" name="fechafinalizacion" id="fechafinalizacion" value="@(((DateTime)p.FechaFinalizacion).ToString("o"))" />
+    }
+    else
+    {
+        <input type="hidden" name="fechafinalizacion" id="fechafinalizacion" value="" />
+    }
+
+
+    @Html.ActionLink("Index", "Index", "proyectos", new { Area = "proyectos" }, new { id = "baseurl" })
+</div>
+
+
+@section BodyArea {
+    <div id="modals" class="">
+        @Html.Partial("_SitioLaboral", new SitioLaboral() { IdProyecto = p.IdProyecto })
+        @Html.Partial("_AddEmpleado")
+        @Html.Partial("_MetaProduccionProyectoModal")
+        @Html.Partial("_CambiarContrasena")
+        @Html.Partial("_BarcodeEmpleado")
+        @Html.Partial("_NominaProyectoModal")
+        @Html.Partial("_InventarioProyectoModal")
+        @Html.Partial("_CostoProyectoModal")
+        @Html.Partial("_EditorProyectos", new Proyecto())
+    </div>
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    <link href="~/Vendor/select2/dist/css/select2.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+    @Styles.Render("~/bundles/datetimePickerCss")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/moment")
+    @Scripts.Render("~/bundles/datetimePicker")
+    <script src="~/Vendor/select2/dist/js/select2.js"></script>
+    <script src="~/Vendor/select2/dist/js/i18n/es.js"></script>
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectsos-config.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyetctos-config-sitios.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectsos-config-horarios.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectsos-config-empleados.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectos-config-tiposlote.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectos-config-metasprod.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectos-config-nomina.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectos-config-inventario.js"></script>
+    <script src="~/Scripts/app/proyectos/Config/proyectos-config.-costos.js"></script>
+}
+

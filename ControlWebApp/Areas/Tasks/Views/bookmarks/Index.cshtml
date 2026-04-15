@@ -1,0 +1,74 @@
+﻿@using ControlViewModel.Tasks
+@model ModeloIndiceDocumento
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Index";
+}
+<h3>Índices para expedientes</h3>
+<div class="">
+    <div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div id="ZonaIndiceDocumento">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div id="divFormaIndiceExpedientes">
+                                @Html.Partial("_FormaIndiceExpediente", Model.IndiceDocumento)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="pull-right">
+                            <a class="ladda-button btn btn-bitbucket btn-success" data-style="expand-right" id="btnUpdateIndice" data-toggle="tooltip" data-placement="bottom" title="Guardar cambios en plantilla">
+                                <i class="fa fa-check"></i>
+                            </a>
+                            <a class="ladda-button btn btn-bitbucket btn-primary" data-style="expand-right" id="btnAddIndice" data-toggle="tooltip" data-placement="bottom" title="Agregar plantilla">
+                                <i class="fa fa-plus"></i>
+                            </a>
+                            <a class="ladda-button btn btn-bitbucket btn-warning" data-style="expand-right" id="btnDeleteIndice" data-toggle="tooltip" data-placement="bottom" title="Eliminar plantilla">
+                                <i class="fa fa-minus"></i>
+                            </a>
+                            <a class="ladda-button btn btn-bitbucket btn-danger" data-style="expand-right" id="btnEditIndice" data-toggle="tooltip" data-placement="bottom" title="Modificar plantilla">
+                                <i class="fa fa-pencil"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divListaIndiceDocumento">
+                                @Html.Partial("_ListaIndiceDocumento", Model.ListaIndiceDocumento)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="hidden">
+    @Html.ActionLink("linkbookmarks", "", "bookmarks", null,new { id = "linkBookmarks" })
+</div>
+
+@section styles{
+    @Styles.Render("~/plugins/laddaStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    <link href="~/Content/plugins/datetimepicker/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/toastr/toastr.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/sweetalert/sweetalert.css" rel="stylesheet" />
+}
+
+
+
+
+@section scripts{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    @Scripts.Render("~/plugins/ladda")
+    @Scripts.Render("~/plugins/dataTables")
+    <script src="~/Scripts/plugins/sweetalert/sweetalert.min.js"></script>
+    <script src="~/Scripts/app/comunes/CRUDAjaxHelper.js"></script>
+    <script src="~/Scripts/plugins/datetimepicker/moment-with-locales.min.js"></script>
+    <script src="~/Scripts/plugins/datetimepicker/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/Scripts/plugins/toastr/toastr.min.js"></script>
+    <script src="~/Scripts/app/Tasks/ControladorIndiceDocumento.js"></script>
+}

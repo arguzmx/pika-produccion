@@ -1,0 +1,97 @@
+@using Angle.Models
+@using DBModelSQL.DataModel;
+
+@{ 
+    var cookie = CookieManager.readUserCookie(Request.Cookies[CookieManager.USRCOOKIENAME].Value, true);
+    string IdEmpleado = cookie.IdEmpleado;
+    bool Isadmin = cookie.SysAdmin;
+    string IdProyecto = "-";
+    if (Request.Cookies[CookieManager.PROYECTOCOOKIE] != null)
+    {
+        IdProyecto = Request.Cookies[CookieManager.PROYECTOCOOKIE].Value;
+    }
+
+
+}
+<!-- START Sidebar (left)-->
+<div class="aside-inner">
+    <nav class="sidebar" data-sidebar-anyclick-close="">
+        <!-- START sidebar nav-->
+        <ul class="nav">
+            <!-- START user info-->
+            <li class="has-user-block">
+                <div id="user-block" class="collapse">
+                    <div class="item user-block">
+                        <!-- User picture-->
+                        <div class="user-block-picture">
+                            <div class="user-block-status">
+
+                                <img class="iimg-thumbnail img-circle" width="60" height="60" id="side-avatar" src="~/Content/Images/no_logo.png">
+                                <div class="circle circle-success circle-lg"></div>
+                            </div>
+                        </div>
+                        <!-- Name and Job-->
+                        <div class="user-block-info">
+                            <span class="user-block-name" id="side-label-name"></span>
+                            <span class="user-block-role" id="side-label-role"></span>
+                        </div>
+
+                        <div class="user-block-info">
+                            <btn class="btn btn-warning" id="BtnGotoProfile">Mi perfil</btn>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            @{
+
+
+
+                List<menu> myMenu = MenuManager.creaMenuEmpleado(IdEmpleado, IdProyecto, Isadmin );
+
+                        <li class="@Html.isActive(area: "Arguz")">
+                            @foreach (menu m in myMenu)
+                            {
+                                <a class="@Html.isCollapsed(m.Area)" href="#@m.ID" title="@m.Title" data-toggle="collapse" aria-expanded="@Html.isExpanded(m.Area)">
+                                    <em class="@m.Icon"></em>
+                                    <span>@m.Title</span>
+                                </a>
+                                <ul id="@m.ID" class="nav sidebar-subnav" style="padding-left:10px;">
+                                    <li class="sidebar-subnav-header">@m.Title</li>
+                                    @foreach (elemenoMenu el in m.Elementos)
+                                    {
+                                        if ((el.Accion) != "*" && (el.Accion != ""))
+                                        {
+                                            <li class="@Html.isActive(el.Area, el.Controlador, "*")">
+                                                <a href="@Url.Action(el.Accion, el.Controlador, new { Area = el.Area })" title="@el.Title">
+                                                    <em class="text-muted @el.Icon"></em>
+                                                    <span>@el.Title</span>
+                                                </a>
+                                            </li>
+                                        }
+                                        else
+                                        {
+                                            <li class="@Html.isActive(el.Area, el.Controlador, "*")">
+                                                <a href="@Url.Action("index", el.Controlador, new { Area = el.Area, id = el.ID })" title="@el.Title">
+                                                    <span>@el.Title</span>
+                                                </a>
+                                            </li>
+                                        }
+                                    }
+                                </ul>
+
+                            }
+                        </li>
+            }
+        </ul>
+        <!-- END sidebar nav-->
+    </nav>
+</div>
+<!-- END Sidebar (left)-->
+
+
+<div class="hide">
+    @Html.ActionLink("linkHome", "changeValue", new { controller = "dashboard", area = "home" }, new { id = "linkHome" })
+    @Html.AntiForgeryToken()
+    @Html.ActionLink("homelink", "Index", new { controller = "Common", area=""}, new { id = "homelink" })
+</div>

@@ -1,0 +1,44 @@
+﻿@model DBModelSQL.DataModel.SitioLaboral
+@using DBModelSQL.DataModel
+
+    @{
+        ViewBag.Title = "Details";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+    <h2>Details</h2>
+
+    <div>
+        <h4>SitioLaboral</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Nombre)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Direccion)
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Direccion)
+            </dd>
+
+            <dt>
+                @Html.DisplayName("Nombre Proyecto")
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Proyecto.Nombre)
+            </dd>
+
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Editar", "Edit", new { id = Model.IdSitioLaboral, IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto, index = ViewBag.SelectedTab }) |
+        @Html.ActionLink("Regresar", "Index", new { IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto, index = ViewBag.SelectedTab })
+    </p>

@@ -1,0 +1,75 @@
+﻿@using DBModelSQL.DataModel
+@{ 
+
+    List<Empleado> Aceptados = ViewBag.Aceptados  as  List<Empleado>;
+    List<Empleado> Existentes = ViewBag.Existentes  as  List<Empleado>;
+    List<Empleado> ConErrorDatos = ViewBag.ConErrorDatos as List<Empleado>;
+    int SinId = ViewBag.SinId;
+
+}
+
+    <div class="row">
+
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Aceptados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Aceptados)
+                    {
+                        <tr>
+                            <td>@item.IdUnico - @item.Nombre @item.Apellidos</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <hr />
+        </div>
+
+
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Existentes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Existentes)
+                    {
+                        <tr>
+                            <td>@item.IdUnico - @item.Nombre @item.Apellidos</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <hr />
+        </div>
+
+
+
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Datos erróneos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in ConErrorDatos)
+                    {
+                        <tr>
+                            <td>@item.IdUnico - @item.Nombre @item.Apellidos</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <hr />
+        </div>
+         
+
+    </div>
+

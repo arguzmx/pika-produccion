@@ -1,0 +1,101 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+@model Caja
+@{
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+<div class="hide">
+    @Html.Hidden("hdnIdCaja", Model.IdCaja)
+    @Html.Hidden("hdnCICaja", Model.CodigoInterno)
+</div>
+
+<div role="tabpanel" id="tabpaneldetallecaja">
+    <!-- Nav tabs-->
+    <ul role="tablist" class="nav nav-tabs">
+        <li role="presentation" class="active">
+            <a href="#panelResumen" aria-controls="panelResumen" role="tab" data-toggle="tab">Resúmen</a>
+        </li>
+        <li role="presentation">
+            <a href="#panelHistorial" aria-controls="panelHistorial" role="tab" data-toggle="tab">Historial</a>
+        </li>
+    </ul>
+    <!-- Tab panes-->
+    <div class="tab-content">
+        <div id="panelResumen" class="tab-pane active" role="tab">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="form-group">
+                        <label>Caja</label>
+                        <span>@Model.CodigoInterno</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="form-group">
+                        <label>Expedientes</label>
+                        <span>@Model.ConteoExpedientes</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <div class="form-group">
+                        <label>Ruta</label>
+                        <span>@Model.Ruta</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row" id="expedientes">
+                <div class="col-md-12">
+                    <div class="pull-right">
+                        <div class="btn-group">
+                            @if (P.Escritura)
+                            {
+                                <div class="btn-group">
+                                    <button type="button" data-toggle="dropdown" class="btn dropdown-toggle btn-default">
+                                        <i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                        <span class="caret"></span>
+                                        <span class="sr-only">default</span>
+                                    </button>
+                                    <ul role="menu" class="dropdown-menu">
+                                        <li>
+                                            <a href="#" id="BtnAddExp">Añadir a la caja</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" id="BtnAddExpLista">Añadir desde lista</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Editar el lote seleccionado"
+                                        class="btn btn-default" id="BtnEditExp">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                            }
+
+
+                            @if (P.Eliminacion)
+                            {
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Eliminar los proyectos seleccionados"
+                                        class="btn btn-default" id="BtnDelExp">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+                <div id="listaExpedientes">
+
+                </div>
+            </div>
+        </div>
+        <div id="panelHistorial" class="tab-pane" role="tab">
+            <div class="row">
+                <div class="col-12" id="listaHistorialCaja">
+                    <span>Seleccione una caja</span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

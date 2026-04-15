@@ -1,0 +1,69 @@
+﻿@using ControlViewModel.Lotes
+@using DBModelSQL.DataModel
+
+@model SeleccionElementos
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Muestreo de calidad para <strong>@Model.etapa.Etapa</strong> </h2>
+
+<input type="hidden" name="IdGrupoSeleccion" id="IdGrupoSeleccion" value="@Model.IdGrupoSeleccion" />
+<input type="hidden" name="etapa_IdEtapaProceso" id="etapa_IdEtapaProceso" value="@Model.etapa.IdEtapaProceso" />
+
+
+@Html.AntiForgeryToken()
+
+<div class="row">
+    <div class="col-lg-6">
+        <div id="cajas">
+            <form id="formCajas">
+                <select multiple="multiple" id="selectCajas" class="form-control" name="selectCajas[]" style="height: 170px;">
+                   @foreach (Caja caja in Model.CajasDisponibles)
+                   {
+                       if (Model.CajasSelecccionadas.Where(x=> x.IdCaja == caja.IdCaja).FirstOrDefault() == null)
+                       {
+                        <option value="@caja.IdCaja">@caja.CodigoInterno</option>
+                       }
+                   }
+
+                    @foreach (Caja caja in Model.CajasSelecccionadas)
+                    {
+                        <option value="@caja.IdCaja" selected="selected">@caja.CodigoInterno</option>
+                    }
+                </select>
+                <br />
+                <div class="col-lg-offset-6">
+                    <a class="btn btn-info pull-right" id="btnSetCajas">Actualizar cajas</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div id="expedientes" style="display:none;">
+            <form id="formCajas">
+                <select multiple="multiple" id="selectExpedientes" class="form-control" name="selectExpedientes[]" style="height: 170px;">
+                </select>
+                <br />
+                <div class="col-lg-offset-6">
+                    <a class="btn btn-info pull-right" id="btnSetExpedientes">Actualizar expedientes</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <br /><br />
+    <div class="col-lg-12">
+        <div id="vpseleccionactual"></div>
+    </div>
+</div>
+
+@section scripts{
+
+    <link href="~/Content/plugins/daullistbox/bootstrap-duallistbox.min.css" rel="stylesheet" />
+    <script src="~/Scripts/plugins/duallistbox/jquery.bootstrap-duallistbox.min.js"></script>
+    <script src="~/Scripts/app/operacion/Seleccion.js"></script>
+}

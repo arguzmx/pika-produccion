@@ -1,0 +1,41 @@
+﻿@model DBModelSQL.DataModel.LoteProyecto
+
+@{
+    ViewBag.Title = "DeleteLoteProyecto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>DeleteLoteProyecto</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>LoteProyecto</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayName("Proyecto")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Proyecto.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayName("Tipo de Lote")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoLote.Nombre)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-default" /> |
+            @Html.ActionLink("Regresar", "TipoLotesProyecto", new { IdProyecto = Model.IdProyecto})
+        </div>
+    }
+</div>

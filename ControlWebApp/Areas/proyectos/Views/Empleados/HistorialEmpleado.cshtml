@@ -1,0 +1,58 @@
+﻿@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "HistorialCaja";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    Empleado e = (Empleado)ViewBag.empleado;
+}
+
+<h2>Historial del empleado  @e.Nombre @e.Apellidos</h2>
+
+<table class="table">
+    <tr>
+        <th>
+            Fecha inicio
+        </th>
+        <th>
+            Fecha finalización
+        </th>
+        <th>
+            Caja
+        </th>
+        <th>
+            Estado
+        </th>
+
+
+    </tr>
+
+    @if (Model != null)
+    {
+        foreach (HistorialCaja item in Model)
+        {
+            <tr>
+                <td>
+                    @item.FechaInicio.ToString("dd/MM/yyyy HH:mm:ss")
+                </td>
+                <td>
+                    @if (item.FechaFinalizacion == null)
+                    {
+                        <span>En proceso</span>
+                    }
+                    else
+                    {
+                        <span>@(((DateTime)item.FechaFinalizacion).ToString("dd/MM/yyyy HH:mm:ss") )</span>
+                    }
+                </td>
+                <td>
+                    @item.codigointerno
+                </td>
+                <td>
+                    @item.etapa
+
+                </td>
+
+            </tr>
+        }
+    }
+
+</table>

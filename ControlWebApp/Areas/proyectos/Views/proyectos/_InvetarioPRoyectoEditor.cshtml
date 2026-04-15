@@ -1,0 +1,76 @@
+﻿@using  DBModelSQL.DataModel.Costos
+@using DBModelSQL.DataModel.Inventario
+@model  ControlViewModel.Proyectos.proyectos.CostoInvetarioTableRow
+@{ 
+    List<Moneda> Monedas = (List<Moneda>)ViewBag.Monedas;
+    List<PeriodoPago> Periodos = (List<PeriodoPago>)ViewBag.Periodos;
+    List<ActivoInventario> Activos = (List<ActivoInventario>)ViewBag.Activos;
+    List<CategoriaInventario> Categorias = (List<CategoriaInventario>)ViewBag.Categorias;
+    string MonedaId = "MXP";
+    if (!string.IsNullOrEmpty(Model.MonedaId)) {
+        MonedaId = Model.MonedaId;
+    }
+
+
+}
+    <form role="form" id="frmNomina">
+        @Html.HiddenFor(x => x.IdProyecto)
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select name="CategoriaId" id="CategoriaId" class="form-control">
+                        @foreach (var item in Categorias)
+                        {
+                            <option value="@item.Id"  @(Model.CategoriaInventarioId==item.Id?"selected":"")>
+                                @item.Nombre
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <div class="form-group">
+                    <label>Activos inventario</label>
+                    <select name="ActivoInventarioId" id="ActivoInventarioId" class="form-control">
+                        @foreach (var item in Activos) {
+                            <option value="@item.Id" @(item.Id==Model.ActivoInventarioId?"selected":"") >
+                             @item.Marca @item.Modelo @item.NoSerie @item.Descripcion 
+                            </option>
+                        }
+                    </select>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Costo</label>
+                    <input type="number" id="Costo" name="Costo" value="@Model.Costo" class="form-control" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Moneda</label>
+                    <select name="MonedaId" id="MonedaId" class="form-control">
+                        @foreach (var item in Monedas)
+                        {
+                            <option value="@item.Id" @(MonedaId == item.Id ? "selected" : "")>@item.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Periodo de pago</label>
+                    <select name="PeriodoPagoId" id="PeriodoPagoId" class="form-control">
+                        @foreach (var item in Periodos)
+                        {
+                            <option value="@item.Id" @(Model.PeriodoPagoId == item.Id ? "selected" : "")>@item.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </form>

@@ -1,0 +1,119 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.PlantillaMetadatos
+@using ControlDefiniciones.PantillaMetadatos
+@model DBModelSQL.DataModel.PlantillaMetadatos
+
+
+    @{ 
+        string formato = "";
+
+        if (Model != null)
+        {
+            if (Model.CampoPlantillaMetadatos.Count > 0)
+            {
+                formato = "Código interno o ID único del expediente [TAB] Contenido (cualquier texto) [TAB] Nota (cualquier texto)";
+
+                var primerCampo = Model.CampoPlantillaMetadatos.FirstOrDefault();
+                if (primerCampo != null)
+                {
+                    formato += "[TAB]" + primerCampo.Nombre + "{" + ListaTipoDatoCampo.getNombrePorTipo(primerCampo.TipoDato) + "}";
+                    Model.CampoPlantillaMetadatos.Remove(primerCampo);
+
+                    foreach (CampoPlantillaMetadatos campo in Model.CampoPlantillaMetadatos)
+                    {
+                        if (campo.TipoDato == (short)TipoDatoCampo.lista)
+                        {
+                            formato += "[TAB]"+campo.Nombre+"{Lista(Elemento 1, Elemento 2, Elemento 3, ..., Elemento X)}";
+                        }
+                        else if (campo.TipoDato == (short)TipoDatoCampo.fecha)
+                        {
+                            formato += "[TAB]" + campo.Nombre + "{Fecha(yyyy-MM-dd)}";
+                        }
+                        else if (campo.TipoDato == (short)TipoDatoCampo.fechahora)
+                        {
+                            formato += "[TAB]" + campo.Nombre + "{Fecha Hora(yyyy-MM-dd HH:mm)}";
+                        }
+                        else if (campo.TipoDato == (short)TipoDatoCampo.hora)
+                        {
+                            formato += "[TAB]" + campo.Nombre + "{Hora(HH:mm)}";
+                        }
+                        else if (campo.TipoDato == (short)TipoDatoCampo.booleano)
+                        {
+                            formato += "[TAB]" + campo.Nombre + "{Lógico(0 ó 1)}";
+                        }
+                        else
+                        {
+                            formato += "[TAB]" + campo.Nombre + "{" + ListaTipoDatoCampo.getNombrePorTipo(campo.TipoDato) + "}";
+                        }
+                    }
+                }
+
+                formato += "\nEjemplo: ";
+                formato += "\nDG001 [TAB] Reporte de incendios 2016 [TAB] El expediente tiene la caratula rota";
+                formato += "[TAB]"+primerCampo.Nombre;
+                foreach (CampoPlantillaMetadatos campo in Model.CampoPlantillaMetadatos)
+                {
+                    formato += "[TAB]" + campo.Nombre;
+                }
+
+            }
+            else
+            {
+                formato = "Código interno o ID único del expediente [TAB] Contenido (cualquier texto) [TAB] Nota (cualquiertexto)";
+                formato += "\nDG001 [TAB] Reporte de incendios 2016 [TAB] El expediente tiene la caratula rota";
+            }
+        }
+        else
+        {
+            formato = "Código interno o ID único del expediente [TAB] Contenido (cualquier texto) [TAB] Nota (cualquiertexto)";
+            formato += "\nDG001 [TAB] Reporte de incendios 2016 [TAB] El expediente tiene la caratula rota";
+        }
+
+    }
+    <h3>Añadir  múltiples expedientes</h3>
+
+    <hr />
+    @using (Ajax.BeginForm("_FormaExpedientesVarios", new { }, new AjaxOptions
+    {
+        AllowCache = false,
+        HttpMethod = "POST",
+        OnBegin = "clienteExpediente.OnBegin(clienteExpediente)",
+        OnComplete = "clienteExpediente.OnComplete(clienteExpediente)",
+        OnFailure = "clienteExpediente.OnFailure(clienteExpediente)",
+        OnSuccess = "clienteExpediente.OnSuccess(clienteExpediente)",
+        InsertionMode = InsertionMode.Replace,
+        UpdateTargetId = "contentModalOperacion"
+    }, new { id = "formExpedientesVarios" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <label class="text-danger">
+@Html.ValidationSummary()
+        </label>
+
+        <div id="partialCaja">
+                 @if (Model != null)
+                 {
+                    <div class="form-group">
+                        <label>Plantilla</label>
+                        @Html.DropDownList("IdPlantillaMetadatos", ViewData["selectIdPlantilla"] as SelectList, new { @class = "form-control" })
+                    </div>
+                 }
+            <div class="form-group">
+                <label>Listado</label>
+                @Html.TextArea("listado", new { @class = "form-control", rows = "10", placeholder = formato })
+            </div>
+            <div class="hide">
+                @*@Html.Hidden("IdProyecto", ViewData["vdIdProyecto"])
+                @Html.Hidden("IdSitioLaboral", ViewData["vdIdSitioLaboral"])
+                @Html.Hidden("IdTipoLote", ViewData["vdIdTipoLote"])*@
+                @Html.Hidden("IdLote", ViewData["vdIdLote"])
+                @Html.Hidden("IdCaja", ViewData["vdIdCaja"])
+
+                @Html.Hidden("operacion", (string)ViewBag.operacion)
+                @Html.Hidden("Resultado", (string)ViewBag.Resultado)
+                @Html.Hidden("UltimoError", (string)ViewBag.UltimoError)
+            </div>
+            <button type="submit" class="btn btn-default" id="sbtCaja" onclick="addExpedientesVarios(event)">Añadir</button>
+        </div>
+    }

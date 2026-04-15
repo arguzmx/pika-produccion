@@ -1,0 +1,61 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<MetaProduccion>
+@{
+    ViewBag.Title = "EntregasProyecto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("~/Areas/Proyectos/Views/proyectos/MenuProyectos.cshtml")
+
+<br />
+
+<div>
+    <p>
+        @Html.ActionLink("Crear Nueva", "CreateEntrega", new { IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto }, new { id = "create_link", name = "create_link" })
+    </p>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Entrega</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Tipo entregable</th>
+                <th>Canitdad a entregar</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (MetaProduccion meta in Model)
+            {
+                var elemento = meta.ElementoMetaProdccion.FirstOrDefault();
+                <tr>
+                    <td>@meta.Nombre</td>
+                    <td>@meta.InicioMeta.ToShortDateString()</td>
+                    <td>@meta.FechaMeta.ToShortDateString()</td>
+                    @if (elemento != null)
+                    {
+                        <td>
+                            @switch (elemento.Tipo)
+                            {
+                                case 1: <p>Caja</p> break;
+                                case 11: <p>Expediente</p>break;
+                            }
+                        </td>
+                        <td>@elemento.Cantidad</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                    }
+                    <td>
+                        @Html.ActionLink("Modificar", "EditEntrega", new { id = meta.IdMetaProduccion }, new { id = "edit_link", name = "edit_link" }) |
+                        @Html.ActionLink("Remover", "DeleteEntrega", new { id = meta.IdMetaProduccion }, new { id = "remove_link", name = "remove_link" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

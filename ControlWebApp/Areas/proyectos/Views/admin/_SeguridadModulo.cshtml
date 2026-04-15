@@ -1,0 +1,80 @@
+﻿@using ControlViewModel.Proyectos.Admin
+@using DBModelSQL.DataModel
+@model ModeloVisorPermisos
+
+ 
+
+    <div id="secmodule">
+        <table class="table table-bordered table-striped" id="tablaseguridad">
+            <thead>
+                <tr>
+                    <th class="text-center">Rol</th>
+                    <th class="text-center">Leer</th>
+                    <th class="text-center">Modificar</th>
+                    <th class="text-center">Eliminar</th>
+                    @*<th class="text-center">Administrar</th>*@
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Roles.OrderBy(x=>x.Texto).ToList())
+                {
+
+                    string ItemId = item.Id;
+                    string ItemIdR = ItemId + "|R";
+                    string ItemIdW = ItemId + "|W";
+                    string ItemIdD = ItemId + "|D";
+                    string ItemIdA = ItemId + "|A";
+
+                    PermisoModulo p = Model.Permisos.Where(x => x.IdRol == item.Id).Take(1).SingleOrDefault();
+                    if (p == null)
+                    {
+                        p = new PermisoModulo() { Lectura = false, Escritura = false, Eliminacion = false, Administrar = false };
+                    }
+
+                    <tr>
+                        <td><span class="text-bold text-dark">@item.Texto</span> </td>
+                        <td class="text-center">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="chk-@ItemIdR" id="chk-@ItemIdR" class="opt" @(p.Lectura ? "checked" : "")>
+                                    <span class="fa fa-check text-gray-dark"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="chk-@ItemIdW" id="chk-@ItemIdW" class="opt" @(p.Escritura ? "checked" : "")>
+                                    <span class="fa fa-check text-gray-dark"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="chk-@ItemIdD" id="chk-@ItemIdD" class="opt" @(p.Eliminacion ? "checked" : "")>
+                                    <span class="fa fa-check text-gray-dark"></span>
+                                </label>
+                            </div>
+                        </td>
+                        @*<td class="text-center">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="chk-@ItemIdA" id="chk-@ItemIdA" class="opt" @(p.Administrar ? "checked" : "")>
+                                    <span class="fa fa-check text-gray-dark"></span>
+                                </label>
+                            </div>
+                        </td>*@
+                    </tr>
+
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+
+
+
+
+<input type="hidden" id="secgroup" value="#secmodule" />

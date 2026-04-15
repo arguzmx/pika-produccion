@@ -1,0 +1,237 @@
+﻿@using ControlViewModel.Proyectos.Asistencia
+@using ControlViewModel.Comunes
+@model VMReporteAsistencia
+
+
+
+@{
+
+
+    DateTime actual = Model.Inicio;
+    List<MesHeader> Meses = new List<MesHeader>();
+    int DiasTotales = 0;
+    while (actual.Ticks <= Model.Fin.Ticks)
+    {
+        bool add = true;
+
+        if (Model.Dias.Where(x => x.Dia == (short)actual.DayOfWeek).Count() == 0)
+        {
+            //El dia es no laborale
+            if (!Model.NoLaborables)
+            {
+                add = false;
+            }
+        }
+        else
+        {
+            DiasTotales++;
+        }
+
+        if (add)
+        {
+            MesHeader mh = Meses.Where(x => x.MesId == actual.Month && x.AnoId == actual.Year).FirstOrDefault();
+            if (mh == null)
+            {
+                mh = new MesHeader() { AnoId = actual.Year, MesId = actual.Month, Count = 1, MesText = "" };
+                switch (actual.Month)
+                {
+                    case 1:
+                        mh.MesText = "Enero"; break;
+
+                    case 2:
+                        mh.MesText = "Febrero"; break;
+
+                    case 3:
+                        mh.MesText = "Marzo"; break;
+
+                    case 4:
+                        mh.MesText = "Abril"; break;
+
+                    case 5:
+                        mh.MesText = "Mayo"; break;
+
+                    case 6:
+                        mh.MesText = "Junio"; break;
+
+                    case 7:
+                        mh.MesText = "Julio"; break;
+
+                    case 8:
+                        mh.MesText = "Agosto"; break;
+
+                    case 9:
+                        mh.MesText = "Septiembre"; break;
+
+                    case 10:
+                        mh.MesText = "Octubre"; break;
+
+                    case 11:
+                        mh.MesText = "Noviembre"; break;
+
+                    case 12:
+                        mh.MesText = "Diciembre"; break;
+                }
+                Meses.Add(mh);
+            }
+            else
+            {
+
+                mh.Count++;
+            }
+
+        }
+
+        actual = actual.AddDays(1);
+    }
+
+    actual = Model.Inicio;
+}
+<div class="container-fluid">
+    <div class="row" style="overflow-y:scroll;">
+        <div class="col-lg-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="bg-primary-light">
+                        <th>
+                           
+                            <span class="text-dark">Días totales</span>
+                        </th>
+                        <th class="text-center">
+                            <span class="text-white">@DiasTotales</span>
+                        </th>
+                        @foreach (var item in Meses)
+                        {
+                            <th colspan="@item.Count" class="text-center text-bold">
+                                <span class="text-dark">
+                                    @item.MesText&nbsp;@item.AnoId
+                                </span>
+
+                            </th>
+                        }
+
+                    </tr>
+                    <tr>
+                        <th class="col-sm-3">
+
+                            <span>Empleado&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+
+                        </th>
+                        <th>
+                            Faltas
+                        </th>
+                        @while (actual.Ticks <= Model.Fin.Ticks)
+                        {
+                            bool add = true;
+
+                            if (Model.Dias.Where(x => x.Dia == (short)actual.DayOfWeek).Count() == 0)
+                            {
+                                //El dia es no laborale
+                                if (!Model.NoLaborables)
+                                {
+                                    add = false;
+                                }
+                            }
+                           
+
+                            if (add)
+                            {
+                                <th class="text-center">
+                                    <span class="text-warning">@actual.ToString("dd")</span>
+                                </th>
+                            }
+
+                            actual = actual.AddDays(1);
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var emp in Model.Empleados)
+                    {
+                        <tr data-id="@emp.Id">
+                            @{
+                                actual = Model.Inicio;
+
+
+                                RegistroAsistencia ra = Model.Registros.Where(x => x.IdEmpleado == emp.Id).First();
+                                int faltas = DiasTotales;
+                                faltas = faltas - (ra.Fechas.Where(x => x.Status == EstadoAsistencia.Completa).Count());
+                                faltas = faltas - (ra.Fechas.Where(x => x.Status == EstadoAsistencia.Justificada).Count());
+                                faltas = faltas - (ra.Fechas.Where(x => x.Status == EstadoAsistencia.Retardo).Count());
+
+                                <td>@emp.Texto</td>
+                                <td class="text-center">@faltas</td>
+                                while (actual.Ticks <= Model.Fin.Ticks)
+                                {
+
+                                    if (Model.Dias.Where(x => x.Dia == (short)actual.DayOfWeek).Count() > 0)
+                                    {
+
+
+                                        <td class="text-center fecha" data-id="@actual.ToString("dd-MM-yyyy")">
+
+                                            @{
+                                                FechaAsistencia fa = ra.Fechas.Where(x => x.Fecha.Year == actual.Year && x.Fecha.Month == actual.Month
+                                                && x.Fecha.Day == actual.Day).FirstOrDefault();
+
+                                                string ico = "fa-question";
+
+                                                if (fa != null)
+                                                {
+
+                                                    switch (fa.Status)
+                                                    {
+                                                        case EstadoAsistencia.Completa:
+                                                            ico = "fa-circle";
+                                                            break;
+
+                                                        case EstadoAsistencia.Incompleta:
+                                                            ico = "fa-circle-o";
+                                                            break;
+
+                                                        case EstadoAsistencia.Justificada:
+                                                            ico = "fa-check";
+                                                            break;
+
+                                                        case EstadoAsistencia.Retardo:
+                                                            ico = "fa-clock-o";
+                                                            break;
+                                                    }
+
+                                                }
+                                                else
+                                                {
+                                                    ico = "fa-times";
+
+                                                }
+                                                <i class="fa @ico"></i>
+
+                                            }
+
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        if (Model.NoLaborables)
+                                        {
+                                            <td class="bg-gray">
+                                                &nbsp;
+
+                                            </td>
+                                        }
+
+                                    }
+
+
+                                    actual = actual.AddDays(1);
+                                }
+                            }
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+            <br />
+
+        </div>
+    </div>
+</div>

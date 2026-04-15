@@ -1,0 +1,250 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+
+@{
+    ViewBag.Title = "Administrador de empleados";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+
+    <h3>
+        Empleados
+        <small>Administra los empleados del sistema.</small>
+        @Html.AntiForgeryToken()
+        <input type="hidden" value="@P.ToStringVal()" id="acl" />
+    </h3>
+
+
+<div class="panel-container" id="mainrow">
+    <div class="panel-left">
+        <div class="row">
+            <div class="col-lg-12">
+                <div role="tabpanel" id="tabpanel">
+                    <!-- Nav tabs-->
+                    <ul role="tablist" class="nav nav-tabs">
+                        <li role="presentation" class="active">
+                            <a href="#panelSearch" aria-controls="panelSearch" role="tab" data-toggle="tab">Búsqueda</a>
+                        </li>
+                    </ul>
+                    <!-- Tab panes-->
+                    <div class="tab-content">
+                        <div id="panelSearch" role="tabpanel" class="tab-pane active">
+                            <form role="form" id="frmfilter">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-left">
+                                            <button type="button" class="mb-sm btn btn-default" onclick="ClearFilter()">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-right">
+                                            <button type="button" class="mb-sm btn btn-warning" onclick="ApplyFilter()">Bucar</button>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Palabra/texto</label>
+                                            <input type="text" name="SContenido" id="SContenido" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Género</label>
+                                            <select name="SGenero" id="SGenero" class="form-control">
+                                                <option value="0">Cualquiera</option>
+                                                <option value="2">Femenino</option>
+                                                <option value="1">Masculino</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Asignación</label>
+                                            <select name="TipoAsignacion" id="TipoAsignacion" class="form-control">
+                                                <option value="1">Cualquiera</option>
+                                                <option value="2">Asignados a proyecto</option>
+                                                <option value="3">Sin asignar a proyecto</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="checkbox c-checkbox" style="padding-left:20px;">
+                                        <label>
+                                            <input type="checkbox" checked name="isActive" id="isActive" />
+                                            <span class="fa fa-check"></span><label for="isActive" class="text-bold">Activo</label>
+                                        </label>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="splitter">
+    </div>
+    <div class="panel-right">
+        <div class="row">
+            <div class="col-lg-12" id="empleados">
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12 col-md-12">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-12 col-sm-12">
+
+                            </div>
+
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="pull-right">
+                                    <div class="btn-group mb-sm">
+                                        <button type="button"
+                                                data-toggle="tooltip" data-placement="top" title="Código de barras de empleado seleccionado"
+                                                class="btn btn-default" id="BtnBarCode">
+                                            <i class="fa fa-qrcode"></i>
+                                        </button>
+                                        @if (P.Escritura)
+                                        {
+                                            <button type="button"
+                                                    data-toggle="tooltip" data-placement="top" title="Cambiar contraseña de empleado seleccionado"
+                                                    class="btn btn-default" id="BtnChangePass">
+                                                <i class="fa fa-key"></i>
+                                            </button>
+                                            <button type="button"
+                                                    data-toggle="tooltip" data-placement="top" title="Reactiva el usuario seleccionado"
+                                                    class="btn btn-default" id="BtnReactivar">
+                                                <i class="fa fa-check"></i>
+                                            </button>
+                                        }
+
+                                    </div>
+                                    <div class="btn-group">
+                                        @if (P.Escritura)
+                                        {
+                                            <div class="btn-group mb-sm"
+                                                 data-toggle="tooltip" data-placement="top" title="Añade empleado(s)">
+                                                <button type="button" class="btn btn-default" data-toggle="dropdown">
+                                                    <i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                                    <span class="caret"></span>
+                                                </button>
+                                                <ul role="menu" class="dropdown-menu">
+                                                    <li>
+                                                        <a href="#" id="BtnAddEmpUnico">Único</a>
+                                                    </li>
+                                                    <li class="divider"></li>
+                                                    <li>
+                                                        <a href="#" id="BtnAddCSV">Desde Excel</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="#" id="BtnAddDownloadCSV">Descargar Excel</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="btn-group mb-sm"
+                                                 data-toggle="tooltip" data-placement="top" title="Editar empleado seleccionado">
+                                                <button type="button" class="btn btn-default" data-toggle="dropdown">
+                                                    <i class="fa fa-pencil"></i>&nbsp;&nbsp;
+                                                    <span class="caret"></span>
+                                                </button>
+                                                <ul role="menu" class="dropdown-menu">
+                                                    <li>
+                                                        <a href="#" id="BtnEditCuenta">Cuenta</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="#" id="BtnEditAdicional">Información adicional</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="#" id="BtnEditFoto">Fotografía</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        }
+
+
+                                        @if (P.Eliminacion)
+                                        {
+                                            <button type="button"
+                                                    data-toggle="tooltip" data-placement="top" title="Eliminar empleados seleccionados"
+                                                    class="btn btn-default" id="BtnDelEmp">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        }
+
+                                        <button type="button"
+                                                data-toggle="tooltip" data-placement="top" title="Seleccionar columnas a mostrar"
+                                                class="btn btn-default" id="BtnPickColumn">
+                                            <i class="fa fa-th"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id="listaEmps" class="col-lg-12">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "Empleados", new { Area = "proyectos" }, new { id = "baseurl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+    <iframe id="dowload"></iframe>
+</div>
+
+
+@section BodyArea {
+
+    @Html.Partial("_EditorEmpleadoUnico", new Empleado())
+
+    @Html.Partial("_EditorEmpleadoInfoAdicional", new Empleado())
+    <div class="hide">
+        @Html.Partial("_ChangePasswordEmpleado")
+    </div>
+
+    @Html.Partial("_SelectorColumnasEmp");
+
+    @Html.Partial("_ModalGeneral");
+
+    @Html.Partial("_ModalUploadMassFile");
+
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+    @Styles.Render("~/bundles/datetimePickerCss")
+    @Styles.Render("~/plugins/imagecropperStyles")
+
+
+}
+
+@section scripts{
+
+    @Scripts.Render("~/bundles/moment")
+    @Scripts.Render("~/bundles/datetimePicker")
+    @Scripts.Render("~/plugins/imagecropper")
+    @Scripts.Render("~/bundles/filestyle")
+
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Scripts/app/comunes/TablaComun.js"></script>
+
+    <script src="~/Scripts/app/proyectos/Empleados/empleados-principal.js"></script>
+    <script src="~/Scripts/app/proyectos/Empleados/empleados-grid.js"></script>
+    <script src="~/Scripts/app/proyectos/Empleados/empleados-foto.js"></script>
+
+    <script src="~/Scripts/app/proyectos/Empleados/ControladorEmpleados.js"></script>
+}

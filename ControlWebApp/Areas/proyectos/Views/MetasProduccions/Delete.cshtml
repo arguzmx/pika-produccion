@@ -1,0 +1,49 @@
+﻿@model DBModelSQL.DataModel.MetaProduccion
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Eliminar entrega</h2>
+
+<h3>¿Esta Ud. Seguro de eliminar la entrega?</h3>
+<div>
+    <h4>MetaProduccion</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaMeta)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaMeta)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Proyecto.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Proyecto.Nombre)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-default" /> |
+            @Html.ActionLink("Regresar", "Index", "MetasProduccions", new { area = "proyectos", IdProyecto = Model.IdProyecto}, null)
+        </div>
+    }
+</div>

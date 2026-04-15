@@ -1,0 +1,1960 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="CapturasMetadatos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CapturasMetadatosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CapturasMetadatosResult" type="tns:ArrayOfDuplaKiosko" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfDuplaKiosko">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DuplaKiosko" nillable="true" type="tns:DuplaKiosko" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DuplaKiosko">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="EstablecRutaCaja">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Ruta" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EstablecRutaCajaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EstablecRutaCajaResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EstablecEstadoCaja">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="estado" type="s:short" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EstablecEstadoCajaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EstablecEstadoCajaResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LotesProyecto">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IdTipoLote" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LotesProyectoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LotesProyectoResult" type="tns:ArrayOfDuplaKiosko" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpleadoBySession">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpleadoBySessionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEmpleadoBySessionResult" type="tns:EmpleadoProyecto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EmpleadoProyecto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdEmpleado" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdUnico" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Apellidos" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Contrasena" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeSistema" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AdministradorSistema" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTipoLotesConPlugin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IdPlugin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTipoLotesConPluginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTipoLotesConPluginResult" type="tns:ArrayOfListaDuplas" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfListaDuplas">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ListaDuplas" nillable="true" type="tns:ListaDuplas" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ListaDuplas">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Items" type="tns:ArrayOfDuplaKiosko" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetProyectosUsuario">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IdEmpleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProyectosUsuarioResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProyectosUsuarioResult" type="tns:ArrayOfDuplaKiosko" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EliminarExpedientesCaja">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="TotalExpedientes" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EliminarExpedientesCajaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EliminarExpedientesCajaResult" type="tns:ArrayOfDuplaKiosko" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertarExpedientesCaja">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="TotalExpedientes" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertarExpedientesCajaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertarExpedientesCajaResult" type="tns:ArrayOfDuplaKiosko" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaExpedientesCaja">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="TotalExpedientes" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="MedioAlterno" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaExpedientesCajaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaExpedientesCajaResult" type="tns:RespuestaAPI" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RespuestaAPI">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Tiempo" type="s:double" />
+          <s:element minOccurs="0" maxOccurs="1" name="Parametros" type="tns:ArrayOfDuplaKiosko" />
+          <s:element minOccurs="1" maxOccurs="1" name="TieneErrores" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Errores" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ObtieneExpedientes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtieneExpedientesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtieneExpedientesResult" type="tns:ArrayOfDuplaKiosko" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EstableceMedioAlterno">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="MedioAlterno" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EstableceMedioAlternoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EstableceMedioAlternoResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EnrollClient">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fingerprint" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EnrollClientResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EnrollClientResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHistorialCaja">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHistorialCajaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHistorialCajaResult" type="tns:HistorialCaJa" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="HistorialCaJa">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoInterno" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CantidadExpedientes" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CantidadPaginas" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Historial" type="tns:ArrayOfElementoHistorial" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfElementoHistorial">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ElementoHistorial" nillable="true" type="tns:ElementoHistorial" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ElementoHistorial">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="FechaInicio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FechaCierre" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Etapa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Empleado" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AsignarProceso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="bypass" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="PluginId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignarProcesoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AsignarProcesoResult" type="tns:EstadoAsignacion" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="EstadoAsignacion">
+        <s:restriction base="s:string">
+          <s:enumeration value="asignada" />
+          <s:enumeration value="en_uso" />
+          <s:enumeration value="sin_empleado" />
+          <s:enumeration value="caja_invalida" />
+          <s:enumeration value="empleado_actividad_actual" />
+          <s:enumeration value="empelado_inexistente" />
+          <s:enumeration value="ejecucion_no_disponible" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="AsignacionActual">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="bypass" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="PluginId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignacionActualResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AsignacionActualResult" type="tns:AsignacionPlugin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AsignacionPlugin">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdInstanciaPlugin" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdHistorialProceso" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdEstadoActual" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdPlugin" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="tns:EstadoAsignacion" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AsignarProcesoPlugin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="bypass" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="PluginId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignarProcesoPluginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AsignarProcesoPluginResult" type="tns:AsignacionPlugin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ActualizaIndiceExpedienteBulk">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="expedientes" type="tns:ArrayOfActualizacionExpediente" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdHistorial" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdEstadoActual" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Plugin" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdPlugin" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfActualizacionExpediente">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ActualizacionExpediente" nillable="true" type="tns:ActualizacionExpediente" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ActualizacionExpediente">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdExpediente" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="Indice" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Path" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="filecount" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Localizacion" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ActualizaIndiceExpedienteBulkResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ActualizaIndiceExpedienteBulkResult" type="tns:EstadoCaptura" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="EstadoCaptura">
+        <s:restriction base="s:string">
+          <s:enumeration value="SinCaptura" />
+          <s:enumeration value="SinCampos" />
+          <s:enumeration value="EnEjecucion" />
+          <s:enumeration value="Finalizada" />
+          <s:enumeration value="Incompleta" />
+          <s:enumeration value="Inexistente" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="FinalizarProceso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="bypass" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="PluginId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FinalizarProcesoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="FinalizarProcesoResult" type="tns:EstadoFinalizacion" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="EstadoFinalizacion">
+        <s:restriction base="s:string">
+          <s:enumeration value="ninguno" />
+          <s:enumeration value="finalizado" />
+          <s:enumeration value="caja_invalida" />
+          <s:enumeration value="empelado_inexistente" />
+          <s:enumeration value="caja_novalida_empleado" />
+          <s:enumeration value="error_sistema" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="Demo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DemoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DemoResult" type="tns:EstadoCaptura" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FinalizarProcesoPlugin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="bypass" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="PluginId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="PluginInstaceId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="HistorialProcesoId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EstadoActualId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FinalizarProcesoPluginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="FinalizarProcesoPluginResult" type="tns:EstadoFinalizacion" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignaErrorProceso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Idcaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Errror" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEmpleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AsignaErrorProcesoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AsignaErrorProcesoResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getPlugins">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getPluginsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getPluginsResult" type="tns:ArrayOfPlugin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPlugin">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Plugin" nillable="true" type="tns:Plugin" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Plugin">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Target" type="tns:OSTarget" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="tns:PluginStatus" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeveloperId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" default="ninguno" name="ActorType" type="tns:TipoActorEtapaProceso" />
+          <s:element minOccurs="1" maxOccurs="1" name="PublishingDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Id" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Version" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="OSTarget">
+        <s:list>
+          <s:simpleType>
+            <s:restriction base="s:string">
+              <s:enumeration value="None" />
+              <s:enumeration value="Web" />
+              <s:enumeration value="Windows" />
+              <s:enumeration value="XAndroid" />
+              <s:enumeration value="XIOs" />
+              <s:enumeration value="XUWP" />
+            </s:restriction>
+          </s:simpleType>
+        </s:list>
+      </s:simpleType>
+      <s:simpleType name="PluginStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="Development" />
+          <s:enumeration value="Testing" />
+          <s:enumeration value="Productive" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="TipoActorEtapaProceso">
+        <s:restriction base="s:string">
+          <s:enumeration value="ninguno" />
+          <s:enumeration value="usuario" />
+          <s:enumeration value="sistema" />
+          <s:enumeration value="api" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ValidToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidTokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidTokenResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpleados">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpleadosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEmpleadosResult" type="tns:ArrayOfEmpleadoProyecto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEmpleadoProyecto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EmpleadoProyecto" nillable="true" type="tns:EmpleadoProyecto" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetProyectos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProyectosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProyectosResult" type="tns:ArrayOfProyecto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfProyecto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Proyecto" nillable="true" type="tns:Proyecto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Proyecto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FechaCreacion" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="NombreSupervisor" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Direccion" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:short" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTiposLote">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTiposLoteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTiposLoteResult" type="tns:ArrayOfTipoLote" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTipoLote">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="TipoLote" nillable="true" type="tns:TipoLote" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TipoLote">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdTipoLote" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descripcion" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetUserAvatar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserAvatarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserAvatarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEtapasLote">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEtapasLoteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEtapasLoteResult" type="tns:ArrayOfEtapaProceso" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEtapaProceso">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EtapaProceso" nillable="true" type="tns:EtapaProceso" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EtapaProceso">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProcesoPadre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Etapa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descripcion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" default="ninguno" name="TipoEtapaProceso" type="tns:TipoEstadoEtapaProceso" />
+          <s:element minOccurs="0" maxOccurs="1" default="ninguno" name="TipoActorEtapaProceso" type="tns:TipoActorEtapaProceso" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoObjetoSistemaId" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProcesoId" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoProcesoEtapaId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AgenteEjecucionId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TareaAgenteEjecucionId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Indice" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoObjetoAplicable" type="s:short" />
+          <s:element minOccurs="1" maxOccurs="1" name="RequiereRuta" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="RequiereValidacionSupervidor" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoSeleccion" type="s:short" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoEjecucion" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="EtiquetaReporteo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Paralela" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="VotoComplecion" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="RamaComplecion" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoEtapa" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdTipoLote" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PluginId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" default="false" name="Elminada" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TipoEstadoEtapaProceso">
+        <s:restriction base="s:string">
+          <s:enumeration value="ninguno" />
+          <s:enumeration value="inicial" />
+          <s:enumeration value="intermedio" />
+          <s:enumeration value="final" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="Login">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="contrasena" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LoginResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCajasPlugin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idproyecto" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idtipolote" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idlote" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idetapa" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="rows" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCajasPluginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCajasPluginResult" type="tns:ArrayOfCajaAgente" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfCajaAgente">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CajaAgente" nillable="true" type="tns:CajaAgente" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CajaAgente">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Expedientes" type="tns:ArrayOfExpedienteAgente" />
+          <s:element minOccurs="1" maxOccurs="1" name="EnEjecucion" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdSitioLaboral" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdLote" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoInterno" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoExterno" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Indice" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdEmpleado" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FechaAsignacion" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProcesoFinalizado" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConteoExpedientes" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EstadoCaja" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdTipoLote" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="Ruta" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdInstanciaPlugin" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdHistorialProceso" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdEstadoActual" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdPlugin" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CantidadArchivos" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfExpedienteAgente">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ExpedienteAgente" nillable="true" type="tns:ExpedienteAgente" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExpedienteAgente">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdExpediente" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdSitioLaboral" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoInterno" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoExterno" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Indice" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="Contenido" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetExpedientesCajasPlugin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idcaja" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetExpedientesCajasPluginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetExpedientesCajasPluginResult" type="tns:ArrayOfExpedienteAgente" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCajasEmplieado">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idempleado" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idetapa" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCajasEmplieadoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCajasEmplieadoResult" type="tns:ArrayOfCaja" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfCaja">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Caja" nillable="true" type="tns:Caja" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Caja">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdCaja" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdSitioLaboral" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdLote" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoInterno" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoExterno" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Indice" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdEmpleado" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FechaAsignacion" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProcesoFinalizado" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConteoExpedientes" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EstadoCaja" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdTipoLote" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FisicoLocalizado" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutaFisica" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpedientesFisicos" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DiferenciaFisica" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="CantidadArchivos" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpedientesCMS" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" default="false" name="DigitalizacionAlterna" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Ruta" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetLotes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="tipolote" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLotesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLotesResult" type="tns:ArrayOfDuplaKiosko" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetElementoDisponibles">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdTipoLote" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapaProceso" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="IdLote" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="itemcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="rows" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetElementoDisponiblesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetElementoDisponiblesResult" type="tns:ResultadoBusquedaElementoEtapa" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultadoBusquedaElementoEtapa">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalResultados" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Pagina" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TamanoPagina" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPaginas" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ElementosEtapa" type="tns:ArrayOfCaja" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CajaFactibleEstado">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IdEtapa" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IdProyecto" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CajaFactibleEstadoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CajaFactibleEstadoResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CapturasMetadatosSoapIn">
+    <wsdl:part name="parameters" element="tns:CapturasMetadatos" />
+  </wsdl:message>
+  <wsdl:message name="CapturasMetadatosSoapOut">
+    <wsdl:part name="parameters" element="tns:CapturasMetadatosResponse" />
+  </wsdl:message>
+  <wsdl:message name="EstablecRutaCajaSoapIn">
+    <wsdl:part name="parameters" element="tns:EstablecRutaCaja" />
+  </wsdl:message>
+  <wsdl:message name="EstablecRutaCajaSoapOut">
+    <wsdl:part name="parameters" element="tns:EstablecRutaCajaResponse" />
+  </wsdl:message>
+  <wsdl:message name="EstablecEstadoCajaSoapIn">
+    <wsdl:part name="parameters" element="tns:EstablecEstadoCaja" />
+  </wsdl:message>
+  <wsdl:message name="EstablecEstadoCajaSoapOut">
+    <wsdl:part name="parameters" element="tns:EstablecEstadoCajaResponse" />
+  </wsdl:message>
+  <wsdl:message name="LotesProyectoSoapIn">
+    <wsdl:part name="parameters" element="tns:LotesProyecto" />
+  </wsdl:message>
+  <wsdl:message name="LotesProyectoSoapOut">
+    <wsdl:part name="parameters" element="tns:LotesProyectoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpleadoBySessionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmpleadoBySession" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpleadoBySessionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmpleadoBySessionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTipoLotesConPluginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTipoLotesConPlugin" />
+  </wsdl:message>
+  <wsdl:message name="GetTipoLotesConPluginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTipoLotesConPluginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProyectosUsuarioSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProyectosUsuario" />
+  </wsdl:message>
+  <wsdl:message name="GetProyectosUsuarioSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProyectosUsuarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="EliminarExpedientesCajaSoapIn">
+    <wsdl:part name="parameters" element="tns:EliminarExpedientesCaja" />
+  </wsdl:message>
+  <wsdl:message name="EliminarExpedientesCajaSoapOut">
+    <wsdl:part name="parameters" element="tns:EliminarExpedientesCajaResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertarExpedientesCajaSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertarExpedientesCaja" />
+  </wsdl:message>
+  <wsdl:message name="InsertarExpedientesCajaSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertarExpedientesCajaResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaExpedientesCajaSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaExpedientesCaja" />
+  </wsdl:message>
+  <wsdl:message name="CreaExpedientesCajaSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaExpedientesCajaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtieneExpedientesSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtieneExpedientes" />
+  </wsdl:message>
+  <wsdl:message name="ObtieneExpedientesSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtieneExpedientesResponse" />
+  </wsdl:message>
+  <wsdl:message name="EstableceMedioAlternoSoapIn">
+    <wsdl:part name="parameters" element="tns:EstableceMedioAlterno" />
+  </wsdl:message>
+  <wsdl:message name="EstableceMedioAlternoSoapOut">
+    <wsdl:part name="parameters" element="tns:EstableceMedioAlternoResponse" />
+  </wsdl:message>
+  <wsdl:message name="EnrollClientSoapIn">
+    <wsdl:part name="parameters" element="tns:EnrollClient" />
+  </wsdl:message>
+  <wsdl:message name="EnrollClientSoapOut">
+    <wsdl:part name="parameters" element="tns:EnrollClientResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHistorialCajaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHistorialCaja" />
+  </wsdl:message>
+  <wsdl:message name="GetHistorialCajaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHistorialCajaResponse" />
+  </wsdl:message>
+  <wsdl:message name="AsignarProcesoSoapIn">
+    <wsdl:part name="parameters" element="tns:AsignarProceso" />
+  </wsdl:message>
+  <wsdl:message name="AsignarProcesoSoapOut">
+    <wsdl:part name="parameters" element="tns:AsignarProcesoResponse" />
+  </wsdl:message>
+  <wsdl:message name="AsignacionActualSoapIn">
+    <wsdl:part name="parameters" element="tns:AsignacionActual" />
+  </wsdl:message>
+  <wsdl:message name="AsignacionActualSoapOut">
+    <wsdl:part name="parameters" element="tns:AsignacionActualResponse" />
+  </wsdl:message>
+  <wsdl:message name="AsignarProcesoPluginSoapIn">
+    <wsdl:part name="parameters" element="tns:AsignarProcesoPlugin" />
+  </wsdl:message>
+  <wsdl:message name="AsignarProcesoPluginSoapOut">
+    <wsdl:part name="parameters" element="tns:AsignarProcesoPluginResponse" />
+  </wsdl:message>
+  <wsdl:message name="ActualizaIndiceExpedienteBulkSoapIn">
+    <wsdl:part name="parameters" element="tns:ActualizaIndiceExpedienteBulk" />
+  </wsdl:message>
+  <wsdl:message name="ActualizaIndiceExpedienteBulkSoapOut">
+    <wsdl:part name="parameters" element="tns:ActualizaIndiceExpedienteBulkResponse" />
+  </wsdl:message>
+  <wsdl:message name="FinalizarProcesoSoapIn">
+    <wsdl:part name="parameters" element="tns:FinalizarProceso" />
+  </wsdl:message>
+  <wsdl:message name="FinalizarProcesoSoapOut">
+    <wsdl:part name="parameters" element="tns:FinalizarProcesoResponse" />
+  </wsdl:message>
+  <wsdl:message name="DemoSoapIn">
+    <wsdl:part name="parameters" element="tns:Demo" />
+  </wsdl:message>
+  <wsdl:message name="DemoSoapOut">
+    <wsdl:part name="parameters" element="tns:DemoResponse" />
+  </wsdl:message>
+  <wsdl:message name="FinalizarProcesoPluginSoapIn">
+    <wsdl:part name="parameters" element="tns:FinalizarProcesoPlugin" />
+  </wsdl:message>
+  <wsdl:message name="FinalizarProcesoPluginSoapOut">
+    <wsdl:part name="parameters" element="tns:FinalizarProcesoPluginResponse" />
+  </wsdl:message>
+  <wsdl:message name="AsignaErrorProcesoSoapIn">
+    <wsdl:part name="parameters" element="tns:AsignaErrorProceso" />
+  </wsdl:message>
+  <wsdl:message name="AsignaErrorProcesoSoapOut">
+    <wsdl:part name="parameters" element="tns:AsignaErrorProcesoResponse" />
+  </wsdl:message>
+  <wsdl:message name="getPluginsSoapIn">
+    <wsdl:part name="parameters" element="tns:getPlugins" />
+  </wsdl:message>
+  <wsdl:message name="getPluginsSoapOut">
+    <wsdl:part name="parameters" element="tns:getPluginsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidTokenSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidToken" />
+  </wsdl:message>
+  <wsdl:message name="ValidTokenSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpleadosSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmpleados" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpleadosSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmpleadosResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProyectosSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProyectos" />
+  </wsdl:message>
+  <wsdl:message name="GetProyectosSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProyectosResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTiposLoteSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTiposLote" />
+  </wsdl:message>
+  <wsdl:message name="GetTiposLoteSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTiposLoteResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserAvatarSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserAvatar" />
+  </wsdl:message>
+  <wsdl:message name="GetUserAvatarSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserAvatarResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEtapasLoteSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEtapasLote" />
+  </wsdl:message>
+  <wsdl:message name="GetEtapasLoteSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEtapasLoteResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCajasPluginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCajasPlugin" />
+  </wsdl:message>
+  <wsdl:message name="GetCajasPluginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCajasPluginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetExpedientesCajasPluginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetExpedientesCajasPlugin" />
+  </wsdl:message>
+  <wsdl:message name="GetExpedientesCajasPluginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetExpedientesCajasPluginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCajasEmplieadoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCajasEmplieado" />
+  </wsdl:message>
+  <wsdl:message name="GetCajasEmplieadoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCajasEmplieadoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLotesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLotes" />
+  </wsdl:message>
+  <wsdl:message name="GetLotesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLotesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetElementoDisponiblesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetElementoDisponibles" />
+  </wsdl:message>
+  <wsdl:message name="GetElementoDisponiblesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetElementoDisponiblesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CajaFactibleEstadoSoapIn">
+    <wsdl:part name="parameters" element="tns:CajaFactibleEstado" />
+  </wsdl:message>
+  <wsdl:message name="CajaFactibleEstadoSoapOut">
+    <wsdl:part name="parameters" element="tns:CajaFactibleEstadoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="kioskSoap">
+    <wsdl:operation name="CapturasMetadatos">
+      <wsdl:input message="tns:CapturasMetadatosSoapIn" />
+      <wsdl:output message="tns:CapturasMetadatosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EstablecRutaCaja">
+      <wsdl:input message="tns:EstablecRutaCajaSoapIn" />
+      <wsdl:output message="tns:EstablecRutaCajaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EstablecEstadoCaja">
+      <wsdl:input message="tns:EstablecEstadoCajaSoapIn" />
+      <wsdl:output message="tns:EstablecEstadoCajaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LotesProyecto">
+      <wsdl:input message="tns:LotesProyectoSoapIn" />
+      <wsdl:output message="tns:LotesProyectoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpleadoBySession">
+      <wsdl:input message="tns:GetEmpleadoBySessionSoapIn" />
+      <wsdl:output message="tns:GetEmpleadoBySessionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoLotesConPlugin">
+      <wsdl:input message="tns:GetTipoLotesConPluginSoapIn" />
+      <wsdl:output message="tns:GetTipoLotesConPluginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProyectosUsuario">
+      <wsdl:input message="tns:GetProyectosUsuarioSoapIn" />
+      <wsdl:output message="tns:GetProyectosUsuarioSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EliminarExpedientesCaja">
+      <wsdl:input message="tns:EliminarExpedientesCajaSoapIn" />
+      <wsdl:output message="tns:EliminarExpedientesCajaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarExpedientesCaja">
+      <wsdl:input message="tns:InsertarExpedientesCajaSoapIn" />
+      <wsdl:output message="tns:InsertarExpedientesCajaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaExpedientesCaja">
+      <wsdl:input message="tns:CreaExpedientesCajaSoapIn" />
+      <wsdl:output message="tns:CreaExpedientesCajaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtieneExpedientes">
+      <wsdl:input message="tns:ObtieneExpedientesSoapIn" />
+      <wsdl:output message="tns:ObtieneExpedientesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EstableceMedioAlterno">
+      <wsdl:input message="tns:EstableceMedioAlternoSoapIn" />
+      <wsdl:output message="tns:EstableceMedioAlternoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EnrollClient">
+      <wsdl:input message="tns:EnrollClientSoapIn" />
+      <wsdl:output message="tns:EnrollClientSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHistorialCaja">
+      <wsdl:input message="tns:GetHistorialCajaSoapIn" />
+      <wsdl:output message="tns:GetHistorialCajaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignarProceso">
+      <wsdl:input message="tns:AsignarProcesoSoapIn" />
+      <wsdl:output message="tns:AsignarProcesoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignacionActual">
+      <wsdl:input message="tns:AsignacionActualSoapIn" />
+      <wsdl:output message="tns:AsignacionActualSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignarProcesoPlugin">
+      <wsdl:input message="tns:AsignarProcesoPluginSoapIn" />
+      <wsdl:output message="tns:AsignarProcesoPluginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaIndiceExpedienteBulk">
+      <wsdl:input message="tns:ActualizaIndiceExpedienteBulkSoapIn" />
+      <wsdl:output message="tns:ActualizaIndiceExpedienteBulkSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarProceso">
+      <wsdl:input message="tns:FinalizarProcesoSoapIn" />
+      <wsdl:output message="tns:FinalizarProcesoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Demo">
+      <wsdl:input message="tns:DemoSoapIn" />
+      <wsdl:output message="tns:DemoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarProcesoPlugin">
+      <wsdl:input message="tns:FinalizarProcesoPluginSoapIn" />
+      <wsdl:output message="tns:FinalizarProcesoPluginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AsignaErrorProceso">
+      <wsdl:input message="tns:AsignaErrorProcesoSoapIn" />
+      <wsdl:output message="tns:AsignaErrorProcesoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getPlugins">
+      <wsdl:input message="tns:getPluginsSoapIn" />
+      <wsdl:output message="tns:getPluginsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidToken">
+      <wsdl:input message="tns:ValidTokenSoapIn" />
+      <wsdl:output message="tns:ValidTokenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpleados">
+      <wsdl:input message="tns:GetEmpleadosSoapIn" />
+      <wsdl:output message="tns:GetEmpleadosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProyectos">
+      <wsdl:input message="tns:GetProyectosSoapIn" />
+      <wsdl:output message="tns:GetProyectosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTiposLote">
+      <wsdl:input message="tns:GetTiposLoteSoapIn" />
+      <wsdl:output message="tns:GetTiposLoteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAvatar">
+      <wsdl:input message="tns:GetUserAvatarSoapIn" />
+      <wsdl:output message="tns:GetUserAvatarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEtapasLote">
+      <wsdl:input message="tns:GetEtapasLoteSoapIn" />
+      <wsdl:output message="tns:GetEtapasLoteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCajasPlugin">
+      <wsdl:input message="tns:GetCajasPluginSoapIn" />
+      <wsdl:output message="tns:GetCajasPluginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetExpedientesCajasPlugin">
+      <wsdl:input message="tns:GetExpedientesCajasPluginSoapIn" />
+      <wsdl:output message="tns:GetExpedientesCajasPluginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCajasEmplieado">
+      <wsdl:input message="tns:GetCajasEmplieadoSoapIn" />
+      <wsdl:output message="tns:GetCajasEmplieadoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLotes">
+      <wsdl:input message="tns:GetLotesSoapIn" />
+      <wsdl:output message="tns:GetLotesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetElementoDisponibles">
+      <wsdl:input message="tns:GetElementoDisponiblesSoapIn" />
+      <wsdl:output message="tns:GetElementoDisponiblesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CajaFactibleEstado">
+      <wsdl:input message="tns:CajaFactibleEstadoSoapIn" />
+      <wsdl:output message="tns:CajaFactibleEstadoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="kioskSoap" type="tns:kioskSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CapturasMetadatos">
+      <soap:operation soapAction="http://tempuri.org/CapturasMetadatos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EstablecRutaCaja">
+      <soap:operation soapAction="http://tempuri.org/EstablecRutaCaja" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EstablecEstadoCaja">
+      <soap:operation soapAction="http://tempuri.org/EstablecEstadoCaja" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LotesProyecto">
+      <soap:operation soapAction="http://tempuri.org/LotesProyecto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpleadoBySession">
+      <soap:operation soapAction="http://tempuri.org/GetEmpleadoBySession" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoLotesConPlugin">
+      <soap:operation soapAction="http://tempuri.org/GetTipoLotesConPlugin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProyectosUsuario">
+      <soap:operation soapAction="http://tempuri.org/GetProyectosUsuario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarExpedientesCaja">
+      <soap:operation soapAction="http://tempuri.org/EliminarExpedientesCaja" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarExpedientesCaja">
+      <soap:operation soapAction="http://tempuri.org/InsertarExpedientesCaja" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaExpedientesCaja">
+      <soap:operation soapAction="http://tempuri.org/CreaExpedientesCaja" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtieneExpedientes">
+      <soap:operation soapAction="http://tempuri.org/ObtieneExpedientes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EstableceMedioAlterno">
+      <soap:operation soapAction="http://tempuri.org/EstableceMedioAlterno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnrollClient">
+      <soap:operation soapAction="http://tempuri.org/EnrollClient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHistorialCaja">
+      <soap:operation soapAction="http://tempuri.org/GetHistorialCaja" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignarProceso">
+      <soap:operation soapAction="http://tempuri.org/AsignarProceso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignacionActual">
+      <soap:operation soapAction="http://tempuri.org/AsignacionActual" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignarProcesoPlugin">
+      <soap:operation soapAction="http://tempuri.org/AsignarProcesoPlugin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaIndiceExpedienteBulk">
+      <soap:operation soapAction="http://tempuri.org/ActualizaIndiceExpedienteBulk" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarProceso">
+      <soap:operation soapAction="http://tempuri.org/FinalizarProceso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Demo">
+      <soap:operation soapAction="http://tempuri.org/Demo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarProcesoPlugin">
+      <soap:operation soapAction="http://tempuri.org/FinalizarProcesoPlugin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaErrorProceso">
+      <soap:operation soapAction="http://tempuri.org/AsignaErrorProceso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPlugins">
+      <soap:operation soapAction="http://tempuri.org/getPlugins" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidToken">
+      <soap:operation soapAction="http://tempuri.org/ValidToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpleados">
+      <soap:operation soapAction="http://tempuri.org/GetEmpleados" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProyectos">
+      <soap:operation soapAction="http://tempuri.org/GetProyectos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTiposLote">
+      <soap:operation soapAction="http://tempuri.org/GetTiposLote" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAvatar">
+      <soap:operation soapAction="http://tempuri.org/GetUserAvatar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEtapasLote">
+      <soap:operation soapAction="http://tempuri.org/GetEtapasLote" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCajasPlugin">
+      <soap:operation soapAction="http://tempuri.org/GetCajasPlugin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExpedientesCajasPlugin">
+      <soap:operation soapAction="http://tempuri.org/GetExpedientesCajasPlugin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCajasEmplieado">
+      <soap:operation soapAction="http://tempuri.org/GetCajasEmplieado" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLotes">
+      <soap:operation soapAction="http://tempuri.org/GetLotes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetElementoDisponibles">
+      <soap:operation soapAction="http://tempuri.org/GetElementoDisponibles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CajaFactibleEstado">
+      <soap:operation soapAction="http://tempuri.org/CajaFactibleEstado" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="kioskSoap12" type="tns:kioskSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CapturasMetadatos">
+      <soap12:operation soapAction="http://tempuri.org/CapturasMetadatos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EstablecRutaCaja">
+      <soap12:operation soapAction="http://tempuri.org/EstablecRutaCaja" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EstablecEstadoCaja">
+      <soap12:operation soapAction="http://tempuri.org/EstablecEstadoCaja" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LotesProyecto">
+      <soap12:operation soapAction="http://tempuri.org/LotesProyecto" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpleadoBySession">
+      <soap12:operation soapAction="http://tempuri.org/GetEmpleadoBySession" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTipoLotesConPlugin">
+      <soap12:operation soapAction="http://tempuri.org/GetTipoLotesConPlugin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProyectosUsuario">
+      <soap12:operation soapAction="http://tempuri.org/GetProyectosUsuario" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarExpedientesCaja">
+      <soap12:operation soapAction="http://tempuri.org/EliminarExpedientesCaja" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarExpedientesCaja">
+      <soap12:operation soapAction="http://tempuri.org/InsertarExpedientesCaja" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaExpedientesCaja">
+      <soap12:operation soapAction="http://tempuri.org/CreaExpedientesCaja" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtieneExpedientes">
+      <soap12:operation soapAction="http://tempuri.org/ObtieneExpedientes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EstableceMedioAlterno">
+      <soap12:operation soapAction="http://tempuri.org/EstableceMedioAlterno" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnrollClient">
+      <soap12:operation soapAction="http://tempuri.org/EnrollClient" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHistorialCaja">
+      <soap12:operation soapAction="http://tempuri.org/GetHistorialCaja" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignarProceso">
+      <soap12:operation soapAction="http://tempuri.org/AsignarProceso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignacionActual">
+      <soap12:operation soapAction="http://tempuri.org/AsignacionActual" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignarProcesoPlugin">
+      <soap12:operation soapAction="http://tempuri.org/AsignarProcesoPlugin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizaIndiceExpedienteBulk">
+      <soap12:operation soapAction="http://tempuri.org/ActualizaIndiceExpedienteBulk" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarProceso">
+      <soap12:operation soapAction="http://tempuri.org/FinalizarProceso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Demo">
+      <soap12:operation soapAction="http://tempuri.org/Demo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarProcesoPlugin">
+      <soap12:operation soapAction="http://tempuri.org/FinalizarProcesoPlugin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AsignaErrorProceso">
+      <soap12:operation soapAction="http://tempuri.org/AsignaErrorProceso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPlugins">
+      <soap12:operation soapAction="http://tempuri.org/getPlugins" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidToken">
+      <soap12:operation soapAction="http://tempuri.org/ValidToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpleados">
+      <soap12:operation soapAction="http://tempuri.org/GetEmpleados" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProyectos">
+      <soap12:operation soapAction="http://tempuri.org/GetProyectos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTiposLote">
+      <soap12:operation soapAction="http://tempuri.org/GetTiposLote" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAvatar">
+      <soap12:operation soapAction="http://tempuri.org/GetUserAvatar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEtapasLote">
+      <soap12:operation soapAction="http://tempuri.org/GetEtapasLote" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCajasPlugin">
+      <soap12:operation soapAction="http://tempuri.org/GetCajasPlugin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExpedientesCajasPlugin">
+      <soap12:operation soapAction="http://tempuri.org/GetExpedientesCajasPlugin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCajasEmplieado">
+      <soap12:operation soapAction="http://tempuri.org/GetCajasEmplieado" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLotes">
+      <soap12:operation soapAction="http://tempuri.org/GetLotes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetElementoDisponibles">
+      <soap12:operation soapAction="http://tempuri.org/GetElementoDisponibles" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CajaFactibleEstado">
+      <soap12:operation soapAction="http://tempuri.org/CajaFactibleEstado" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="kiosk">
+    <wsdl:port name="kioskSoap" binding="tns:kioskSoap">
+      <soap:address location="http://localhost/actl/webservices/kiosk.asmx" />
+    </wsdl:port>
+    <wsdl:port name="kioskSoap12" binding="tns:kioskSoap12">
+      <soap12:address location="http://localhost/actl/webservices/kiosk.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

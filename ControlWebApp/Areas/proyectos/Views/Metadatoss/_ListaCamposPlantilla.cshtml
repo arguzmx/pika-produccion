@@ -1,0 +1,36 @@
+﻿@using DBModelSQL.DataModel
+@using ControlDefiniciones.PantillaMetadatos
+@using ControlViewModel.PlantillaMetadatos
+@model IEnumerable<CampoPlantillaMetadatos>
+
+
+<table id="tableCamposPlantilla" class="table table-bordered" style="background:white;" cellspacing="0" width="100%">
+    <thead style="background:#A9E2F3;">
+        <tr>
+            <th>Campo</th>
+            <th>Tipo</th>
+            @*<th>Búsqueda</th>
+            <th>Externos</th>*@
+            <th>Posición</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (CampoPlantillaMetadatos t in Model)
+        {
+            <tr id="@t.IdCampoPlantillaMetadatos">
+                <td>@t.Nombre</td>
+                <td>@ListaTipoDatoCampo.getNombrePorTipo(t.TipoDato)</td>
+                @*<td>@ListaTipoDatoCampo.getNameTipoBusqueda(t.TipoBusqueda)</td>
+                <td>@ListaTipoDatoCampo.getNameExternos(t.VisibleExternos, t.VisibleCapturaExterna)</td>*@
+                <td>@(t.Indice + 1)</td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+
+
+

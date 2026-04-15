@@ -1,0 +1,5 @@
+﻿.highlight-overlay {
+    background-color: red; /* color elements as green */
+    opacity: 1;
+    pointer-events: none; /* no pointer events, allows clicking through onto the element */
+}

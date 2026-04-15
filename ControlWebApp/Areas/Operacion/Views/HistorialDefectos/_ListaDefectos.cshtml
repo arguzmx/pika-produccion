@@ -1,0 +1,137 @@
+﻿@using ControlViewModel.Operacion
+@model IEnumerable<DefectoUITable> 
+@{
+    int Total = (int)ViewData["totalregistros"];
+    int Paginas = (int)ViewData["paginas"];
+}
+
+<div class="col-lg-12 pull-right">
+
+    <div class="col-lg-3 col-lg-offset-6">
+        <div class="col-lg-4">
+            Página
+        </div>
+        <div class="col-lg-8">
+            <select name="paginas" id="paginas" class="form-control" onchange="showPage(this)">
+                @for (int i = 1; i <= Paginas; i++)
+                {
+
+                    string s = (int)ViewData["pagina"] == i ? "selected" : "";
+                    <option @s value="@i">Pagina @i.ToString()</option>
+                }
+            </select>
+        </div>
+
+    </div>
+    <div class="col-lg-3">
+        Registros <span id="totalregistros">@Total.ToString()</span>
+    </div>
+</div>
+
+<table class="table table-striped table-responsive">
+    <thead id="tableheader" onmouseout="cursorNormal(this)" onmousemove="cursorFinger(this)">
+        <tr>
+            <th></th>
+            <th onclick='sortcolumn("@Html.DisplayNameFor(model => model.Fecha)")'>
+
+                @Html.Raw(@Html.SortedTableHeader("Fecha", "Fechas", (string)ViewData["SortColumn"], (string)ViewData["SortDirection"]))
+
+            </th>
+            <th onclick='sortcolumn("@Html.DisplayNameFor(model => model.Nombre)")'>
+                @Html.Raw(@Html.SortedTableHeader("Nombre", "Defecto", (string)ViewData["SortColumn"], (string)ViewData["SortDirection"]))
+
+            </th>
+            <th onclick='sortcolumn("@Html.DisplayNameFor(model => model.Severidad)")'>
+                @Html.Raw(@Html.SortedTableHeader("Severidad", "Severidad", (string)ViewData["SortColumn"], (string)ViewData["SortDirection"]))
+            </th>
+            <th onclick='sortcolumn("@Html.DisplayNameFor(model => model.TipoElemento)")'>
+                @Html.Raw(@Html.SortedTableHeader("TipoElemento", "Tipo", (string)ViewData["SortColumn"], (string)ViewData["SortDirection"]))
+            </th>
+            <th onclick='sortcolumn("@Html.DisplayNameFor(model => model.Etapa)")'>
+                @Html.Raw(@Html.SortedTableHeader("Etapa", "Etapa", (string)ViewData["SortColumn"], (string)ViewData["SortDirection"]))
+
+            </th>
+            <th onclick='sortcolumn("@Html.DisplayNameFor(model => model.Empleado)")'>
+                @Html.Raw(@Html.SortedTableHeader("Empleado", "Empleado", (string)ViewData["SortColumn"], (string)ViewData["SortDirection"]))
+
+            </th>
+            <th onclick='sortcolumn("@Html.DisplayNameFor(model => model.Codigo)")'>
+                @Html.Raw(@Html.SortedTableHeader("Codigo", "Codigo", (string)ViewData["SortColumn"], (string)ViewData["SortDirection"]))
+
+            </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @{
+                        string divid = "plus" + item.Id.ToString();
+
+                    }
+                    <span class="renglondatos" data-content="@item.Id" onmousemove='$("#@divid").addClass("text-info");' onmouseout='$("#@divid").removeClass("text-info");'>
+                        <em class="icon-plus" style="font-size:1.5em;font-weight:bolder;" id="@divid"></em>
+                    </span>
+                </td>
+                <td>
+                    @item.Fecha.ToString("dd/MM/yyyy HH:mm:ss")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Severidad)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TipoElemento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Etapa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Empleado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Codigo)
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="col-lg-12 pull-right">
+
+    <div class="col-lg-3 col-lg-offset-6">
+        <div class="col-lg-4">
+            Página
+        </div>
+        <div class="col-lg-8">
+            <select name="paginas" id="paginas" class="form-control" onchange="showPage(this)">
+                @for (int i = 1; i <= Paginas; i++)
+                {
+
+                    string s = (int)ViewData["pagina"] == i ? "selected" : "";
+                    <option @s value="@i">Pagina @i.ToString()</option>
+                }
+            </select>
+        </div>
+
+    </div>
+    <div class="col-lg-3">
+        Registros @Total.ToString()
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        &nbsp;
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        &nbsp;
+    </div>
+</div>
+

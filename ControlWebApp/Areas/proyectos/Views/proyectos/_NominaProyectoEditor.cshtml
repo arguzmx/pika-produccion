@@ -1,0 +1,41 @@
+﻿@using  DBModelSQL.DataModel.Costos
+@model  DBModelSQL.DataModel.Costos.CostoRolProyecto
+@{ 
+    List<Moneda> Monedas = (List<Moneda>)ViewBag.Monedas;
+    List<PeriodoPago> Periodos = (List<PeriodoPago>)ViewBag.Periodos;
+
+}
+    <form role="form" id="frmNomina">
+        @Html.HiddenFor(x => x.IdProyecto)
+        @Html.HiddenFor(x => x.IdRol)
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Costo</label>
+                    <input type="number" id="Costo" name="Costo" value="@Model.Costo" class="form-control" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Moneda</label>
+                    <select name="MonedaId" id="MonedaId" class="form-control">
+                        @foreach (var item in Monedas)
+                        {
+                            <option value="@item.Id" @(Model.MonedaId == item.Id? "selected":"" )  >@item.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Periodo de pago</label>
+                    <select name="PeriodoPagoId" id="PeriodoPagoId" class="form-control">
+                        @foreach (var item in Periodos)
+                        {
+                            <option value="@item.Id" @(Model.PeriodoPagoId == item.Id? "selected":"" )>@item.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </form>

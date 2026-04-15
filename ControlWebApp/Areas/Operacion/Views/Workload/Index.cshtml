@@ -1,0 +1,50 @@
+﻿@using DBModelSQL.DataModel
+@model List<VistaEstadisticaEmpleadoAbiertos>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Tareas en Ejecución</h2>
+
+<table class="table table-bordered table-hover table-striped">
+    <thead>
+        <tr>
+            <th>
+                Fecha
+            </th>
+            <th>
+                Proceso
+            </th>
+            <th>
+                Empledo
+            </th>
+            <th>
+            </th>
+        </tr>
+    </thead>
+
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+
+
+            <tr>
+                <td>
+                    @(((DateTime)item.FechaInicio).ToString("dd/MM/yyyy HH:mm:ss"))
+                </td>
+                <td>
+                    @item.Etapa
+                </td>
+                <td>
+                    @item.NombreCompleto
+                </td>
+                <td>
+                    <span>@Html.ActionLink("Finalizar", "FinalizarProceso", new { id = item.IdHistorialProceso })</span>
+                </td>
+            </tr>
+        }
+    }
+
+</table>

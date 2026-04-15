@@ -1,0 +1,122 @@
+﻿
+@{
+    ViewBag.Title = "ListaExpedientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string IdProyecto = "";
+    string IdTipoLote = "";
+    string IdLote = "";
+
+    if (Request.Cookies["filtroExp"] != null)
+    {
+        IdProyecto = Request.Cookies["filtroExp"].Value.Split('|')[0];
+        IdTipoLote = Request.Cookies["filtroExp"].Value.Split('|')[1];
+        IdLote = Request.Cookies["filtroExp"].Value.Split('|')[2];
+    }
+}
+
+<h2>Lista de expedientes</h2>
+
+<div class="row">
+    <div class="row">
+        <div class="text-center" id="divMensaje">
+            <br />
+            <h4 class="">Seleccione Proyecto, Tipo de Lote y Lote</h4>
+        </div>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="idproyecto" id="idproyecto" value="@IdProyecto" />
+        <input type="hidden" name="idtipolote" id="idtipolote" value="@IdTipoLote" />
+        <input type="hidden" name="idlote" id="idlote" value="@IdLote" />
+        <div class="col-lg-12">
+            <div class="col-lg-8">
+                <label>Lote</label>
+                <select id="IdLote" class="form-control"></select>
+            </div>
+            <div class="col-md-4">
+                <div style="margin-top:25px;">
+                    <button type="button" id="searchButton" class="btn btn-labeled btn-info"><span class="btn-label"><i class="fa fa-search"></i></span>&nbsp;Buscar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            &nbsp;
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div id="divTableExpedientes" style="padding:20px;">
+            <div class="col-md-12">
+                <div id="">
+                    <table id="tablaExpedientes" class="table table-hover table-striped"></table>
+                    @*<table id="tablaElementosEtapaEnProceso" class="table table-hover table-striped"></table>*@
+                </div>
+                <div id="pagerTablaElementos">
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hide">
+        @Html.ActionLink("Consulta", "obtieneLotes", "ElementosEtapa", new { area = "Operacion"}, new { id = "linkObtieneLotes" })
+            @Html.ActionLink("Consulta", "obtieneEtapas", "ElementosEtapa", new { id = "linkObtieneEtapas" })
+            @Html.ActionLink("Consulta", "obtieneLotesDelTipo", "ElementosEtapa", new { area = "Operacion"}, new { id = "linkobtieneLotesExp" })
+        @Html.ActionLink("linkBookmarks", "", "bookmarks",null, new {id = "linkAsignarBookmarks" } )    
+
+        @Html.Hidden("hdnPageSize", ViewData["PageSize"])
+    </div>
+
+    <div class="modal inmodal" id="modalOperacionCaja" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                @*<div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                        <i class="fa fa-laptop modal-icon"></i>
+                        <h4 class="modal-title">Asignar caja</h4>
+                    </div>*@
+                <div class="modal-body">
+                    <div id='contentModalOperacion'>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="spinner" class="loader-demo">
+        <div class="line-scale">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+</div>
+
+@section styles{
+
+    <link href="~/Content/plugins/sweetalert/sweetalert.css" rel="stylesheet" />
+    <link href="~/Content/plugins/jqGrid/ui.jqgrid-bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/plugins/toastr/toastr.min.css" rel="stylesheet" />
+}
+
+
+@section scripts{
+    <script src="~/Scripts/plugins/modal/modal.js"></script>
+    <script src="~/Scripts/plugins/sweetalert/sweetalert.min.js"></script>
+    <script src="~/Scripts/plugins/jqGrid/i18n/grid.locale-es.js"></script>
+    <script src="~/Scripts/plugins/jqGrid/jquery.jqGrid.min.js"></script>
+    <script src="~/Scripts/app/comunes/JQGridControllerjs.js"></script>
+    <script src="~/Scripts/plugins/toastr/toastr.min.js"></script>
+    <script src="~/Scripts/app/Tasks/Expedientes/BúsquedaExpedientes.js"></script>
+    <script src="~/Scripts/app/Tasks/Expedientes/zBusquedaExpedientes.js"></script>
+}

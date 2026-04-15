@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>PIKASQL</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{7f0f521e-2e3e-4492-a071-355606ed14bd}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>PIKASQL</RootNamespace>
+    <AssemblyName>PIKASQL</AssemblyName>
+    <ModelCollation>1033,CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <DefaultCollation>Latin1_General_100_CI_AI</DefaultCollation>
+    <DefaultFilegroup>PRIMARY</DefaultFilegroup>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="Security\" />
+    <Folder Include="dbo\User Defined Types\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\Rol.sql" />
+    <Build Include="dbo\Tables\TipoLote.sql" />
+    <Build Include="dbo\Tables\DocumentoTipoLote.sql" />
+    <Build Include="dbo\Tables\SitioLaboral.sql" />
+    <Build Include="dbo\Tables\EtapaProceso.sql" />
+    <Build Include="dbo\Tables\HistorialProceso.sql" />
+    <Build Include="dbo\Tables\HorarioLaboral.sql" />
+    <Build Include="dbo\Tables\RutaRed.sql" />
+    <Build Include="dbo\Tables\PermisoEtapaRol.sql" />
+    <Build Include="dbo\Tables\TurnoHorarioLaboral.sql" />
+    <Build Include="dbo\Tables\RolSupervisado.sql" />
+    <Build Include="dbo\Tables\RolEmpleado.sql" />
+    <Build Include="dbo\Tables\DiaHorarioLaboral.sql" />
+    <Build Include="dbo\Tables\Lote.sql" />
+    <Build Include="dbo\Tables\Caja.sql" />
+    <Build Include="dbo\Tables\Expediente.sql" />
+    <Build Include="dbo\Tables\Documento.sql" />
+    <Build Include="dbo\Tables\DecisionEtapa.sql" />
+    <Build Include="dbo\Tables\EstadisticaLote.sql" />
+    <Build Include="dbo\Tables\IndicadorMetaProduccion.sql" />
+    <Build Include="dbo\Tables\RutaDocumento.sql" />
+    <Build Include="dbo\Tables\MuestreoEtapa.sql" />
+    <Build Include="dbo\Tables\HistorialMuestreo.sql" />
+    <Build Include="dbo\Tables\ResultadoMuestreo.sql" />
+    <Build Include="dbo\Tables\JustificanteAsistencia.sql" />
+    <Build Include="dbo\Tables\EstadoActualObjeto.sql" />
+    <Build Include="dbo\Tables\EventoAsistencia.sql" />
+    <Build Include="dbo\Tables\ContribucionIndicadorMetaProduccion.sql" />
+    <Build Include="dbo\Tables\SegEmpleadosTmp.sql" />
+    <Build Include="dbo\Tables\SegEmpleados.sql" />
+    <Build Include="dbo\Tables\LogProcesoAgente.sql" />
+    <Build Include="dbo\Tables\ColaProcesamientoAgente.sql" />
+    <Build Include="dbo\Tables\ModuloSistema.sql" />
+    <Build Include="dbo\Tables\ObjetosLF.sql" />
+    <Build Include="dbo\Tables\MetaProduccion.sql" />
+    <Build Include="dbo\Tables\PermisoEtapa.sql" />
+    <Build Include="dbo\Tables\ElementoMetaProdccion.sql" />
+    <Build Include="dbo\Tables\PermisoModulo.sql" />
+    <Build Include="dbo\Tables\MetaDiariaProduccion.sql" />
+    <Build Include="dbo\Tables\FolderLF.sql" />
+    <Build Include="dbo\Tables\SeleccionCaja.sql" />
+    <Build Include="dbo\Tables\SeleccionExpediente.sql" />
+    <Build Include="dbo\Tables\Proyecto.sql" />
+    <Build Include="dbo\Tables\LoteProyecto.sql" />
+    <Build Include="dbo\Tables\Empleado.sql" />
+    <Build Include="dbo\Views\EstadisticaProcesoV1.sql" />
+    <Build Include="dbo\Views\EstadisticaExpedientesV1.sql" />
+    <Build Include="dbo\Views\VistaProcesoActualCaja.sql" />
+    <Build Include="dbo\Views\VistaResumenLote.sql" />
+    <Build Include="dbo\Views\VistaDetalleLote.sql" />
+    <Build Include="dbo\Views\VistaResumenCajas.sql" />
+    <Build Include="dbo\Views\VistaHistorialCaja.sql" />
+    <Build Include="dbo\Views\VistaEstadisticaEmpleadoFinalizados.sql" />
+    <Build Include="dbo\Views\VistaEstadoActualCaja.sql" />
+    <Build Include="dbo\Views\VistaEstadisticaEmpleadoAbiertos.sql" />
+    <Build Include="dbo\Views\VistaReporteHistorial.sql" />
+    <Build Include="dbo\Views\VistaReporteEjecucionActual.sql" />
+    <Build Include="dbo\Views\HistorialCaja.sql" />
+    <Build Include="Security\webapp.sql" />
+    <Build Include="Security\webapp_1.sql" />
+    <Build Include="dbo\User Defined Types\tGUID.sql" />
+    <Build Include="dbo\User Defined Types\tTextoCorto.sql" />
+    <Build Include="dbo\User Defined Types\tTextoLargo.sql" />
+    <Build Include="dbo\User Defined Types\tTextoMaximo.sql" />
+    <Build Include="dbo\User Defined Types\tEnum.sql" />
+    <Build Include="dbo\User Defined Types\tIdNumerico.sql" />
+    <Build Include="dbo\Tables\PlantillaMetadatos.sql" />
+    <Build Include="dbo\Tables\ListaValoresCampoPlantillaMetadatos.sql" />
+    <Build Include="dbo\Tables\CampoPlantillaMetadatos.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SQLPIKAvsLOCAL.scmp" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,111 @@
+﻿@using  DBModelSQL.DataModel
+@{
+    ViewBag.Title = "Permisos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    Proyecto p = (Proyecto)ViewBag.SelectedProject != null ? (Proyecto)ViewBag.SelectedProject : null;
+}
+
+@if (p != null)
+{
+    @Html.Partial("~/Areas/Proyectos/Views/admin/MenuPermisosProyectos.cshtml")
+}
+
+@Html.Hidden("hdnTipoPermiso", ViewData["tipoPermiso"])
+@Html.Hidden("hdnIdObjetoTabla")
+
+@Html.AntiForgeryToken()
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        @*<h2>Permisos</h2>*@
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-lg-offset-3">
+                <label style="color:#ffffff;" id="labelPermisos">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Permisos para <span id="nombreObjeto"></span></label>
+                <div class="pull-right">
+                    <label class="text-success" style="display:none;" id="lblPermGuardados"></label>
+                </div>
+            </div>
+            
+        </div>
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <select id="tipoAcceso" class="form-control">
+                        <option value="2">Roles</option>
+                        <option value="1">Empleados</option>
+                    </select>
+
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Entidad</label>
+                    <select id="selectRolesEmpleados" class="form-control"></select>
+
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div>
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            <select id="selectPermiso" class="form-control">
+                                <option value="1">Todos</option>
+                                <option value="2">Lectura</option>
+                                <option value="3">Escritura</option>
+                                <option value="4">Eliminar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-1">
+                        <a class="mb-sm btn btn-success" id="btnAsignar">Asignar</a>
+                    </div>
+                    <div class="col-lg-1">
+                        <a class="mb-sm btn btn-info" id="btnInvertir">Invertir</a>
+                    </div>
+                    <div class="col-lg-1">
+                        <a class="mb-sm btn btn-danger" id="btnEliminar">Borrar</a>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="pull-right">
+                            <a class="mb-sm btn btn-primary" id="btnGuardarPermisos">Guardar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div id="divTablaModuloSistema">
+                        <table class="table table-responsive table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Modulo</th>
+                                    <th>Lectura</th>
+                                    <th>Escritura</th>
+                                    <th>Eliminar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    <script src="~/Scripts/app/controllers/admin/Permisos.js"></script>
+}

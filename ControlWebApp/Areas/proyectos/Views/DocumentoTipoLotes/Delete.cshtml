@@ -1,0 +1,73 @@
+﻿@model DBModelSQL.DataModel.DocumentoTipoLote
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Eliminar</h2>
+
+<h3>¿Está seguro de eliminar esto?</h3>
+<div>
+    <h4>DocumentoTipoLote</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Obligatorio)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Obligatorio)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CSVFormatoSalida)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CSVFormatoSalida)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CSVResolucion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CSVResolucion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CSVColor)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CSVColor)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoLote.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoLote.Nombre)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-default" /> |
+            @Html.ActionLink("Regresar", "Index")
+        </div>
+    }
+</div>

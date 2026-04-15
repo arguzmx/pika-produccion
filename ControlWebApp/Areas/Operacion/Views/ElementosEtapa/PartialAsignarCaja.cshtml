@@ -1,0 +1,110 @@
+﻿@using DBModelSQL.DataModel
+@model Caja
+@{
+    ViewBag.Title = "AsignarCaja";
+    EtapaProceso etapa = (EtapaProceso)ViewBag.etapa;
+}
+<h2>Asignar caja <span style="color:red;">@Model.CodigoInterno</span> para @etapa.Etapa </h2>
+@using (Html.BeginForm("PartialAsignarCaja", "ElementosEtapa", FormMethod.Post, new { id = "formOperacionCaja" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="origin" id="origin" value="@ViewBag.origin" />
+    <div style="display:none">
+        @Html.ActionLink("Crear Nuevo", "Create", null, new { id = "create_link", name = "create_link" })
+    </div>
+
+    <div class="form-horizontal">
+        <hr />
+        <div style="display:none">
+            @Html.HiddenFor(x => x.IdCaja);
+            @Html.Hidden("IdEtapaProceso", etapa.IdEtapaProceso);
+        </div>
+
+
+        <div class="form-group">
+            @Html.Label("Caja", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+
+                @if (System.Configuration.ConfigurationManager.AppSettings["MostrarElementoProceso"] == "1")
+                {
+                    <span>@Html.TextBox("caja", @Model.CodigoInterno, new { @class = "form-control noreturn", placeholder = "Codigo de barras", autocomplete = "off" })</span>
+                }
+                else
+                {
+                    <span>@Html.Password("caja", @Model.CodigoInterno, new { @class = "form-control noreturn", placeholder = "Codigo de barras", autocomplete = "off" })</span>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Empleado", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @if (System.Configuration.ConfigurationManager.AppSettings["MostrarEmpleadoProceso"] == "1")
+                {
+                    @*<span>@Html.Password("empleado", "admin", new { @class = "form-control", placeholder = "Codigo de barras", autocomplete = "off" })</span>*@
+                    if (ViewData["empleadosProyecto"] as List<Empleado> != null)
+                    {
+                        <select id="empleado" name="empleado" class="form-control">
+                            @foreach (Empleado emp in ViewData["empleadosProyecto"] as List<Empleado>)
+                            {
+                                <option value="@emp.IdUnico">@emp.Nombre @emp.Apellidos</option>
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                        <p>No hay empleados en el proyecto</p>
+                    }
+                }
+                else
+                {
+                    <span>@Html.Password("empleado", "", new { @class = "form-control", placeholder = "Codigo de barras", autocomplete = "off" })</span>
+                }
+
+
+            </div>
+        </div>
+
+
+        <div class="form-group" style="display:none;">
+            @Html.Label("Supervisor", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.Password("supervisor", "", new { @class = "form-control", placeholder = "Codigo de barras", autocomplete = "off" })
+            </div>
+        </div>
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10 pull-right">
+                <input type="submit" id="sbtOperacion" value="Asignar" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+ 
+        $('.noreturn').on("keypress", function (e) {
+            
+            /* ENTER PRESSED*/
+            if (e.keyCode == 13) {
+                /* FOCUS ELEMENT */
+                var inputs = $(this).parents("form").eq(0).find(":input");
+                var idx = inputs.index(this);
+
+                if (idx == inputs.length - 1) {
+                    inputs[0].select()
+                } else {
+                    inputs[idx + 1].focus(); //  handles submit buttons
+                    inputs[idx + 1].select();
+                }
+                return false;
+            }
+        });
+
+    </script>
+
+}
+

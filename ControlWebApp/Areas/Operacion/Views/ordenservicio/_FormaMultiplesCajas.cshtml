@@ -1,0 +1,38 @@
+﻿
+@{
+    string formato = "Id Único de la caja [Salto de línea] \n Id Único de la caja [Salto de línea] \nC001 \nC002 \n...";
+}
+
+<h3>Añadir múltiples cajas</h3>
+
+<hr />
+@using (Ajax.BeginForm("_FormaMultiplesCajas", new { }, new AjaxOptions
+{
+    AllowCache = false,
+    HttpMethod = "POST",
+    OnBegin = "clienteCaja.OnBegin(clienteCaja)",
+    OnComplete = "clienteCaja.OnComplete(clienteCaja)",
+    OnFailure = "clienteCaja.OnFailure(clienteCaja)",
+    OnSuccess = "clienteCaja.OnSuccess(clienteCaja)",
+    InsertionMode = InsertionMode.Replace,
+    UpdateTargetId = "contentModalOperacionPrecarga"
+}, new { id = "formMultiplesCajas" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div id="partialCaja">
+        <div class="form-group">
+            <label>Listado</label>
+            @Html.TextArea("listado", new { @class = "form-control", rows = "10", placeholder = formato })
+        </div>
+        <div class="hide">
+                @Html.Hidden("IdLote", ViewData["vdIdLote"])
+
+
+            @Html.Hidden("operacion", (string)ViewBag.operacion)
+            @Html.Hidden("Resultado", (string)ViewBag.Resultado)
+            @Html.Hidden("UltimoError", (string)ViewBag.UltimoError)
+        </div>
+        <button type="submit" class="btn btn-default" id="sbtCaja" onclick="addMultiplesCajas(event)">Añadir</button>
+    </div>
+}

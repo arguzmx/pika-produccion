@@ -1,0 +1,119 @@
+﻿@using DBModelSQL.DataModel
+@using System.Runtime.InteropServices
+@model HorarioLaboral
+@{
+    HorarioLaboral modelo;
+    if (Model == null)
+    {
+
+        modelo = new HorarioLaboral();
+    }
+    else
+    {
+        modelo = Model as HorarioLaboral;
+    }
+}
+
+
+<div id="modaleditorhorario" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-money text-warning "></i>&nbsp;&nbsp;<span id="lblhorariostitle">Adicionar</span></h4>
+            </div>
+            <div class="modal-body">
+                   <form role="form" id="frmhorario">
+                       @Html.AntiForgeryToken()
+                    <input type="hidden" id="IdHorarioLaboral" name="IdHorarioLaboral" value="@modelo.IdHorarioLaboral" />
+                    <div class="row">
+
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="col-lg-11 col-md-11 col-sm-11">
+                                <div class="form-group">
+                                    <label>Nombre del horario</label>
+                                    <input type="text" class="form-control" id="Nombre" name="Nombre" value="@modelo.Nombre" />
+                                </div>
+                            </div>
+                            <div class="col-lg-1 col-md-1 col-sm-1">
+                                <div style="padding-top:25px;">
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Iguala el resto de los horarios al del lunes"
+                                            class="btn btn-default" id="BtnEqualize" onclick="return CopiarHorario()">
+                                        <i class="fa fa-angle-double-down fa-2x text-warning"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        
+                        </div>
+                        @for (int i = 0; i < 7; i++)
+                        {
+                            string dia = "";
+                            string ff = "ff" + i.ToString();
+                            string fi = "fi" + i.ToString();
+                            string dtpi = "dtpi" + i.ToString();
+                            string dtpf = "dtpf" + i.ToString();
+
+                            switch (i)
+                            {
+                                case 0: dia = "Lunes"; break;
+                                case 1: dia = "Martes"; break;
+                                case 2: dia = "Miércoles"; break;
+                                case 3: dia = "Jueves"; break;
+                                case 4: dia = "Viernes"; break;
+                                case 5: dia = "Sábado"; break;
+                                case 6: dia = "Domingo"; break;
+                            }
+
+                            <div class="col-lg-6 col-md-12 col-sm-12">
+                                <table style="width:100%;">
+                                    <tr>
+                                        <td>
+                                            <label>
+                                                <span class="fa fa-circle-o-notch text-info"></span>&nbsp;@dia
+
+                                            </label>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                                    <div id="@dtpi" class="input-group date timepicker">
+                                                        <input type="text" name="@fi" id="@fi" value="" class="form-control horario" />
+                                                        <span class="input-group-addon">
+                                                            <span class="fa fa-clock-o"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                                    <div id="@dtpf" class="input-group date timepicker">
+                                                        <input type="text" name="@ff" id="@ff" class="form-control horario" />
+                                                        <span class="input-group-addon">
+                                                            <span class="fa fa-clock-o"></span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                        }
+
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="BtnAddHorario">Crear</button>
+            </div>
+        </div>
+    </div>
+</div>

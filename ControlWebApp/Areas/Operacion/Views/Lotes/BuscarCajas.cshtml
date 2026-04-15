@@ -1,0 +1,84 @@
+﻿@model ControlViewModel.Lotes.ResultadoBusquedaCajas
+
+
+@{
+    ViewBag.Title = "BuscarCajas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Buscar Cajas</h2>
+
+<hr />
+@using (Html.BeginForm("BuscarCajas", "Lotes", "POST"))
+{
+    @Html.AntiForgeryToken()
+
+    <div>
+        <div class="col-lg-6">
+            <label>Cajas</label>
+        </div>
+        <div class="col-lg-6">
+            <div class="pull-right">
+                <button type="submit" class="btn btn-labeled btn-info"><span class="btn-label"><i class="fa fa-search"></i></span>Buscar</button>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>
+            @Html.TextArea("codigosCaja", new { @class = "form-control", rows = "5", placeholder = "Uno o más códigos de cajas separados por comas. Ej.: 190001, 190022, 190056" })
+        </div>
+    </div>
+}
+
+@if (!String.IsNullOrEmpty(Model.NoEncontrados))
+{
+    <label>Cajas no encontradas: @Model.NoEncontrados.TrimEnd(',').</label>
+}
+
+<div>
+    @if (Model.Cajas != null)
+    {
+        foreach (var caja in Model.Cajas)
+        {
+            <div class="well">
+                <h4>Caja [@caja.CodigoInterno]</h4>
+                <table class="table">
+                    <tr>
+                        <th>
+                            @Html.Label("Etapa")
+                            @*@Html.Label(item..ToString())*@
+                        </th>
+                        <th>
+                            @Html.Label("Fecha Ingreso")
+                        </th>
+                        <th>
+                            @Html.Label("Empleado")
+                        </th>
+                    </tr>
+                    @foreach (var elementoCaja in caja.elementosCaja)
+                {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => elementoCaja.Etapa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => elementoCaja.FechaIngreso)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => elementoCaja.Empleado)
+                    </td>
+
+                    @*<td>
+                            @Html.ActionLink("Editar", "Edit", new { id = item.IdCaja }) |
+                            @Html.ActionLink("Eliminar", "Delete", new { id = item.IdCaja }) |
+                            @Html.ActionLink("Resumen", "Details", new { id = item.IdCaja }) |
+                            @Html.ActionLink("Contenido", "ElementosLote", new { id = item.IdCaja })
+                        </td>*@
+                </tr>
+                }
+                </table>
+                <br />
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,67 @@
+﻿@model DBModelSQL.DataModel.DocumentoTipoLote
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>DocumentoTipoLote</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Obligatorio)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Obligatorio)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CSVFormatoSalida)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CSVFormatoSalida)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CSVResolucion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CSVResolucion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CSVColor)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CSVColor)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoLote.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoLote.Nombre)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Editar", "Edit", new { id = Model.IdDocumentoTipoLote }) |
+    @Html.ActionLink("Regresar", "Index")
+</p>

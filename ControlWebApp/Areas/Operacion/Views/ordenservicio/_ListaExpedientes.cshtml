@@ -1,0 +1,29 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<VistaExpedienteOrdenServicio>
+
+
+<table id="tableExpedientes" class="table table-bordered" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Índice</th>
+            <th>Expediente</th>
+            <th>Contenido</th>
+            <th>Notas&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (VistaExpedienteOrdenServicio veos in Model)
+        {
+            <tr id="@veos.IdExpediente">
+                <td>@veos.Indice</td>
+                <td>@veos.CodigoInterno</td>
+                <td>@veos.Contenido</td>
+                <td>
+                    @ControlViewModel.Operacion.ordenservicio.ModeloOrdenServicio.ObtieneContenidoNotaExpediente(veos.IdExpediente)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

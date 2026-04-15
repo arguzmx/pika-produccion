@@ -1,0 +1,343 @@
+﻿@using DBModelSQL.DataModel
+@model TurnoHorarioLaboral
+
+@{
+    ViewBag.Title = "CreateHorario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var lun = Model.DiaHorarioLaboral.Where(x => x.Dia == (short)DayOfWeek.Monday).FirstOrDefault();
+    var mar = Model.DiaHorarioLaboral.Where(x => x.Dia == (short)DayOfWeek.Tuesday).FirstOrDefault();
+    var mie = Model.DiaHorarioLaboral.Where(x => x.Dia == (short)DayOfWeek.Wednesday).FirstOrDefault();
+    var jue = Model.DiaHorarioLaboral.Where(x => x.Dia == (short)DayOfWeek.Thursday).FirstOrDefault();
+    var vie = Model.DiaHorarioLaboral.Where(x => x.Dia == (short)DayOfWeek.Friday).FirstOrDefault();
+    var sab = Model.DiaHorarioLaboral.Where(x => x.Dia == (short)DayOfWeek.Saturday).FirstOrDefault();
+    var dom = Model.DiaHorarioLaboral.Where(x => x.Dia == (short)DayOfWeek.Sunday).FirstOrDefault();
+}
+
+<h2>Modificar horario @Model.HorarioLaboral.Nombre</h2>
+
+
+
+@using (Html.BeginForm("EditHorario", "proyectos", FormMethod.Post, new { id = "frmCreateHorario" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(x => x.HorarioLaboral.IdProyecto)
+    @Html.HiddenFor(x => x.IdHorarioLaboral)
+
+    <div class="col-lg-12">
+        <h4>HorarioLaboral</h4>
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            <label>Sitio laboral</label>
+            @Html.DropDownList("IdSitioLaboral", (SelectList)ViewData["selectSitios"], "--- Sin sitio ---", new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            @Html.Hidden("Nombre")
+            @Html.LabelFor(model => model.HorarioLaboral.Nombre, htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.HorarioLaboral.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.HorarioLaboral.Nombre, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="panel panel-default" id="divTurnos">
+            <div class="panel-heading">
+                <div class="row">
+                    <h4>&nbsp;&nbsp;Turnos</h4>
+                    <div class="pull-right">
+                        <label id="lblResultado" class="text-success" style="display:none;"></label>
+                    </div>
+                </div>
+                <div class="row pull-right">
+                    <a class="btn btn-success" style="display:none;" title="Actualizar turno" id="btnUpdateTurno"><i class="fa fa-check"></i></a>
+                    <a class="btn btn-primary" title="Agregar turno" id="btnAddTurno"><i class="fa fa-plus"></i></a>
+                    <a class="btn btn-warning" title="Modificar turno" id="btnEditTurno"><i class="fa fa-pencil"></i></a>
+                    <a class="btn btn-danger" title="Eliminar turno" id="btnDeleteTurno"><i class="fa fa-minus"></i></a>&nbsp;&nbsp;
+                </div>
+            </div>
+            <div class="panel-body">
+
+                <br /><br />
+                <div class="row">
+                    <div class="col-lg-6">
+                        <label>Nombre de turno</label>
+                        @Html.TextBox("NombreTurno", null, new { @class = "form-control" })
+                    </div>
+                    <div class="col-lg-6">
+                        <label>Turnos</label>
+                        <select id="IdTurnoHorarioLaboral" name="IdTurnoHorarioLaboral" class="form-control">
+                            <option>--- Sin turno ---</option>
+                        </select>
+                    </div>
+                </div>
+                <br />
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="">
+
+            </div>
+            <div class="pull-right">
+                <a id="btnIgualar" name="btnIgualar" class="btn btn-info">Igualar todos</a>
+            </div>
+        </div>
+        <br /><br />
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    @*<div class="checkbox c-checkbox pull-left">
+                            <label>
+                                <input type="checkbox" class="checkbox" id="chbTodos" />
+                                <span class="fa fa-check "></span> Todos
+                            </label>
+                        </div>*@
+                </div>
+                <div class="col-lg-3">
+                    <label>Entrada</label>
+                </div>
+                <div class="col-lg-3">
+                    <label>Salida</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox" id="chbLun" name="chbLun" @(lun != null ? "checked" : "") />
+                            <span class="fa fa-check "></span> Lunes
+                        </label>
+                    </div>
+                </div>
+                @if (lun != null)
+                {
+                    <div class="col-lg-3">
+                        @Html.TextBox("EntradaLun", lun.HoraInicio, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                    <div class="col-lg-3">
+                        @Html.TextBox("SalidaLun", lun.HoraFinal, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Entrada" id="EntradaLun" name="EntradaLun" type="time" />
+                    </div>
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Salida" id="SalidaLun" name="SalidaLun" type="time" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox" id="chbMar" name="chbMar" @(mar != null ? "checked" : "")/>
+                            <span class="fa fa-check "></span> Martes
+                        </label>
+                    </div>
+                </div>
+                @if (mar != null)
+                {
+                    <div class="col-lg-3">
+                        @Html.TextBox("EntradaMar", mar.HoraInicio, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                    <div class="col-lg-3">
+                        @Html.TextBox("SalidaMar", mar.HoraFinal, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Entrada" id="EntradaMar" name="EntradaMar" type="time" />
+                    </div>
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Salida" id="SalidaMar" name="SalidaMar" type="time" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox" id="chbMie" name="chbMie" @(mie != null ? "checked" : "") />
+                            <span class="fa fa-check "></span> Miércoles
+                        </label>
+                    </div>
+                </div>
+                @if (mie != null)
+                {
+                    <div class="col-lg-3">
+                        @Html.TextBox("EntradaMie", mie.HoraInicio, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                    <div class="col-lg-3">
+                        @Html.TextBox("SalidaMie", mie.HoraFinal, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Entrada" id="EntradaMie" name="EntradaMie" type="time" />
+                    </div>
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Salida" id="SalidaMie" , name="SalidaMie" type="time" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox" id="chbJue" name="chbJue" @(jue != null ? "checked" : "") />
+                            <span class="fa fa-check "></span> Jueves
+                        </label>
+                    </div>
+                </div>
+                @if (jue != null)
+                {
+                    <div class="col-lg-3">
+                        @Html.TextBox("EntradaJue", jue.HoraInicio, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                    <div class="col-lg-3">
+                        @Html.TextBox("SalidaJue", jue.HoraFinal, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Entrada" id="EntradaJue" name="EntradaJue" type="time" />
+                    </div>
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Salida" id="SalidaJue" name="SalidaJue" type="time" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox" id="chbVie" name="chbVie" @(vie != null ? "checked" : "")/>
+                            <span class="fa fa-check "></span> Viernes
+                        </label>
+                    </div>
+                </div>
+                @if (vie != null)
+                {
+                    <div class="col-lg-3">
+                        @Html.TextBox("EntradaVie", vie.HoraInicio, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                    <div class="col-lg-3">
+                        @Html.TextBox("SalidaVie", vie.HoraFinal, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Entrada" id="EntradaVie" name="EntradaVie" type="time" />
+                    </div>
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Salida" id="SalidaVie" name="SalidaVie" type="time" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox" id="chbSab" name="chbSab" @(sab != null ? "checked" : "") />
+                            <span class="fa fa-check "></span> Sábado
+                        </label>
+                    </div>
+                </div>
+                @if (sab != null)
+                {
+                    <div class="col-lg-3">
+                        @Html.TextBox("EntradaSab", lun.HoraInicio, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                    <div class="col-lg-3">
+                        @Html.TextBox("SalidaSab", lun.HoraFinal, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                }
+                else
+                {
+
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Entrada" id="EntradaSab" name="EntradaSab" type="time" />
+                    </div>
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Salida" id="SalidaSab" name="SalidaSab" type="time" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox" id="chbDom" name="chbDom" @(dom != null ? "checked" : "")/>
+                            <span class="fa fa-check "></span> Domingo
+                        </label>
+                    </div>
+                </div>
+                @if (dom != null)
+                {
+                    <div class="col-lg-3">
+                        @Html.TextBox("EntradaDom", dom.HoraInicio, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                    <div class="col-lg-3">
+                        @Html.TextBox("SalidaDom", dom.HoraFinal, "{0:hh:mm}", new { @class = "form-control horario", type = "time" })
+                    </div>
+                }
+                else
+                {
+
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Entrada" id="EntradaDom" name="EntradaDom" type="time" />
+                    </div>
+                    <div class="col-lg-3">
+                        <input class="form-control horario" placeholder="Salida" id="SalidaDom" name="SalidaDom" type="time" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="form-group pull-right">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" id="sbtHorario" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+<br />
+<div>
+    @Html.ActionLink("Regresar", "HorariosProyecto", "proyectos", new { Area = "proyectos", IdProyecto = Model.HorarioLaboral.IdProyecto }, new { })
+</div>
+
+
+<div id="divHdns" class="hide">
+    @Html.ActionLink("linkProyectos", "", new { Area = "proyectos" }, new { id = "linkProyectos" })
+    @Html.Hidden("hdnIdSitioLaboral", (Model.HorarioLaboral.SitioLaboral != null) ? Model.HorarioLaboral.SitioLaboral.IdSitioLaboral : "")
+    @Html.Hidden("hdnIdTurnoHorarioLaboral", (Model.IdTurnoHorarioLaboral > 0) ? Model.IdTurnoHorarioLaboral : 0)
+</div>
+@section scripts{
+    <script src="~/Scripts/app/proyectos/ProyectosCreateHorario.js"></script>
+}

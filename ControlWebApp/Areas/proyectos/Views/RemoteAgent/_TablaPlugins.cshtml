@@ -1,0 +1,57 @@
+﻿@model IEnumerable<ControlViewModel.Proyectos.AgentesRemotos.ItemTablaPluginAgenteRemoto>
+
+<table class="table table-striped table-responsive">
+    <thead>
+        <tr>
+            <th>
+
+            </th>
+            <th>
+                Proyecto
+            </th>
+            <th>
+                Etapa
+            </th>
+            <th>
+                Tipo
+            </th>
+            <th>
+                Empleado
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @{
+                    string divid = "plus" + item.Id.ToString();
+
+                }
+                <span class="renglondatosplugin" data-content="@item.Id" onmousemove='$("#@divid").addClass("text-info");' onmouseout='$("#@divid").removeClass("text-info");'>
+                    <em class="icon-plus" style="font-size:1.5em;font-weight:bolder;" id="@divid"></em>
+                </span>
+            </td>
+            <td>
+                @{
+                    string eid = "plugineid" + item.Id.ToString();
+                    <span id="@eid">@item.LProyecto</span>
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LEtapaProceso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LTipoLote)
+
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.LEmpleado)
+            </td>
+        </tr>
+
+        }
+    </tbody>
+</table>

@@ -1,0 +1,60 @@
+﻿@model ControlViewModel.Proyectos.Admin.TablaModuloEtapa
+
+
+<table id="tablaModuloEtapa" class="table table-responsive" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>
+                @* Tipo: Modulo = 1, Etapa = 2 *@
+                @switch (Model.tipo)
+                {
+                    case ControlDefiniciones.enums.TipoPermiso.ModuloSistema:
+                        <p>Modulo</p>
+                        break;
+                    case ControlDefiniciones.enums.TipoPermiso.EtapaProceso:
+                        <p>Etapa</p>
+                        break;
+                }
+            </th>
+            <th>Lectura</th>
+            <th>Escritura</th>
+            <th>Eliminar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ListaObjetos)
+        {
+
+            <tr id="@item.IdObjeto">
+                <td>
+                    @item.NombreObjeto
+                </td>
+                <td>
+                    <div class="checkbox c-checkbox pull-left">
+                        
+                        <label>
+                            <input type="checkbox" class="checkbox chkbLectura" @(item.Lectura == true ? "checked" : "") />
+                            <span class="fa fa-check "></span>
+                        </label>
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox chkbEscritura" @(item.Escritura == true ? "checked" : "") />
+                            <span class="fa fa-check "></span>
+                        </label>
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox c-checkbox pull-left">
+                        <label>
+                            <input type="checkbox" class="checkbox chkbEliminar" @(item.Eliminar == true ? "checked" : "") />
+                            <span class="fa fa-check "></span>
+                        </label>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

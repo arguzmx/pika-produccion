@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="PIKAModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Caja">
+          <Key>
+            <PropertyRef Name="IdCaja" />
+          </Key>
+          <Property Name="IdCaja" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdProyecto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdSitioLaboral" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdLote" Type="int" />
+          <Property Name="IdEtapaProceso" Type="varchar" MaxLength="50" />
+          <Property Name="CodigoInterno" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="CodigoExterno" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="Indice" Type="int" Nullable="false" />
+          <Property Name="IdEmpleado" Type="varchar" MaxLength="50" />
+          <Property Name="FechaAsignacion" Type="datetime" />
+          <Property Name="ProcesoFinalizado" Type="bit" Nullable="false" />
+          <Property Name="ConteoExpedientes" Type="int" Nullable="false" />
+          <Property Name="EstadoCaja" Type="smallint" Nullable="false" />
+          <Property Name="IdTipoLote" Type="varchar" MaxLength="50" />
+          <Property Name="FisicoLocalizado" Type="bit" Nullable="false" />
+          <Property Name="RutaFisica" Type="varchar" MaxLength="250" />
+          <Property Name="ExpedientesFisicos" Type="int" Nullable="false" />
+          <Property Name="DiferenciaFisica" Type="bit" Nullable="false" />
+          <Property Name="CantidadArchivos" Type="int" Nullable="false" />
+          <Property Name="ExpedientesCMS" Type="int" Nullable="false" />
+          <Property Name="Ruta" Type="varchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="PIKAModelStoreContainer">
+          <EntitySet Name="Caja" EntityType="Self.Caja" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PIKAModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Caja">
+          <Key>
+            <PropertyRef Name="IdCaja" />
+          </Key>
+          <Property Name="IdCaja" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdProyecto" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IdSitioLaboral" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IdLote" Type="Int32" />
+          <Property Name="IdEtapaProceso" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CodigoInterno" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CodigoExterno" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Indice" Type="Int32" Nullable="false" />
+          <Property Name="IdEmpleado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaAsignacion" Type="DateTime" Precision="3" />
+          <Property Name="ProcesoFinalizado" Type="Boolean" Nullable="false" />
+          <Property Name="ConteoExpedientes" Type="Int32" Nullable="false" />
+          <Property Name="EstadoCaja" Type="Int16" Nullable="false" />
+          <Property Name="IdTipoLote" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FisicoLocalizado" Type="Boolean" Nullable="false" />
+          <Property Name="RutaFisica" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="ExpedientesFisicos" Type="Int32" Nullable="false" />
+          <Property Name="DiferenciaFisica" Type="Boolean" Nullable="false" />
+          <Property Name="CantidadArchivos" Type="Int32" Nullable="false" />
+          <Property Name="ExpedientesCMS" Type="Int32" Nullable="false" />
+          <Property Name="Ruta" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="PIKAEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Caja" EntityType="Self.Caja" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PIKAModelStoreContainer" CdmEntityContainer="PIKAEntities">
+          <EntitySetMapping Name="Caja">
+            <EntityTypeMapping TypeName="PIKAModel.Caja">
+              <MappingFragment StoreEntitySet="Caja">
+                <ScalarProperty Name="IdCaja" ColumnName="IdCaja" />
+                <ScalarProperty Name="IdProyecto" ColumnName="IdProyecto" />
+                <ScalarProperty Name="IdSitioLaboral" ColumnName="IdSitioLaboral" />
+                <ScalarProperty Name="IdLote" ColumnName="IdLote" />
+                <ScalarProperty Name="IdEtapaProceso" ColumnName="IdEtapaProceso" />
+                <ScalarProperty Name="CodigoInterno" ColumnName="CodigoInterno" />
+                <ScalarProperty Name="CodigoExterno" ColumnName="CodigoExterno" />
+                <ScalarProperty Name="Indice" ColumnName="Indice" />
+                <ScalarProperty Name="IdEmpleado" ColumnName="IdEmpleado" />
+                <ScalarProperty Name="FechaAsignacion" ColumnName="FechaAsignacion" />
+                <ScalarProperty Name="ProcesoFinalizado" ColumnName="ProcesoFinalizado" />
+                <ScalarProperty Name="ConteoExpedientes" ColumnName="ConteoExpedientes" />
+                <ScalarProperty Name="EstadoCaja" ColumnName="EstadoCaja" />
+                <ScalarProperty Name="IdTipoLote" ColumnName="IdTipoLote" />
+                <ScalarProperty Name="FisicoLocalizado" ColumnName="FisicoLocalizado" />
+                <ScalarProperty Name="RutaFisica" ColumnName="RutaFisica" />
+                <ScalarProperty Name="ExpedientesFisicos" ColumnName="ExpedientesFisicos" />
+                <ScalarProperty Name="DiferenciaFisica" ColumnName="DiferenciaFisica" />
+                <ScalarProperty Name="CantidadArchivos" ColumnName="CantidadArchivos" />
+                <ScalarProperty Name="ExpedientesCMS" ColumnName="ExpedientesCMS" />
+                <ScalarProperty Name="Ruta" ColumnName="Ruta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

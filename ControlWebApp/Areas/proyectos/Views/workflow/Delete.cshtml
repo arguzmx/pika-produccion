@@ -1,0 +1,154 @@
+﻿@model DBModelSQL.DataModel.EtapaProceso
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>EtapaProceso</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Etapa)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Etapa)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Indice)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Indice)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoObjetoAplicable)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoObjetoAplicable)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RequiereRuta)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RequiereRuta)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RequiereValidacionSupervidor)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RequiereValidacionSupervidor)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoSeleccion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoSeleccion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoEjecucion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoEjecucion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EtiquetaReporteo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EtiquetaReporteo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Paralela)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Paralela)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.VotoComplecion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.VotoComplecion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RamaComplecion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RamaComplecion)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoEtapa)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoEtapa)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EtapaProceso2.IdEtapaProcesoPadre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EtapaProceso2.IdEtapaProcesoPadre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TipoLote.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TipoLote.Nombre)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm("Delete", "workflow", FormMethod.Post, new { @id = "formDeleteEtapa"}))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(x=>x.IdEtapaProceso)
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" id="btnDeleteEtapa" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>
+

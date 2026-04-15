@@ -1,0 +1,3 @@
+﻿CREATE TYPE [dbo].[tEnum]
+    FROM SMALLINT NULL;
+

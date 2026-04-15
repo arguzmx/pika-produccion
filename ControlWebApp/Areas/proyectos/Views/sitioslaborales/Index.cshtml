@@ -1,0 +1,50 @@
+﻿@model IEnumerable<DBModelSQL.DataModel.SitioLaboral>
+@using DBModelSQL.DataModel
+
+    @{
+        ViewBag.Title = "Index";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+    @Html.Partial("~/Areas/Proyectos/Views/proyectos/MenuProyectos.cshtml")
+
+<br />
+    <p>
+        @Html.ActionLink("Crear Nuevo", "Create", new { IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto, index = ViewBag.SelectedTab })
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Direccion)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Proyecto.Nombre)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Direccion)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Proyecto.Nombre)
+                </td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { id = item.IdSitioLaboral, IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto, index = ViewBag.SelectedTab }) |
+                    @Html.ActionLink("Detalles", "Details", new { id = item.IdSitioLaboral, IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto, index = ViewBag.SelectedTab }) |
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.IdSitioLaboral, IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto, index = ViewBag.SelectedTab })
+                </td>
+            </tr>
+        }
+
+    </table>

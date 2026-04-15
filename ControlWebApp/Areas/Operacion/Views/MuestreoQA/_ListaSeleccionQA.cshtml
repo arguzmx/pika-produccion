@@ -1,0 +1,106 @@
+﻿@using DBModelSQL.DataModel
+@model List<SeleccionQA>
+@using ControlViewModel.Login
+@{
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+<div class="row">
+    <div class="col-lg-12">
+        <table class="table table-responsive table-bordered  table-striped ">
+            <thead>
+                <tr>
+                    <th>
+                        &nbsp;
+                    </th>
+                    <th>
+                        Apertura
+                    </th>
+                    <th>
+                        Cierre
+                    </th>
+                    <th>
+                        Nombre
+                    </th>
+                    <th>
+                        Tamaño
+                    </th>
+                    <th>
+                        Límite error
+                    </th>
+                    <th>
+                        Estado
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (SeleccionQA s in Model)
+                {
+
+                    <tr>
+                        <td>
+                            @if (P.Eliminacion)
+                            {
+                                <a href="#" class="btn btn-default" onclick="EliminarLoteQA(@s.Id)">
+                                    <em class="icon-trash text-info" style="font-weight:bold;"></em>
+                                </a>
+
+                            }
+
+                            @if (P.Escritura)
+                            {
+                                <a href="#" class="btn btn-default" style="font-weight:bold;" onclick="Evaluar(@s.Id)">
+                                    <em class="icon-layers text-info"></em>
+                                </a>
+                            }
+
+                        </td>
+                        <td>
+                            @s.FechaCreacion.ToString("dd/MM/yyyy")
+                        </td>
+                        <td>
+                            @if (s.Estado == ControlDefiniciones.enums.EstadoProcesamiento.cerrado)
+                            {
+                                <span> @s.FechaCierre.ToString("dd/MM/yyyy")</span>
+                            }
+                            else
+                            {
+                                <span>&nbsp;</span>
+                            }
+                        </td>
+                        <td>
+                            @s.Nombre
+                        </td>
+                        <td>
+                            @s.Muestra
+                        </td>
+                        <td>
+                            @{
+                                int porcion = (int)(Math.Truncate(s.Muestra * s.LimiteError));
+                            }
+                            @s.LimiteError <span>&nbsp;Error&lt;=@porcion</span>
+                        </td>
+                        <td>
+                            @switch (s.Estado)
+                            {
+                                case ControlDefiniciones.enums.EstadoProcesamiento.abierto:
+                                    <span>Abierto</span>
+                                    break;
+
+                                case ControlDefiniciones.enums.EstadoProcesamiento.cerrado:
+                                    <span>Aceptado</span>
+                                    break;
+
+
+                                case ControlDefiniciones.enums.EstadoProcesamiento.error:
+                                    <span>Rechazado</span>
+                                    break;
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

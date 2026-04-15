@@ -1,0 +1,88 @@
+﻿@using DBModelSQL.DataModel
+@model Caja
+@{
+    ViewBag.Title = "AsignarCaja";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    EtapaProceso etapa = (EtapaProceso)ViewBag.etapa;
+}
+
+<h2>Finalizar caja <span style="color:red;">@Model.CodigoInterno</span> para @etapa.Etapa </h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="origin" id="origin" value="@ViewBag.origin" />
+    <div style="display:none">
+        @Html.ActionLink("Crear Nuevo", "Create", null, new { id = "create_link", name = "create_link" })
+    </div>
+
+    <div class="form-horizontal">
+        <hr />
+        <div style="display:none">
+            @Html.HiddenFor(x => x.IdCaja);
+            @Html.Hidden("IdEtapaProceso", etapa.IdEtapaProceso);
+        </div>
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+        <div class="form-group">
+            @Html.Label("Caja", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @if (System.Configuration.ConfigurationManager.AppSettings["MostrarElementoProceso"] == "1")
+                {<span>@Html.TextBox("caja", Model.CodigoInterno, new { @class = "form-control noreturn", placeholder = "Codigo de barras" })</span>
+                }
+                else
+                {
+                    <span>@Html.Password("caja", "", new { @class = "form-control noreturn", placeholder = "Codigo de barras" })</span>
+                }
+
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Empleado", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @if (System.Configuration.ConfigurationManager.AppSettings["MostrarEmpleadoProceso"] == "1")
+                {
+                    <span>@Html.TextBox("empleado", Model.Empleado.Nombre + " " + Model.Empleado.Apellidos, new { @class = "form-control", placeholder = "Codigo de barras" })</span>
+                }
+                else
+                {
+                    <span>@Html.Password("empleado", "", new { @class = "form-control", placeholder = "Codigo de barras" })</span>
+
+                }
+
+
+            </div>
+        </div>
+
+
+        <div class="form-group" style="display:none;">
+            @Html.Label("Supervisor", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBox("supervisor", "", new { @class = "form-control", placeholder = "Codigo de barras" })
+            </div>
+        </div>
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Finalizar" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @if (ViewBag.origin == "")
+    {
+        <div>@Html.ActionLink("Regresar", "Index", new { id = etapa.IdEtapaProceso })</div>
+    }
+    else
+    {
+        <div>@Html.ActionLink("Regresar", "Consulta", new { })</div>
+    }
+</div>

@@ -1,0 +1,184 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+
+@{
+    ViewBag.Title = "Muetreos de control de calidad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<Lote> Lotes = (List<Lote>)ViewBag.Lotes;
+    List<SeleccionQA> seleccion = (List<SeleccionQA>)ViewBag.Seleccion;
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+
+<div class="content-heading">
+    Control de calidad
+    <small>Realiza muestreos para el control de calidad</small>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    <input type="hidden" value="@P.ToStringVal()" id="acl" />
+    @Html.AntiForgeryToken()
+    <div class="panel panel-default">
+        <div class="panel-heading"><strong>Cálculo de la muestra</strong></div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="form-group">
+                        <label for="lote">Lote</label>
+                        <select id="lote" name="lote" class="form-control" onchange="getetapas()">
+                            @foreach (Lote l in Lotes)
+                            {
+                                <option value="@l.IdLote">@l.Nombre</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="form-group">
+                        <label for="etapa">Etapa</label>
+                        <select id="etapa" name="etapa" class="form-control" onchange="getPropiedades();"></select>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="cajas">Cajas</label>
+                        <input type="text" readonly id="cajas" name="cajas" value="0" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="expedientes">Expedientes</label>
+                        <input type="text" readonly id="expedientes" name="expedientes" value="0" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="paginas">Páginas</label>
+                        <input type="text" readonly id="paginas" name="paginas" value="0" class="form-control" />
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label for="paginas">Nombre Muestra</label>
+                        <input type="text" id="nombre" name="nombre" value="" class="form-control" />
+                    </div>
+
+                </div>
+                <div class="col-lg-1" style="display:none;">
+                    <div class="form-group">
+                        <label for="expedientes">Automática</label>
+                        <input type="checkbox" id="auto" name="auto" checked />
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="expedientes">Error</label>
+                        <input type="text" id="p" name="p" value="0.05" class="form-control" onchange="TamanoMuestra()" />
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="expedientes">Éxito</label>
+                        <input type="text" readonly id="q" name="q" value="-" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="paginas">Tamaño Muestra</label>
+                        <input type="text" id="sample" name="sample" value="sample" class="form-control" style="background-color:aliceblue" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-lg-5">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="label label-success pull-right" id="aceptados">0</div>
+                            <em class="icon-grid"></em>
+                            <span>Aceptados</span>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="label label-danger pull-right" id="rechazados">0</div>
+                            <em class="icon-grid"></em>
+                            <span>Rechazados</span>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="label label-info pull-right" id="proceso">0</div>
+                            <em class="icon-grid"></em>
+                            <span>En proceso</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-1">
+                    @if (P.Escritura)
+                    {
+                        <a href="#" class="btn btn-success" onclick="CreaMuestra()">Crear</a>
+                    }
+                    else
+                    {
+                        <span>&nbsp;</span>
+                    }
+
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="cajas">Confianza</label>
+                        <select name="z" id="z" class="form-control" onchange="TamanoMuestra()">
+                            <option value="1.645">90%</option>
+                            <option value="1.96" selected>95%</option>
+                            <option value="2.24">97.5%</option>
+                            <option value="2.576">99%</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="paginas">Precisión</label>
+                        <input type="text" id="d" name="d" value="0.05" class="form-control" onchange="TamanoMuestra()" />
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <label for="paginas">Error aceptable</label>
+                        <input type="text" id="eacc" name="eacc" value="0.03" class="form-control" />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+
+
+<div class="panel panel-default">
+    <div class="panel-heading"><strong>Muestreos realizados</strong></div>
+    <div class="panel-body">
+        <div id="listado">
+
+        </div>
+    </div>
+</div>
+
+
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+}
+
+
+@section Scripts {
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="~/Scripts/app/qa/muestreoqa.js?v1.1.002"></script>
+
+}
+

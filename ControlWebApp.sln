@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28729.10
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlWebApp", "ControlWebApp\ControlWebApp.csproj", "{6B30D4AE-258E-4AC7-98EF-B1A5EB7A479A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DBModelSQL", "DBModelSQL\DBModelSQL.csproj", "{BAF9CC60-D78D-4E51-9925-3B7B168B1149}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlViewModel", "ControlViewModel\ControlViewModel.csproj", "{159A6D51-06A3-4420-A98C-32B692521323}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlDefiniciones", "ControlDefiniciones\ControlDefiniciones.csproj", "{CD0C7106-FFEB-45F2-8823-031DF8799168}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlUtil", "ControlUtil\ControlUtil.csproj", "{0BA5F3C8-4511-4C0A-804C-233E69C836DE}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "PIKASQL", "PIKASQL\PIKASQL.sqlproj", "{7F0F521E-2E3E-4492-A071-355606ED14BD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlViewModelPatch", "ControlViewModelPatch\ControlViewModelPatch.csproj", "{0968CD51-FC39-48D0-923B-4D993244DCFC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B30D4AE-258E-4AC7-98EF-B1A5EB7A479A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B30D4AE-258E-4AC7-98EF-B1A5EB7A479A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B30D4AE-258E-4AC7-98EF-B1A5EB7A479A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B30D4AE-258E-4AC7-98EF-B1A5EB7A479A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BAF9CC60-D78D-4E51-9925-3B7B168B1149}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAF9CC60-D78D-4E51-9925-3B7B168B1149}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAF9CC60-D78D-4E51-9925-3B7B168B1149}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAF9CC60-D78D-4E51-9925-3B7B168B1149}.Release|Any CPU.Build.0 = Release|Any CPU
+		{159A6D51-06A3-4420-A98C-32B692521323}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{159A6D51-06A3-4420-A98C-32B692521323}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{159A6D51-06A3-4420-A98C-32B692521323}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{159A6D51-06A3-4420-A98C-32B692521323}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD0C7106-FFEB-45F2-8823-031DF8799168}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD0C7106-FFEB-45F2-8823-031DF8799168}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD0C7106-FFEB-45F2-8823-031DF8799168}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD0C7106-FFEB-45F2-8823-031DF8799168}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BA5F3C8-4511-4C0A-804C-233E69C836DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BA5F3C8-4511-4C0A-804C-233E69C836DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BA5F3C8-4511-4C0A-804C-233E69C836DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BA5F3C8-4511-4C0A-804C-233E69C836DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F0F521E-2E3E-4492-A071-355606ED14BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F0F521E-2E3E-4492-A071-355606ED14BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F0F521E-2E3E-4492-A071-355606ED14BD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{7F0F521E-2E3E-4492-A071-355606ED14BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F0F521E-2E3E-4492-A071-355606ED14BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F0F521E-2E3E-4492-A071-355606ED14BD}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{0968CD51-FC39-48D0-923B-4D993244DCFC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0968CD51-FC39-48D0-923B-4D993244DCFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0968CD51-FC39-48D0-923B-4D993244DCFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0968CD51-FC39-48D0-923B-4D993244DCFC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		VisualSVNWorkingCopyRoot = .
+		SolutionGuid = {CAFB5208-0C32-4FD2-9509-F423CF633B93}
+	EndGlobalSection
+EndGlobal

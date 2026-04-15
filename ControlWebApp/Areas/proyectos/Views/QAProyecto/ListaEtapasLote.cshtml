@@ -1,0 +1,49 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.qa
+@model IEnumerable<EtapaProceso>
+@{ 
+
+    List<ProyectoQAEstapa> etapas = (List<ProyectoQAEstapa>)ViewBag.Habilitados;
+
+}
+<table class="table table-responsive table-striped" >
+    <thead>
+        <tr>
+            <th>
+                Etapa
+            </th>
+            <th>
+                Habilitar
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (EtapaProceso ep in Model) {
+        <tr>
+            <td>
+                @ep.Etapa
+            </td>
+            <td>
+                <div class="checkbox c-checkbox">
+                    <label>
+                        @{
+                            string id = "HVAL" + ep.IdEtapaProceso;
+                            string chk = "";
+                            if (etapas.Where(x => x.IdEtapaProceso == ep.IdEtapaProceso).SingleOrDefault()!=null) {
+                                chk = "checked='checked'";
+                            }
+                        }
+                        <input type="checkbox" @chk name="@id" id="@id" />
+                        <span class="fa fa-times"></span>&nbsp;
+                    </label>
+                </div>
+            </td>
+        </tr>
+            }
+        }
+
+    </tbody>
+</table>
+

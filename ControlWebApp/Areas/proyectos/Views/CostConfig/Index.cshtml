@@ -1,0 +1,405 @@
+﻿@using DBModelSQL.DataModel
+@using DBModelSQL.DataModel.Costos
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<Proyecto> p = ViewBag.Proyectos as List<Proyecto>;
+
+    List<Moneda> m = ViewBag.Monedas as List<Moneda>;
+
+
+}
+
+
+<div class="content-heading">
+    Costos del proyecto
+    <small>Administra los costos del proyecto</small>
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="CostoId" id="CostoId" value="" />
+    <input type="hidden" name="TipoCostoId" id="TipoCostoId" value="" />
+</div>
+
+
+<div id="kpicost" class="pull-right">
+
+</div>
+
+<div class="panel-container" id="mainrow">
+    <div class="panel-left">
+        <div class="row">
+            <div class="col-lg-12">
+                <div role="tabpanel" id="tabpanel">
+                    <!-- Nav tabs-->
+                    <ul role="tablist" class="nav nav-tabs">
+                        <li role="presentation" class="active">
+                            <a href="#panelhome" aria-controls="panelhome" role="tab" data-toggle="tab">Categorías</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#panelsearch" aria-controls="panelsearch" role="tab" data-toggle="tab">Búsqueda</a>
+                        </li>
+                    </ul>
+                    <!-- Tab panes-->
+                    <div class="tab-content">
+                        <div id="panelhome" role="tabpanel" class="tab-pane active">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12" id="mnucategories">
+                                    <div class="pull-right">
+                                        <div class="btn-group">
+                                            <div class="btn-group mb-sm"
+                                                 data-toggle="tooltip" data-placement="top" title="Adicionar categprías y tipos de costos">
+                                                <button type="button" class="btn btn-default" data-toggle="dropdown">
+                                                    <i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                                    <span class="caret"></span>
+                                                </button>
+                                                <ul role="menu" class="dropdown-menu">
+                                                    <li>
+                                                        <a href="#" id="BtnAddCategoria">Categoría</a>
+                                                    </li>
+                                                    <li class="divider"></li>
+                                                    <li>
+                                                        <a href="#" id="BtnAddTipo">Tipo</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <button type="button"
+                                                    data-toggle="tooltip" data-placement="top" title="Editar el elemento seleccionado"
+                                                    class="btn btn-default" id="BtnEditCatTipo">
+                                                <i class="fa fa-pencil"></i>
+                                            </button>
+                                            <button type="button"
+                                                    data-toggle="tooltip" data-placement="top" title="Eliminar el elemento seleccionado"
+                                                    class="btn btn-default" id="DelCatTipo">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+
+                                    <div id="tree"></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div id="panelsearch" role="tabpanel" class="tab-pane">
+                            <form role="form" id="frmfilter">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-left">
+                                            <button type="button" class="mb-sm btn btn-default" onclick="ClearFilter()">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-right">
+                                            <button type="button" class="mb-sm btn btn-warning" onclick="ApplyFilter()">Bucar</button>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Texto</label>
+                                            <input type="text" name="SContenido" id="SContenido" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Tipo de Compra</label>
+                                            <select name="STipoCompraId" id="STipoCompraId" class="form-control">
+                                                <option value="">Cualquiera</option>
+                                                <option value="0">Sin clasificar</option>
+                                                <option value="4">Clasificadas</option>
+                                                <option value="1">Inventario</option>
+                                                <option value="3">Roles</option>
+                                            </select>
+
+                                            @*SinClasificar = 0, Invetario = 1, Usuario=2, Rol=3, CatalogoCosto=4*@
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Moneda</label>
+                                            <select name="SMonedaId" id="SMonedaId" class="form-control">
+                                                <option value="">Cualquiera</option>
+                                                @foreach (var i in m)
+                                                {
+                                                    <option value="@i.Id">@i.Nombre</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <label>Costo</label>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label class="text-sm">Inicial</label>
+                                            <input type="number" name="SCostoI" id="SCostoI" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label class="text-sm">Final</label>
+                                            <input type="number" name="SCostoF" id="SCostoF" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+
+                                        <label>Fecha Inicial</label>
+
+                                        <div id="SFechaI" class="input-group date dtpick-date">
+                                            <input type="text" id="FechaI" name="FechaI" placeholder="" class="form-control" />
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+
+                                        <label>Fecha Final</label>
+
+                                        <div id="SFechaF" class="input-group date dtpick-date">
+                                            <input type="text" id="FechaF" name="FechaF" placeholder="" class="form-control" />
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="splitter">
+    </div>
+
+    <div class="panel-right">
+
+        <div class="row">
+            <div class="col-lg-12" id="costos">
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12 col-md-12">
+                        <div role="tabpanel">
+                            <!-- Nav tabs-->
+                            <ul role="tablist" class="nav nav-tabs">
+                                <li role="presentation" class="active">
+                                    <a href="#variables" aria-controls="variables" role="tab" data-toggle="tab">Variables</a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#inventario" aria-controls="fijos" role="tab" data-toggle="tab">Inventario</a>
+                                </li>
+                                <li role="presentation">
+                                    <a href="#nomina" aria-controls="fijos" role="tab" data-toggle="tab">Nómina</a>
+                                </li>
+                            </ul>
+                            <!-- Tab panes-->
+                            <div class="tab-content">
+                                <div id="variables" role="tabpanel" class="tab-pane active">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-12 col-sm-12">
+                                            &nbsp;
+                                        </div>
+
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Recalcular costos variables"
+                                                            class="btn btn-default" id="BtnRecalcCostos">
+                                                        <i class="fa fa-dollar"></i>
+                                                    </button>
+                                                    <div class="btn-group mb-sm"
+                                                         data-toggle="tooltip" data-placement="top" title="Añade costos al proyecto">
+                                                        <button type="button" class="btn btn-default" data-toggle="dropdown">
+                                                            <i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                                            <span class="caret"></span>
+                                                        </button>
+                                                        <ul role="menu" class="dropdown-menu">
+                                                            <li>
+                                                                <a href="#" id="BtnAddCostoSinClasificar">Sin clasificar</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="#" id="BtnAddCostoClasificado">Clasificado</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Editar el costo seleccionado"
+                                                            class="btn btn-default" id="BtnEditCosto">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Eliminar los costos seleccionados"
+                                                            class="btn btn-default" id="BtnDelCostos">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                                            class="btn btn-default" id="BtnPickColumn">
+                                                        <i class="fa fa-th"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div id="listado" class="col-lg-12">
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div id="inventario" role="tabpanel" class="tab-pane">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-12 col-sm-12">
+                                            &nbsp;
+                                        </div>
+
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                    <div class="btn-group mb-sm"
+                                                         data-toggle="tooltip" data-placement="top" title="Añade costos de inventario al proyecto">
+                                                        <button type="button" class="btn btn-default" data-toggle="dropdown" id="BtnAddCostoInventario">
+                                                            <i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                                        </button>
+
+                                                    </div>
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Editar el costo seleccionado"
+                                                            class="btn btn-default" id="BtnEditCostoInv">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Eliminar los costos seleccionados"
+                                                            class="btn btn-default" id="BtnDelCostosInv">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                                            class="btn btn-default" id="BtnPickColumnInv">
+                                                        <i class="fa fa-th"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="listadoinv" class="col-lg-12">
+
+                                    </div>
+                                </div>
+                                <div id="nomina" role="tabpanel" class="tab-pane">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-12 col-sm-12">
+                                            &nbsp;
+                                        </div>
+
+                                        <div class="col-lg-6 col-md-6 col-sm-12">
+                                            <div class="pull-right">
+                                                <div class="btn-group">
+                                                   
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Editar el costo seleccionado"
+                                                            class="btn btn-default" id="BtnEditCostoRol">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                    <button type="button"
+                                                            data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                                            class="btn btn-default" id="BtnPickColumnRol">
+                                                        <i class="fa fa-th"></i>
+                                                    </button>
+                                                    <div class="hidden">
+                                                        <button type="button"
+                                                                data-toggle="tooltip" data-placement="top" title="Eliminar los costos seleccionados"
+                                                                class="btn btn-default" id="BtnDelCostosRol">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                        <div class="btn-group mb-sm"
+                                                             data-toggle="tooltip" data-placement="top" title="Añade costos de rol de usuarios al proyecto">
+                                                            <button type="button" class="btn btn-default" data-toggle="dropdown" id="BtnAddCostoRol">
+                                                                <i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                                            </button>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="listadorol" class="col-lg-12">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "CostConfig", new { Area = "proyectos" }, new { id = "baseurl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+</div>
+
+@section BodyArea {
+    <div id="modals">
+
+        @Html.Partial("_EditoCategoriasTipos");
+
+        @Html.Partial("_EditorCostoBasico", m);
+
+        @Html.Partial("_SelectorColumnas");
+
+        @Html.Partial("_SelectorColumnasInv");
+
+        @Html.Partial("_SelectorColumnasRol");
+
+        @Html.Partial("_Modalgeneral");
+    </div>
+
+
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/gijgo/css/gijgo.min.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+    @Styles.Render("~/bundles/datetimePickerCss")
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/moment")
+    @Scripts.Render("~/bundles/datetimePicker")
+
+
+    @*<script src="~/Scripts/app/comunes/TablaComun.js"></script>*@
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="~/Vendor/gijgo/js/gijgo.js"></script>
+    <script src="~/Scripts/app/proyectos/costconfig/costconfig-principal.js"></script>
+    <script src="~/Scripts/app/proyectos/costconfig/costconfig-categorias.js"></script>
+    <script src="~/Scripts/app/proyectos/costconfig/costconfig-tipos.js"></script>
+    <script src="~/Scripts/app/proyectos/costconfig/costconfig-grid.js"></script>
+    <script src="~/Scripts/app/proyectos/costconfig/cost-config-inven.js"></script>
+    <script src="~/Scripts/app/proyectos/costconfig/costconfig-rol.js"></script>
+}

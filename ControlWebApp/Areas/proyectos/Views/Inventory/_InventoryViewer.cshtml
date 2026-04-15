@@ -1,0 +1,196 @@
+﻿@using ControlViewModel.Proyectos.Inventory
+@using ControlViewModel.Comunes
+@model PaginaResultados<InventoryTableRowUI>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="table-container">
+            <table class="table table-striped table-responsive">
+                <thead id="tableheader" onmouseout="cursorNormal(this)" onmousemove="cursorFinger(this)">
+                    <tr>
+                        <th>
+                            <div class="checkbox  c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="rowidtoggle" onclick="ToggleSelection()">
+                                    <span class="fa fa-times"></span>
+                                </label>
+                            </div>
+                        </th>
+                        <th onclick='sortcolumn("Proyecto")' style='@Html.VisibleColumn("Proyecto", Model.Columnas)'>
+
+                            @Html.Raw(@Html.SortedTableHeader("Proyecto", "Proyecto", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("Categoria")' style='@Html.VisibleColumn("Categoria", Model.Columnas)'>
+
+                            @Html.Raw(@Html.SortedTableHeader("Categoria", "Categoria", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("Tipo")' style='@Html.VisibleColumn("Tipo", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("Tipo", "Tipo", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("Marca")' style='@Html.VisibleColumn("Marca", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("Marca", "Marca", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+                        </th>
+                        <th onclick='sortcolumn("Modelo")' style='@Html.VisibleColumn("Modelo", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("Modelo", "Modelo", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+                        </th>
+                        <th onclick='sortcolumn("NoSerie")' style='@Html.VisibleColumn("NoSerie", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("NoSerie", "No. Serie", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("CodigoBarras")' style='@Html.VisibleColumn("CodigoBarras", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("CodigoBarras", "Código Barras", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("Descripcion")' style='@Html.VisibleColumn("Descripcion", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("Descripcion", "Descripción", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("Desechable")' style='@Html.VisibleColumn("Desechable", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("Desechable", "Desechable", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("Costeable")' style='@Html.VisibleColumn("Costeable", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("Costeable", "Costeable", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("RequiereGarantia")' style='@Html.VisibleColumn("RequiereGarantia", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("RequiereGarantia", "Garantía", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+
+                        </th>
+                        <th onclick='sortcolumn("RequiereMantenimiento")' style='@Html.VisibleColumn("RequiereMantenimiento", Model.Columnas)'>
+                            @Html.Raw(@Html.SortedTableHeader("RequiereMantenimiento", "Mantenimiento", Model.CampoOrdenamiento, Model.DirecionOrdenamiento))
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Resultados)
+                    {
+                    <tr>
+                        <td>
+                            <div class="checkbox  c-checkbox">
+                                <label>
+                                    <input type="checkbox" class="select-rowid" id="asset-@item.Id">
+                                    <span class="fa fa-times"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td style='@Html.VisibleColumn("Proyecto", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.Proyecto)
+                        </td>
+                        <td style='@Html.VisibleColumn("Categoria", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.Categoria)
+                        </td>
+                        <td style='@Html.VisibleColumn("Tipo", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.Tipo)
+                        </td>
+                        <td style='@Html.VisibleColumn("Marca", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.Marca)
+                        </td>
+                        <td style='@Html.VisibleColumn("Modelo", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.Modelo)
+                        </td>
+                        <td style='@Html.VisibleColumn("NoSerie", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.NoSerie)
+                        </td>
+                        <td style='@Html.VisibleColumn("CodigoBarras", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.CodigoBarras)
+                        </td>
+                        <td style='@Html.VisibleColumn("Descripcion", Model.Columnas)'>
+                            @Html.DisplayFor(modelItem => item.Descripcion)
+                        </td>
+                        <td style='@Html.VisibleColumn("Desechable", Model.Columnas)'>
+                            @{
+                                string Desechable = item.Desechable ? "checked" : "";
+                            }
+                            <div class="checkbox c-checkbox c-checkbox-rounded">
+                                <label>
+                                    <input type="checkbox" name="Desechable" @Desechable onclick="event.preventDefault();">
+                                    <span class="fa fa-check text-gray-dark"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td style='@Html.VisibleColumn("Costeable", Model.Columnas)'>
+                            @{
+                                string Costeable = item.Costeable ? "checked" : "";
+                            }
+                            <div class="checkbox c-checkbox c-checkbox-rounded">
+                                <label>
+                                    <input type="checkbox" name="Costeable" @Costeable onclick="event.preventDefault();">
+                                    <span class="fa fa-check"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td style='@Html.VisibleColumn("RequiereGarantia", Model.Columnas)'>
+                            @{
+                                string RequiereGarantia = item.RequiereGarantia ? "checked" : "";
+                            }
+                            <div class="checkbox c-checkbox c-checkbox-rounded">
+                                <label>
+                                    <input type="checkbox" name="RequiereGarantia" @RequiereGarantia onclick="event.preventDefault();">
+                                    <span class="fa fa-check"></span>
+                                </label>
+                            </div>
+                        </td>
+                        <td style='@Html.VisibleColumn("RequiereMantenimiento", Model.Columnas)'>
+                            @{
+                                string RequiereMantenimiento = item.RequiereMantenimiento ? "checked" : "";
+                            }
+                            <div class="checkbox c-checkbox c-checkbox-rounded">
+                                <label>
+                                    <input type="checkbox" name="RequiereMantenimiento" @RequiereMantenimiento onclick="event.preventDefault();">
+                                    <span class="fa fa-check text-gray-dark"></span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12 col-sm-12 col-md-12">
+        <hr />
+    </div>
+    <div class="col-lg-6 text-gray-darker text-bold">
+        
+        @Model.ConteoTotal.ToString() Registros
+    </div>
+    <div class="col-lg-6">
+        
+        <table class="pull-right">
+
+            <tr>
+
+                <td>
+                    <span class="text-gray-darker text-bold">Página&nbsp;&nbsp;</span>
+                </td>
+                <td>
+                    <select name="paginas" id="paginas" class="form-control" onchange="showPage(this)">
+                        @for (int i = 1; i <= Model.Paginas; i++)
+                        {
+
+                            string s = Model.PaginaActual == i ? "selected" : "";
+                            <option @s value="@i">@i.ToString()</option>
+                        }
+                    </select>
+                </td>
+                <td>
+                    <span class="text-bold text-gray-darker">&nbsp;&nbsp;/&nbsp;&nbsp;@Model.Paginas</span>
+                </td>
+
+            </tr>
+        </table>
+
+    </div>
+
+    </div>
+
+
+
+

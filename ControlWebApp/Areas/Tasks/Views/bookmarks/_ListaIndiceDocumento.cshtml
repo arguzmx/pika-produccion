@@ -1,0 +1,26 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<IndiceDocumento>
+
+
+<table id="tableIndiceDocumento" class="table table-bordered" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Página</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (IndiceDocumento t in Model)
+        {
+            <tr id="@t.IndiceDocumentoId">
+                <td>@t.Titulo</td>
+                <td>@t.Pagina</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+

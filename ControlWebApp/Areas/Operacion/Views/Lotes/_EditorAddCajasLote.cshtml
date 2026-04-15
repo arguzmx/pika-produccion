@@ -1,0 +1,35 @@
+﻿<div class="col-md-12 col-lg-12 col-sm-12">
+    <form role="form" id="frmAddCajasLote">
+        <input type="hidden" id="idlote" name="idlote"/>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Prefijo </label>
+                    <input type="text" class="form-control" id="prefix" name="prefix" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Iniciar en </label>
+                    <input type="text" class="form-control" id="inicial" name="inicial" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Terminar en </label>
+                    <input type="text" class="form-control" id="final" name="final" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-md-10">
+                        @Html.TextArea("listado", new { rows = 15, @class = "form-control", placeholder = "Ingrese un código de caja por renglón" })
+                        <p class="pull-right"><span style="font-size:0.8em;">Puede agrandar el área de texto estirando desde la esquina inferior derecha</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

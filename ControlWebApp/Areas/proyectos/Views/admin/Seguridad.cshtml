@@ -1,0 +1,169 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    List<Rol> Roles = ViewBag.Roles as List<Rol>;
+    List<ModuloSistema> Modulos = ViewBag.Modulos as List<ModuloSistema>;
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+
+<div class="content-heading">
+    Control de acceso
+    <small>Administra el acceso de los usuarios a los módulos del sistema</small>
+    @Html.AntiForgeryToken()
+</div>
+
+
+
+<div class="panel-container" id="mainrow">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- START panel-->
+            <div id="Permisos" class="panel panel-default">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <span class="text-bold">Permisos</span>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="pull-right">
+                                @if (P.Escritura)
+                                {
+                                <div class="btn-group">
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Guardar permisos de la sección"
+                                            class="btn btn-default" id="BtnSave">
+                                        <i class="fa fa-check"></i>
+                                    </button>
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Elimina todos los permisos aplicados"
+                                            class="btn btn-default" id="BtnClearPerm">
+                                        <i class="fa fa-eraser"></i>
+                                    </button>
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Invertir permisos"
+                                            class="btn btn-default" id="BtnInvert">
+                                        <i class="fa fa-adjust"></i>
+                                    </button>
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Borrar todos"
+                                            class="btn btn-default" id="BtnDel">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </div>
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="col-lg-4 col-md-4 col-sm-4">
+                                <span class="text-bold text-gray-dark">Utilizar</span>
+                            </div>
+                            <div class="col-lg-8 col-md-8 col-sm-8">
+                                <select name="tipo" id="tipo" class="form-control">
+                                    <option value="rol">Roles</option>
+                                    <option value="modulos">Módulos</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6  col-md-6 col-sm-12" id="frol">
+                            <div class="col-lg-4 col-md-4 col-sm-4">
+                                <span class="text-bold text-gray-dark">Roles</span>
+                            </div>
+                            <div class="col-lg-8 col-md-8 col-sm-8">
+                                <select name="IdRol" id="IdRol" class="form-control">
+                                    @{
+                                        foreach (var r in Roles.OrderBy(x => x.Nombre).ToList())
+                                        {
+                                            <option data-tooltip="@r.Descripcion" value="@r.IdRol">@r.Nombre</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12" style="display:none;" id="fmodulos">
+                            <div class="col-lg-4 col-md-4 col-sm-4">
+                                <span class="text-bold text-gray-dark">Móulos</span>
+                            </div>
+                            <div class="col-lg-8 col-md-8 col-sm-8">
+                                <select name="IdModulo" id="IdModulo" class="form-control">
+                                    @{
+                                        foreach (var r in Modulos)
+                                        {
+                                            if (!string.IsNullOrEmpty(r.IdModuloSistemaPadre))
+                                            {
+                                                <option data-tooltip="@r.Descripcion" value="@r.IdModuloSistema">@r.NombreModulo</option>
+                                            }
+
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        &nbsp;
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div role="alert" class="alert alert-inverse" id="description">
+
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+
+
+                        <div id="viewpermisos">
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <!-- END panel-->
+        </div>
+
+    </div>
+
+
+
+
+
+</div>
+
+
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "admin", new { Area = "proyectos" }, new { id = "baseurl" })
+
+</div>
+
+@section BodyArea {
+    <div id="modals" class="">
+
+    </div>
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+}
+
+@section Scripts {
+
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="~/Scripts/app/proyectos/seguridad/seguridad-principal.js"></script>
+
+
+}

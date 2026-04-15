@@ -1,0 +1,48 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<LoteProyecto>
+
+@{
+    ViewBag.Title = "TipoLotesProyecto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("~/Areas/Proyectos/Views/proyectos/MenuProyectos.cshtml")
+<br />
+<div class="row">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+    <div class="col-lg-6">
+        @Html.DropDownList("IdTipoLote", (SelectList)ViewData["listaTipoLote"], "--------- Tipos de Lote ---------", new { @class = "form-control" })
+    </div>
+    <div class="col-lg-6 pull-right">
+        <button class="btn btn-info" type="submit">Añadir</button>
+    </div>
+    }
+</div>
+
+<div class="row">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Tipo de Lote</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (LoteProyecto item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.TipoLote.Nombre
+                    </td>
+                    <td>
+                    @Html.ActionLink("Remover", "DeleteLoteProyecto", new { IdLoteProyecto = item.IdLoteProyecto })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+

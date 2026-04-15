@@ -1,0 +1,92 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+@model Lote
+@{
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+<div class="row">
+    <div class="col-md-9"><h4>@Model.Nombre <small>&nbsp;Resúmen del lote</small></h4></div>
+    <div class="col-md-3">
+        <div class="btn-group pull-right" id="header">
+            <button type="button" id="BtnRegresar" class="btn btn-default">
+                <i class="fa fa-chevron-left"></i>&nbsp;&nbsp;
+                Regresar
+            </button>
+        </div>
+    </div>
+    <div class="hide">
+        @Html.Hidden("hdnIdLote", Model.IdLote)
+        @Html.Hidden("hdnNombreLote", Model.Nombre)
+    </div>
+</div>
+
+<div class="panel-container">
+    <div class="panel-left" id="cajas">
+        <div class="row">
+            <div class="col-lg-3 col-md-3 col-sm-6">
+                <h4>Cajas</h4>
+            </div>
+            <div class="col-lg-9 col-md-9 col-sm-6">
+                <div class="pull-right">
+                    @if (P.Lectura)
+                    {
+                        <div class="btn-group">
+                            <button type="button"
+                                    data-toggle="tooltip" data-placement="top" title="Exportar"
+                                    class="btn btn-default" id="BtnExportarCajas">
+                                <i class="fa fa-download"></i>
+                            </button>
+                        </div>
+                    }
+                <div class="btn-group">
+                    @if (P.Escritura)
+                    {
+
+                        <button type="button"
+                                data-toggle="tooltip" data-placement="top" title="Añadir cajas"
+                                class="btn btn-default" id="BtnAddCajas">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                        <button type="button"
+                                data-toggle="tooltip" data-placement="top" title="Renombrar caja"
+                                class="btn btn-default" id="BtnRenameCaja">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                    }
+                    @if (P.Eliminacion)
+                    {
+                        <button type="button"
+                                data-toggle="tooltip" data-placement="top" title="Eliminar caja"
+                                class="btn btn-default" id="BtnDeleteCaja">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    }
+
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="">
+            <div class="col-md-12 col-lg-12 col-sm-12" id="listaCajas">
+
+            </div>
+        </div>
+    </div>
+    <div class="splitter"></div>
+    <div class="panel-right">
+        <div id="divDetalleCaja">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="text-center">
+                        <br />
+                        <br />
+                        <i class="fa-3x fa fa-cube text-warning"></i>
+                        <br />
+                        <span>Seleccione una caja</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

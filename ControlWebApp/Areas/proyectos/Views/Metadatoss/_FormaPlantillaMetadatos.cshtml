@@ -1,0 +1,46 @@
+﻿@using DBModelSQL.DataModel
+@*@using AMMVCVM.Common*@
+@model PlantillaMetadatos
+@{ 
+    Proyecto p = (Proyecto)ViewBag.SelectedProject != null ? (Proyecto)ViewBag.SelectedProject : null;
+
+}
+
+@using (Ajax.BeginForm("_FormaPlantillaMetadatos", new { }, new AjaxOptions
+{
+    AllowCache = false,
+    HttpMethod = "POST",
+    OnBegin = "clientePlantilla.OnBegin(clientePlantilla)",
+    OnComplete = "clientePlantilla.OnComplete(clientePlantilla)",
+    OnFailure = "clientePlantilla.OnFailure(clientePlantilla)",
+    OnSuccess = "clientePlantilla.OnSuccess(clientePlantilla)",
+    InsertionMode = InsertionMode.Replace,
+    UpdateTargetId = "FormaPlantillaMetadatos"
+}, new { id = "formPlantilla" }))
+{
+
+    @Html.AntiForgeryToken()
+
+
+    <div class="form-group">
+        <label>Nombre de plantilla</label>
+        @Html.TextBoxFor(x => x.Nombre, new { @class = "form-control", placeholder = "Nombre de Plantilla"@*, onblur = "convertTextUpperCase(this.value,this.id)"*@ })
+    </div>
+
+
+
+
+
+    <div style="display:none;">
+        @if (p != null)
+        {
+            @Html.Hidden("IdProyecto", p.IdProyecto)
+        }
+
+        @Html.HiddenFor(x => x.IdPlantillaMetadatos)
+        @Html.Hidden("operacion", (string)ViewBag.operacion)
+        @Html.Hidden("Resultado", (string)ViewBag.Resultado)
+        @Html.Hidden("UltimoError", (string)ViewBag.UltimoError)
+    </div>
+    @Html.ValidationSummary()
+}

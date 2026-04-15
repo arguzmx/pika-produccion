@@ -1,0 +1,229 @@
+﻿@using DBModelSQL.DataModel
+@using DBModelSQL.DataModel.WF
+@using ControlViewModel.Proyectos.workflow
+@using DBModelSQL.DataModel.WF.Plugin
+@model EtapaProceso
+
+@{
+    List<Plugin> plugins = (List<Plugin>)ViewBag.Plugins;
+
+}
+<div class="panel panel-default">
+    <div class="panel-heading">Crear Etapa</div>
+    <div class="panel-body">
+
+        @using (Html.BeginForm("Create", "workflow", FormMethod.Post, new { id = "formCreateEtapa" }))
+        {
+            @Html.AntiForgeryToken()
+
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <input type="hidden" id="IdEtapaProceso" name="IdEtapaProceso" value="@System.Guid.NewGuid().ToString()" />
+            <input type="hidden" name="IdTipoLote" id="IdTipoLote" value="@ViewBag.IdTipoLote" />
+            <input type="hidden" name="Indice" id="Indice" value="0" />
+
+            @*<div class="form-group">
+                    @Html.Label("Id de Etapa", htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.IdEtapaProceso, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.IdEtapaProceso, "", new { @class = "text-danger" })
+                    </div>
+                </div>*@
+            <div class="row">
+                <input type="hidden" id="IdEtapaProcesoPadre" name="IdEtapaProcesoPadre" value="" />
+
+                <div class="col-lg-12">
+
+                    <div class="form-group">
+                        @Html.Label("Nombre de Etapa", htmlAttributes: new { @class = "control-label" })
+                        @Html.EditorFor(model => model.Etapa, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Etapa, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        @Html.Label("Descripción", htmlAttributes: new { @class = "control-label" })
+                        @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        @Html.Label("Etiqueta reporteo", htmlAttributes: new { @class = "control-label" })
+                        @Html.EditorFor(model => model.EtiquetaReporteo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.EtiquetaReporteo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        @Html.Label("Acción a realizar", htmlAttributes: new { @class = "control-label" })
+                        <select name="PluginId" id="PluginId" class="form-control">
+                            @foreach (Plugin p in plugins)
+                            {
+                                <option value="@p.Id">@p.Name</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row">
+
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("Aplica a", htmlAttributes: new { @class = "control-label" })
+
+                        <select id="TipoObjetoAplicable" name="TipoObjetoAplicable" class="form-control">
+                            <option value="0">Caja</option>
+                            <option value="1">Expediente
+                            <option>
+                            <option value="2">Documento
+                            <option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        @Html.Label("Estado", htmlAttributes: new { @class = "control-label" })
+                        <select id="Estado" name="Estado" class="form-control">
+                            <option value="1">Activa</option>
+                            <option value="0">Inactiva
+                            <option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="pull-right">
+                        <input type="submit" id="btnCrearEtapa" value="Crear" class="btn btn-primary" />
+
+                    </div>
+
+                    <div class="pull-left">
+                        @Html.ActionLink("Regresar", "Index", new { id = @ViewBag.IdTipoLote }, new { @class = "btn btn-outline btn-inverse" })
+
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="row" style="display:none;">
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TipoEtapa, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        <select id="TipoEtapa" name="TipoEtapa" class="form-control">
+                            @foreach (KeyValuePair<short, string> entry in ModeloEtapaProceso.obtieneTipoEtapas())
+                            {
+                                // do something with entry.Value or entry.Key
+                                <option value="@entry.Key">@entry.Value</option>
+                            }
+                        </select>
+                        @Html.ValidationMessageFor(model => model.TipoEtapa, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TipoEjecucion, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        <select id="TipoEjecucion" name="TipoEjecucion" class="form-control">
+                            @foreach (KeyValuePair<short, string> entry in ModeloEtapaProceso.obtieneTipoEjecucion())
+                            {
+                                // do something with entry.Value or entry.Key
+                                <option value="@entry.Key">@entry.Value</option>
+                            }
+                        </select>
+                        @Html.ValidationMessageFor(model => model.TipoEjecucion, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TipoSeleccion, htmlAttributes: new { @class = "control-label" })
+                    <div class="col-md-10">
+                        <select id="TipoSeleccion" name="TipoSeleccion" class="form-control">
+                            @foreach (KeyValuePair<short, string> entry in ModeloEtapaProceso.obtieneTipoSeleccion())
+                            {
+                                // do something with entry.Value or entry.Key
+                                <option value="@entry.Key">@entry.Value</option>
+                            }
+                        </select>
+                        @Html.ValidationMessageFor(model => model.TipoSeleccion, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="col-lg-offset-4">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                @Html.EditorFor(model => model.RequiereRuta)
+                                @Html.ValidationMessageFor(model => model.RequiereRuta, "", new { @class = "text-danger" })
+                                @Html.Label("Requiere ruta", htmlAttributes: new { @class = "control-label", @for = "RequiereRuta" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="col-lg-offset-1">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                @Html.EditorFor(model => model.RequiereValidacionSupervidor)
+                                @Html.ValidationMessageFor(model => model.RequiereValidacionSupervidor, "", new { @class = "text-danger" })
+                                @Html.Label("Requiere validación de supervisor", htmlAttributes: new { @class = "control-label", @for = "RequiereValidacionSupervidor" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="col-md-offset-4">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                @Html.EditorFor(model => model.Paralela)
+                                @Html.ValidationMessageFor(model => model.Paralela, "", new { @class = "text-danger" })
+                                @Html.LabelFor(model => model.Paralela, htmlAttributes: new { @class = "control-label", @for = "Paralela" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="col-md-offset-1">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                @Html.EditorFor(model => model.VotoComplecion)
+                                @Html.ValidationMessageFor(model => model.VotoComplecion, "", new { @class = "text-danger" })
+                                @Html.LabelFor(model => model.VotoComplecion, htmlAttributes: new { @class = "control-label", @for = "VotoComplecion" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="col-md-offset-1">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                @Html.EditorFor(model => model.RamaComplecion)
+                                @Html.ValidationMessageFor(model => model.RamaComplecion, "", new { @class = "text-danger" })
+                                @Html.LabelFor(model => model.RamaComplecion, htmlAttributes: new { @class = "control-label", @for = "RamaComplecion" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+    </div>
+</div>
+
+

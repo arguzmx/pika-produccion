@@ -1,0 +1,260 @@
+﻿@using ControlDefiniciones.enums
+@using DBModelSQL.DataModel
+@using Angle.Models
+@using ControlDefiniciones.UIHelpers
+@model DBModelSQL.DataModel.Lote
+
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<Caja> cajas = (List<Caja>)ViewBag.cajas;
+    List<EtapaProceso> etapas = ProcesoDigitalizacion.obtieneEtapasPorTipoLote(Model.IdTipoLote);
+    List<Empleado> empleados = ProcesoDigitalizacion.obtieneEmpleados();
+    List<VistaEstadoActualCaja> estadosCaja = (List<VistaEstadoActualCaja>)ViewBag.estadosCaja;
+}
+
+<h2>Detalles</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div>
+            <h4>Lote @Model.Nombre</h4>
+            <hr />
+            <dl class="dl-horizontal">
+                <dt>
+                    Proyecto
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.Proyecto.Nombre)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.FechaCreacion)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.FechaCreacion)
+                </dd>
+
+
+                <dt>
+                    Tipo Lote
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.TipoLote.Nombre)
+                </dd>
+
+            </dl>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <table class="table table-condensed table-bordered table-responsive  table-striped">
+            <thead>
+                <tr>
+                    <th>Estado</th>
+                    <th>Cajas</th>
+                    <th>Expedientes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (EtapaProceso e in etapas)
+                {
+                    <tr>
+                        <td>
+                            @try
+                            {
+
+                                <a href="#" onclick="window.open('@Url.Action("Index", "ElementosEtapa", new { area = "Operacion", id= e.IdEtapaProceso })')">
+                                    <span>@e.Etapa</span>
+                                </a>
+                            }
+                            catch (Exception ex)
+                            {
+
+                                <span>&nbsp;</span>
+                            }
+                        </td>
+                        <td>
+                            @{
+                                int cantidad = 0;
+                                foreach (VistaEstadoActualCaja v in estadosCaja.Where(x => x.IdEtapaProceso == e.IdEtapaProceso).ToList())
+                                {
+                                    cantidad += 1;
+                                }
+
+                            }
+                            @cantidad.ToString()
+                        </td>
+                        <td>
+                            @try
+                            {
+                                int cantidadExp = 0;
+
+                                foreach (VistaEstadoActualCaja v in estadosCaja.Where(x => x.IdEtapaProceso == e.IdEtapaProceso).ToList())
+                                {
+                                    cantidadExp += v.ConteoExpedientes;
+                                }
+
+
+                                @cantidadExp.ToString()
+                            }
+                            catch (Exception ex)
+                            {
+
+                                <span>-</span>
+                            }
+
+                        </td>
+                    </tr>
+
+                                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+<table class="table">
+    <tr>
+        <th>
+            Estado
+        </th>
+        <th>
+            Caja
+        </th>
+        <th>
+            Expedientes
+        </th>
+        <th>
+            Empleado
+        </th>
+        <th>
+            Fecha asignación
+        </th>
+        
+    </tr>
+
+    @if (Model != null)
+    {
+        foreach (Caja item in cajas)
+        {
+
+            foreach (VistaEstadoActualCaja estado in estadosCaja.Where(x => x.Idcaja == item.IdCaja).ToList())
+            {
+                bool addRow = false;
+                string icon = "";
+                switch ((EstadoProcesamiento)estado.EstadoProceso)
+                {
+                    case EstadoProcesamiento.abierto:
+                        addRow = true;
+                        icon = "text-primary icon-control-pause";
+                        break;
+
+                    case EstadoProcesamiento.cerrado:
+                        addRow = true;
+                        icon = "text-warning icon-power";
+                        break;
+
+                    case EstadoProcesamiento.en_proceso:
+                        icon = "text-info icon-control-play";
+                        addRow = true;
+                        break;
+
+                    case EstadoProcesamiento.error:
+                        icon = "text-danger icon-support";
+                        addRow = true;
+                        break;
+
+                    case EstadoProcesamiento.proceso_paralelo:
+                        addRow = false;
+                        break;
+                }
+
+                if (addRow)
+                {
+                    <tr>
+                        <td>
+
+
+                            <table>
+                                <tr>
+                                    <td style="padding-right:5px;">
+                                        <em class="@icon"></em>
+                                    </td>
+                                    <td>
+                                        <a href="#" onclick="window.open('@Url.Action("Index", "ElementosEtapa", new { area = "Operacion", id= estado.IdEtapaProceso })')">
+                                            <span>@estado.Etapa</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+
+
+
+
+                        </td>
+                        <td>
+                            <a href="#" onclick="window.open('@Url.Action("HistorialCaja", "Lotes", new { area = "Operacion", id= item.IdCaja })')">
+                                @item.CodigoInterno
+                            </a>
+                        </td>
+
+                        <td>
+                           <span  data-toggle="tooltip" title="@estado.EstadoProceso">@item.ConteoExpedientes.ToString()</span>    
+                        </td>
+                        
+                        <td>
+                            @try
+                            {
+
+                        if (string.IsNullOrEmpty(estado.NombreEmpleado))
+                        {
+                                    <span>&nbsp;</span>
+                                }
+                        else
+                        {
+                                    <span>@estado.NombreEmpleado</span>
+                                }
+
+                    }
+                            catch (Exception ex)
+                    {
+
+                                <span>&nbsp;</span>
+                            }
+
+                        </td>
+                        <td>
+                            @try
+                            {
+                                <span> @( ((DateTime)estado.FechaAsignacion).ToString("dd/MM/yyyy hh:mm:ss"))</span>
+                            }
+                            catch (Exception ex)
+                    {
+
+                                <span>&nbsp;</span>
+                            }
+                        </td>
+                    </tr>
+                }
+
+
+
+            }
+
+        }
+    }
+
+</table>
+
+
+<p>
+    @Html.ActionLink("Regresar", "Index")
+</p>

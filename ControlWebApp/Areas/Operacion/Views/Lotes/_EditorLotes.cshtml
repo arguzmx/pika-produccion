@@ -1,0 +1,111 @@
+﻿@using DBModelSQL.DataModel
+@model Lote
+@{
+    List<Proyecto> proyectos = ViewBag.proyectos as List<Proyecto>;
+    List<SitioLaboral> sitios = ViewBag.sitios as List<SitioLaboral>;
+    List<TipoLote> tiposLote = ViewBag.tiposLote as List<TipoLote>;
+    List<MetaProduccion> metas = ViewBag.metas as List<MetaProduccion>;
+
+    string currentProject = ViewBag.CurrentProject as string;
+    string currentTipoLote = ViewBag.CurrentTipoLote as string;
+}
+
+<div id="modalLotes" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h3 class="modal-title"><i class="fa fa-inbox  text-warning"></i>&nbsp;&nbsp;<span id="lblLotes">Adicionar</span></h3>
+            </div>
+            <div class="modal-body">
+                <form role="form" id="frmLotes">
+                    <input type="hidden" name="loteid" id="loteid" value="0" />
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>Proyecto</label>
+                                <select id="IdProyecto" name="IdProyecto" class="form-control">
+                                    @if (proyectos != null)
+                                    {
+                                        foreach (Proyecto p in proyectos)
+                                        {
+                                            <option value="@p.IdProyecto">@p.Nombre</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>Sitio</label>
+                                <select id="IdSitioLaboral" name="IdSitioLaboral" class="form-control">
+                                    @if (sitios != null)
+                                    {
+                                        foreach (SitioLaboral s in sitios)
+                                        {
+                                            <option value="@s.IdSitioLaboral">@s.Nombre</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>TipoLote</label>
+                                <select id="IdTipoLote" name="IdTipoLote" class="form-control">
+                                    @if (tiposLote != null)
+                                    {
+                                        foreach (TipoLote tl in tiposLote)
+                                        {
+                                            <option value="@tl.IdTipoLote">@tl.Nombre</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label>Entrega</label>
+                                <select id="IdMetaProduccion" name="IdMetaProduccion" class="form-control">
+                                    @if (metas != null)
+                                    {
+                                        foreach (MetaProduccion mp in metas)
+                                        {
+                                            <option value="@mp.IdMetaProduccion">@mp.Nombre</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="form-group">
+                                <label>Nombre</label>
+                                <input type="text" id="Nombre" name="Nombre" placeholder="Nombre del lote" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12" style="padding-top:20px;">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="OrdenServicio" id="OrdenServicio" />
+                                    <span class="fa fa-check"></span>Crear orden servicio
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="btnAULotes">Crear</button>
+            </div>
+        </div>
+    </div>
+</div>

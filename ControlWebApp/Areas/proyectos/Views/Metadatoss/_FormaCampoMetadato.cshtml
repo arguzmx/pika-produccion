@@ -1,0 +1,137 @@
+﻿@using DBModelSQL.DataModel
+@using ControlDefiniciones.PantillaMetadatos
+@using ControlViewModel.PlantillaMetadatos
+
+@model CampoPlantillaMetadatos
+
+@{
+
+    string visibleTextoLimitado = (Model.TipoDato == TipoDatoCampo.texto_limitado.GetHashCode()) ? "" : "display:none;";
+    string visibleFolio = (Model.TipoDato == TipoDatoCampo.folio.GetHashCode()) ? "" : "display:none;";
+
+
+}
+
+@using (Ajax.BeginForm("_FormaCampoMetadato", new { }, new AjaxOptions
+{
+    AllowCache = false,
+    HttpMethod = "POST",
+    OnBegin = "clienteCampoPlantilla.OnBegin(clienteCampoPlantilla)",
+    OnComplete = "clienteCampoPlantilla.OnComplete(clienteCampoPlantilla)",
+    OnFailure = "clienteCampoPlantilla.OnFailure(clienteCampoPlantilla)",
+    OnSuccess = "clienteCampoPlantilla.OnSuccess(clienteCampoPlantilla)",
+    UpdateTargetId = "divFormCampoMetadato"
+},
+                                        new { id = "frmCampoPlantilla" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Campo</label>
+        <select id="TipoDato" name="TipoDato" class="form-control">
+            @foreach (ListItem l in ListaTipoDatoCampo.ListaTiposDatoCampo())
+            {
+                <option value="@l.Value" @((l.Value == Model.TipoDato.ToString()) ? "selected" : "")>@l.Text</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Campo</label>
+        @Html.TextBoxFor(x => x.Nombre, new { @class = "form-control", placeholder = "Nombre del campo" })
+
+    </div>
+    @*<div class="form-group" id="divLongitud" style="@visibleTextoLimitado">
+            <label>Longitud</label>
+            @Html.TextBoxFor(x => x.Longiitud, new { @class = "form-control", placeholder = "Longitud del texto limitado", @type = "number", min = "0", step = "1" })
+        </div>*@
+
+    @*<div id="formatoFolio" style="@visibleFolio">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Inicio</label>
+                        @Html.TextBoxFor(x => x.Folio.Inicio, new { @class = "form-control", placeholder = "Folio de inicio", @type = "number", min = "0", step = "1" })
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Incremento</label>
+                        @Html.TextBoxFor(x => x.Folio.Incremento, new { @class = "form-control", placeholder = "Incremento del Folio", @type = "number", min = "0", step = "1" })
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label>Prefijo</label>
+                @Html.TextBoxFor(x => x.Folio.Prefijo, new { @class = "form-control", placeholder = "Prefijo del Folio" })
+            </div>
+            <div class="form-group">
+                <label>Sufijo</label>
+                @Html.TextBoxFor(x => x.Folio.Sufijo, new { @class = "form-control", placeholder = "Sufijo del Folio" })
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Relleno</label>
+                        @Html.TextBoxFor(x => x.Folio.CaracterRelleno, new { @class = "form-control", placeholder = "" })
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Longitud</label>
+                        @Html.TextBoxFor(x => x.Folio.LongitudRelleno, new { @class = "form-control", placeholder = "Longitud", @type = "number", min = "0", step = "1" })
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>*@ @**@
+
+
+
+        <div class="form-group" id="arealistavaloresmetadatos" @(Model.TipoDato == ((short)TipoDatoCampo.lista) ? "" : "style=display:none;")>
+
+
+            <label for="comment">Valores (separados por coma)</label>
+            @{
+                var lista = ModeloMetadatos.getValoresLista(Model.IdCampoPlantillaMetadatos);
+                string valores = "";
+                for (int i = 0; i < lista.Count; i++)
+                {
+                    valores += lista[i].Valor + ",";
+                }
+            }
+            <textarea class="form-control" rows="5" id="ListaValores" name="ListaValores">@valores.TrimEnd(',').TrimStart().TrimEnd()</textarea>
+        </div>
+        <div class="form-group">
+            <label>Valor default</label>
+            @Html.TextBoxFor(x => x.Default, new { @class = "form-control", placeholder = "valor por default" })
+        </div>
+        <div style="display:none;">
+            @Html.HiddenFor(x => x.IdPlantillaMetadatos)
+            @Html.HiddenFor(x => x.IdCampoPlantillaMetadatos)
+
+            @Html.Hidden("operacion", (string)ViewBag.operacion);
+            @Html.Hidden("Resultado", (string)ViewBag.Resultado);
+            @Html.Hidden("UltimoError", (string)ViewBag.UltimoError);
+            @Html.Hidden("TipoDatoEdadEnum", (short)TipoDatoCampo.edad)
+            @Html.Hidden("TipoBusqueda")
+            <input type="submit" id="btnSubmitTipo" value="Go">
+        </div>
+    }
+@section styles{
+    <link href="~/Content/plugins/datapicker/datepicker3.css" rel="stylesheet" />
+}
+
+
+
+@section scripts{
+    @Scripts.Render("~/plugins/Perfiles")
+    <script src="~/Scripts/plugins/datapicker/bootstrap-datepicker.js"></script>
+    <script src="~/Scripts/plugins/datetimepicker/moment-with-locales.min.js"></script>
+    <link href="~/Content/plugins/datetimepicker/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <script src="~/Scripts/plugins/datetimepicker/datetimepicker.js"></script>
+}

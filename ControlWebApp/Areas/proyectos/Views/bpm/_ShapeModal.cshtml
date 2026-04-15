@@ -1,0 +1,67 @@
+﻿@using DBModelSQL.DataModel.WF.Plugin
+@using DBModelSQL.DataModel
+@model EtapaProceso
+
+@{
+    List<Plugin> plugins = (List<Plugin>)ViewBag.Plugins;
+
+}
+<div id="shapemodal" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-money text-warning " id="ModalIcon"></i>&nbsp;&nbsp;<span id="ModalLabel">Adicionar</span></h4>
+            </div>
+            <div class="modal-body">
+
+
+                <div class="row" id="modalbody">
+                    <input type="hidden" id="IdEtapaProceso"  value="@Model.IdEtapaProceso" />
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            @Html.Label("Descripción", htmlAttributes: new { @class = "control-label" })
+                            @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            @Html.Label("Acción a realizar", htmlAttributes: new { @class = "control-label" })
+                            <select name="PluginId" id="PluginId" class="form-control">
+                                @foreach (Plugin p in plugins)
+                                {
+                                    <option value="@p.Id">@p.Name</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            @Html.Label("Aplica a", htmlAttributes: new { @class = "control-label" })
+
+                            <select id="TipoObjetoAplicable" name="TipoObjetoAplicable" class="form-control">
+                                <option value="0">Caja</option>
+                                <option value="1">Expediente
+                                <option>
+                                <option value="2">Documento
+                                <option>
+                            </select>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="BtnSubmitShapeModal"><span id="ModalAcceptLabel">Actualizar</span></button>
+            </div>
+        </div>
+    </div>
+</div>

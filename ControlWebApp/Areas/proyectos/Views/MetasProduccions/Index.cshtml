@@ -1,0 +1,69 @@
+﻿@model IEnumerable<DBModelSQL.DataModel.MetaProduccion>
+@using DBModelSQL.DataModel
+@using ControlDefiniciones.enums
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<ElementoMetaProdccion> elementos = (List<ElementoMetaProdccion>)ViewBag.elementos;
+    Proyecto p = (Proyecto)ViewBag.proyecto;
+}
+
+@Html.Partial("~/Areas/Proyectos/Views/proyectos/MenuProyectos.cshtml")
+<br />  
+<p>
+    @Html.ActionLink("Crear nueva", "Create", new { id = ViewBag.proyectoid})
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Entrega
+            </th>
+            <th>
+                Inicio Meta
+            </th>
+            <th>
+                Fecha meta
+            </th>
+            <th>
+                Tipo
+            </th>
+            <th>
+                Cantidad
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Nombre)
+        </td>
+        <td>
+            @item.InicioMeta.ToShortDateString()
+        </td>
+        <td>
+            @item.FechaMeta.ToShortDateString()
+        </td>  
+        <td>
+            @switch ((ControlDefiniciones.enums.TipoObjetoEtapa)elementos.Where(x => x.IdMetaProduccion == item.IdMetaProduccion).First().Tipo) {
+                case TipoObjetoEtapa.caja :
+                    <span>Caja</span>
+                    break;
+
+                case TipoObjetoEtapa.expediente:
+                    <span>Expediente</span>
+                    break;
+            }
+        </td>
+        <td>
+            @elementos.Where(x=>x.IdMetaProduccion == item.IdMetaProduccion).FirstOrDefault().Cantidad
+        </td>
+        <td>
+            @Html.ActionLink("Editar", "Edit", new { id=item.IdMetaProduccion }) |
+            @Html.ActionLink("Eliminar", "Delete", new { id=item.IdMetaProduccion })
+        </td>
+    </tr>
+}
+
+</table>

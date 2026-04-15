@@ -1,0 +1,19 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<Caja>
+
+<table id="tableCajasPrecarga" class="table table-bordered" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Código Interno</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Caja caja in Model)
+        {
+            <tr id="@caja.IdCaja">
+                <td>@caja.CodigoInterno</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

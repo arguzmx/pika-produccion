@@ -1,0 +1,1741 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6B30D4AE-258E-4AC7-98EF-B1A5EB7A479A}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Angle</RootNamespace>
+    <AssemblyName>PikaWeb</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="ControlViewModel, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Binarios\ControlViewModel.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=4.5.3.1, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.4.5.3.1\lib\net40\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelDataReader, Version=3.6.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelDataReader.3.6.0\lib\net45\ExcelDataReader.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.3.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.0.1\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.0.1\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.0.1\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.0.1\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.6\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.6\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="API\APIProjectController.cs" />
+    <Compile Include="API\APISessionController.cs" />
+    <Compile Include="API\filters\SessionFilter.cs" />
+    <Compile Include="API\model\APIEventoAsistencia.cs" />
+    <Compile Include="API\model\APIEventoAsistenciaResponse.cs" />
+    <Compile Include="API\model\APILogin.cs" />
+    <Compile Include="API\model\APILoginResponse.cs" />
+    <Compile Include="API\support\SessionesAPI.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\home\Controllers\dashboardController.cs" />
+    <Compile Include="Areas\home\homeAreaRegistration.cs" />
+    <Compile Include="Areas\kpi\Controllers\costController.cs" />
+    <Compile Include="Areas\kpi\Controllers\InventarioController.cs" />
+    <Compile Include="Areas\kpi\Controllers\metasController.cs" />
+    <Compile Include="Areas\kpi\Controllers\operacionController.cs" />
+    <Compile Include="Areas\kpi\kpiAreaRegistration.cs" />
+    <Compile Include="Areas\Operacion\Controllers\ControlPanelController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\DxCrudoController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\ElementosEtapaController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\EvaluacionQAController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\HistorialDefectosController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\LotesController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\MuestreoQAController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\ordenservicioController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\seleccionController.cs" />
+    <Compile Include="Areas\Operacion\Controllers\WorkloadController.cs" />
+    <Compile Include="Areas\Operacion\OperacionAreaRegistration.cs" />
+    <Compile Include="Areas\proyectos\Controllers\adminController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\AsistenciaController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\bpmController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\ControlAsistenciaController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\CostConfigController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\CostController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\DefectoEtapaLotesController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\DocumentoTipoLotesController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\EmpleadosController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\horariosController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\InventoryController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\MetadatosController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\MetadatossController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\MetasProduccionsController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\proyectosController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\QAProyectoController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\RemoteAgentController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\rolesController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\sitioslaboralesController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\TipoLotesController.cs" />
+    <Compile Include="Areas\proyectos\Controllers\workflowController.cs" />
+    <Compile Include="Areas\proyectos\proyectosAreaRegistration.cs" />
+    <Compile Include="Areas\Publica\Controllers\AsistenciaController.cs" />
+    <Compile Include="Areas\Publica\Controllers\ReporteAsistenciaController.cs" />
+    <Compile Include="Areas\Publica\PublicaAreaRegistration.cs" />
+    <Compile Include="Areas\Sys\Controllers\SysConfigController.cs" />
+    <Compile Include="Areas\Sys\SysAreaRegistration.cs" />
+    <Compile Include="Areas\Tasks\Controllers\bookmarksController.cs" />
+    <Compile Include="Areas\Tasks\TasksAreaRegistration.cs" />
+    <Compile Include="Controllers\BlogController.cs" />
+    <Compile Include="Controllers\ChartsController.cs" />
+    <Compile Include="Controllers\CommonController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\DocumentationController.cs" />
+    <Compile Include="Controllers\EcommerceController.cs" />
+    <Compile Include="Controllers\ElementsController.cs" />
+    <Compile Include="Controllers\ErrorController.cs" />
+    <Compile Include="Controllers\ExtrasController.cs" />
+    <Compile Include="Controllers\FormsController.cs" />
+    <Compile Include="Controllers\ForumController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\loginController.cs" />
+    <Compile Include="Controllers\MapsController.cs" />
+    <Compile Include="Controllers\MultilevelsController.cs" />
+    <Compile Include="Controllers\PagesController.cs" />
+    <Compile Include="Controllers\ProfileController.cs" />
+    <Compile Include="Controllers\TablesController.cs" />
+    <Compile Include="Controllers\WidgetsController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\DashboardCache.cs" />
+    <Compile Include="Helpers\DashboardCacheCostos.cs" />
+    <Compile Include="Helpers\DashboardCacheMetas.cs" />
+    <Compile Include="Helpers\AutorizacionModulos.cs" />
+    <Compile Include="Helpers\HMTLHelperExtensions.cs" />
+    <Compile Include="Helpers\JqGridModelBinder.cs" />
+    <Compile Include="Helpers\PermissionException.cs" />
+    <Compile Include="Helpers\SystemCache.cs" />
+    <Compile Include="Helpers\UserCache.cs" />
+    <Compile Include="Models\agente\CajaAgente.cs" />
+    <Compile Include="Models\agente\EmpleadoProyecto.cs" />
+    <Compile Include="Models\agente\ExpedienteAgente.cs" />
+    <Compile Include="Models\agente\DuplaKiosko.cs" />
+    <Compile Include="Models\agente\HistorialCala.cs" />
+    <Compile Include="Models\agente\ListaDuplas.cs" />
+    <Compile Include="Models\agente\RespuestaAPI.cs" />
+    <Compile Include="Models\BarCode39.cs" />
+    <Compile Include="Models\barcodecs.cs" />
+    <Compile Include="Models\BarCodeModel.cs" />
+    <Compile Include="Models\CambioContrasena.cs" />
+    <Compile Include="Models\CookieManager.cs" />
+    <Compile Include="Models\FakeData.cs" />
+    <Compile Include="Models\GenericTableResources.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\MenuManager.cs" />
+    <Compile Include="Models\Movie.cs" />
+    <Compile Include="Controllers\MoviesController.cs" />
+    <Compile Include="Models\ProcesoDigitalizacion.cs" />
+    <Compile Include="Models\UIUserInfo.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+    <Compile Include="webservices\ActualizacionExpediente.cs" />
+    <Compile Include="webservices\agente.asmx.cs">
+      <DependentUpon>agente.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="webservices\ExpedienteProceso.cs" />
+    <Compile Include="webservices\kiosk.asmx.cs">
+      <DependentUpon>kiosk.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="webservices\plugins\IWFPlugin.cs" />
+    <Compile Include="webservices\plugins\PusginCapturaMetadatos.cs" />
+    <Compile Include="webservices\ProcesoAgente.asmx.cs">
+      <DependentUpon>ProcesoAgente.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="webservices\SesionesAgente.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\proyectos\Views\admin\Permisos.cshtml" />
+    <Content Include="barcodes\empleados\dontremove.txt" />
+    <Content Include="Content\app\clock\clockStyles.css" />
+    <Content Include="Content\app\css\app-rtl.css" />
+    <Content Include="Content\app\css\app.css" />
+    <Content Include="Content\app\css\bootstrap-rtl.css" />
+    <Content Include="Content\app\css\bootstrap.css" />
+    <Content Include="Content\app\css\theme-a.css" />
+    <Content Include="Content\app\css\theme-b.css" />
+    <Content Include="Content\app\css\theme-c.css" />
+    <Content Include="Content\app\css\theme-d.css" />
+    <Content Include="Content\app\css\theme-e.css" />
+    <Content Include="Content\app\css\theme-f.css" />
+    <Content Include="Content\app\css\theme-g.css" />
+    <Content Include="Content\app\css\theme-h.css" />
+    <Content Include="Content\bootstrap-datetimepicker.css" />
+    <Content Include="Content\bootstrap-datetimepicker.min.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\Images\bootstrap-colorpicker\alpha-horizontal.png" />
+    <Content Include="Content\Images\bootstrap-colorpicker\alpha.png" />
+    <Content Include="Content\Images\bootstrap-colorpicker\hue-horizontal.png" />
+    <Content Include="Content\Images\bootstrap-colorpicker\hue.png" />
+    <Content Include="Content\Images\bootstrap-colorpicker\saturation.png" />
+    <Content Include="Content\Images\col-down-icon.png" />
+    <Content Include="Content\Images\col-up-icon.png" />
+    <Content Include="Content\Images\dummy.png" />
+    <Content Include="Content\Images\logo-single.png" />
+    <Content Include="Content\Images\logo.png" />
+    <Content Include="Content\Images\LogoLogin.png" />
+    <Content Include="Content\Images\no_logo.png" />
+    <Content Include="Content\Images\welcome1.jpeg" />
+    <Content Include="Content\mvc-override.css" />
+    <Content Include="Content\plugins\cropper\cropper.min.css" />
+    <Content Include="Content\plugins\dataTables\dataTables.bootstrap.min.css" />
+    <Content Include="Content\plugins\dataTables\datatables.min.css" />
+    <Content Include="Content\plugins\datepicker\datepicker3.css" />
+    <Content Include="Content\plugins\datetimepicker\bootstrap-datetimepicker.min.css" />
+    <Content Include="Content\plugins\daullistbox\bootstrap-duallistbox.css" />
+    <Content Include="Content\plugins\daullistbox\bootstrap-duallistbox.min.css" />
+    <Content Include="Content\plugins\jqGrid\ui.jqgrid-bootstrap-ui.css" />
+    <Content Include="Content\plugins\jqGrid\ui.jqgrid-bootstrap.css" />
+    <Content Include="Content\plugins\jqGrid\ui.jqgrid.css" />
+    <Content Include="Content\plugins\ladda\ladda-themeless.min.css" />
+    <Content Include="Content\plugins\ladda\ladda.min.css" />
+    <Content Include="Content\plugins\sweetalert\sweetalert.css" />
+    <Content Include="Content\plugins\toastr\toastr.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\toastr.css" />
+    <Content Include="Content\toastr.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\documentation\readme.md" />
+    <Content Include="Content\i18n\site-en.json" />
+    <Content Include="Content\i18n\site-es.json" />
+    <Content Include="Content\Json\datatable.json" />
+    <Content Include="Content\Json\jqgrid-tree.json" />
+    <Content Include="Content\Json\jqgrid.json" />
+    <Content Include="Content\Json\xeditable-groups.json" />
+    <Content Include="Content\Json\xeditable.res" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Areas\proyectos\Views\web.config" />
+    <Content Include="Areas\proyectos\Views\proyectos\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\roles\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\roles\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\roles\Details.cshtml" />
+    <Content Include="Areas\proyectos\Views\roles\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\roles\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\sitioslaborales\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\sitioslaborales\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\sitioslaborales\Details.cshtml" />
+    <Content Include="Areas\proyectos\Views\sitioslaborales\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\sitioslaborales\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\Details.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\web.config" />
+    <Content Include="Areas\proyectos\Views\TipoLotes\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\TipoLotes\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\TipoLotes\Details.cshtml" />
+    <Content Include="Areas\proyectos\Views\TipoLotes\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\TipoLotes\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\DocumentoTipoLotes\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\DocumentoTipoLotes\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\DocumentoTipoLotes\Details.cshtml" />
+    <Content Include="Areas\proyectos\Views\DocumentoTipoLotes\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\DocumentoTipoLotes\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\Create.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\Delete.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\Details.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\Edit.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\ElementosLote.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\AddElementosLote.cshtml" />
+    <Content Include="Areas\Operacion\Views\ElementosEtapa\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\ElementosEtapa\AsignarCaja.cshtml" />
+    <Content Include="Areas\Operacion\Views\ElementosEtapa\FinalizarCaja.cshtml" />
+    <Content Include="Areas\home\Views\web.config" />
+    <Content Include="Areas\home\Views\dashboard\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\Barcode.cshtml" />
+    <Content Include="Scripts\app\bpm\bpm-addons.css" />
+    <Content Include="Scripts\app\bpm\bpm-hostpage.js" />
+    <Content Include="Scripts\app\bpm\bpm-principal.js" />
+    <Content Include="Scripts\app\clock\clockScript.js" />
+    <Content Include="Scripts\app\Comunes.js" />
+    <Content Include="Scripts\app\comunes\Ajaxer.js" />
+    <Content Include="Scripts\app\comunes\CRUDAjaxHelper.js" />
+    <Content Include="Scripts\app\comunes\JQGridControllerjs.js" />
+    <Content Include="Scripts\app\comunes\PluginTabla.js" />
+    <Content Include="Scripts\app\comunes\TablaComun.js" />
+    <Content Include="Scripts\app\controllers\admin\Permisos.js" />
+    <Content Include="Scripts\app\home\dashboard.js" />
+    <Content Include="Scripts\app\home\ChartWrapper.js" />
+    <Content Include="Scripts\app\home\kpi-principal.js" />
+    <Content Include="Scripts\app\home\kpi-selector.js" />
+    <Content Include="Scripts\app\home\widget.js" />
+    <Content Include="Scripts\app\modules\chart.js" />
+    <Content Include="Scripts\app\modules\imagecrop.js" />
+    <Content Include="Scripts\app\operacion\ControlPanel\controlpanel-tareas.js" />
+    <Content Include="Scripts\app\operacion\ControlPanel\controlpanel-principal.js" />
+    <Content Include="Scripts\app\operacion\elementoslote.js" />
+    <Content Include="Scripts\app\operacion\Lotes\Lotes-cajas-detalle.js" />
+    <Content Include="Scripts\app\operacion\Lotes\Lotes-cajas-expedientes.js" />
+    <Content Include="Scripts\app\operacion\Lotes\Lotes-detelle-cajas.js" />
+    <Content Include="Scripts\app\operacion\Lotes\Lotes-grid.js" />
+    <Content Include="Scripts\app\operacion\Lotes\Lotes-main.js" />
+    <Content Include="Scripts\app\profile\profile-principal.js" />
+    <Content Include="Scripts\app\proyectos\asistencia\asistencia-principal.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectos-config.-costos.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectos-config-inventario.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectos-config-metasprod.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectos-config-nomina.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectsos-config-empleados.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectsos-config-horarios.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectsos-config.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyetctos-config-sitios.js" />
+    <Content Include="Scripts\app\proyectos\costconfig\costconfig-rol.js" />
+    <Content Include="Scripts\app\proyectos\costconfig\cost-config-inven.js" />
+    <Content Include="Scripts\app\proyectos\costconfig\costconfig-categorias.js" />
+    <Content Include="Scripts\app\proyectos\costconfig\costconfig-tipos.js" />
+    <Content Include="Scripts\app\proyectos\costconfig\costconfig-grid.js" />
+    <Content Include="Scripts\app\proyectos\costconfig\costconfig-principal.js" />
+    <Content Include="Scripts\app\proyectos\Empleados\empleados-grid.js" />
+    <Content Include="Scripts\app\proyectos\Empleados\empleados-principal.js" />
+    <Content Include="Scripts\app\proyectos\Empleados\empleados-foto.js" />
+    <Content Include="Scripts\app\proyectos\horarios\horaios-principal.js" />
+    <Content Include="Scripts\app\proyectos\horarios\horarios-grid.js" />
+    <Content Include="Scripts\app\proyectos\inventory\invcrud-activos.js" />
+    <Content Include="Scripts\app\proyectos\inventory\invcrud-categorias.js" />
+    <Content Include="Scripts\app\proyectos\inventory\invcrud-tipos.js" />
+    <Content Include="Scripts\app\proyectos\inventory\inventory-principal.js" />
+    <Content Include="Scripts\app\proyectos\inventory\inventory-grid.js" />
+    <Content Include="Scripts\app\proyectos\Config\proyectos-config-tiposlote.js" />
+    <Content Include="Scripts\app\proyectos\proyectos\proyectos-grid.js" />
+    <Content Include="Scripts\app\proyectos\proyectos\proyectos-principal.js" />
+    <Content Include="Scripts\app\proyectos\roles\roles-grid.js" />
+    <Content Include="Scripts\app\proyectos\roles\roles-principal.js" />
+    <Content Include="Scripts\app\proyectos\seguridad\seguridad-principal.js" />
+    <Content Include="Scripts\app\proyectos\TipoLote\tipolote-grid.js" />
+    <Content Include="Scripts\app\proyectos\TipoLote\tipolote-principal.js" />
+    <Content Include="Scripts\app\qa\evalqa.js" />
+    <Content Include="Scripts\app\qa\muestreoqa.js" />
+    <Content Include="Scripts\app\operacion\DxCrudo\DxCrudoInicial.js" />
+    <Content Include="Scripts\app\operacion\ElementosEtapa\BuscarElementosEtapa.js" />
+    <Content Include="Scripts\app\operacion\ElementosEtapa\zBuscarElementosEtapa.js" />
+    <Content Include="Scripts\app\operacion\OrdenServicio\ControladorCajas.js" />
+    <Content Include="Scripts\app\operacion\OrdenServicio\ControladorExpedientes.js" />
+    <Content Include="Scripts\app\operacion\OrdenServicio\ControladorPrecarga.js" />
+    <Content Include="Scripts\app\operacion\Seleccion.js" />
+    <Content Include="Scripts\app\proyectos\EmpleadosProyecto.js" />
+    <Content Include="Scripts\app\proyectos\Empleados\ControladorEmpleados.js" />
+    <Content Include="Scripts\app\proyectos\Empleados\ControladorFotoEmpleado.js" />
+    <Content Include="Scripts\app\proyectos\Metadatos\ControladorCampoPlantilla.js" />
+    <Content Include="Scripts\app\proyectos\Metadatos\ControladorPlantillaMetadato.js" />
+    <Content Include="Scripts\app\proyectos\Metadatos\DataUpload.js" />
+    <Content Include="Scripts\app\proyectos\Metadatos\MetadatosDataUpload.js" />
+    <Content Include="Scripts\app\proyectos\ProyectosCreateHorario.js" />
+    <Content Include="Scripts\app\proyectos\workflowIndex.js" />
+    <Content Include="Scripts\app\publica\LoginAsistencia.js" />
+    <Content Include="Scripts\app\publica\ReporteAsistencia.js" />
+    <Content Include="Scripts\app\RemoeAgent\remoteagent.js" />
+    <Content Include="Scripts\app\AppProjectSelector.js" />
+    <Content Include="Scripts\app\sys\sysconfig\sysconfig-items.js" />
+    <Content Include="Scripts\app\sys\sysconfig\sysconfig-principal.js" />
+    <Content Include="Scripts\app\Tasks\ControladorIndiceDocumento.js" />
+    <Content Include="Scripts\app\Tasks\Expedientes\BúsquedaExpedientes.js" />
+    <Content Include="Scripts\app\Tasks\Expedientes\zBusquedaExpedientes.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\moment-with-locales.js" />
+    <Content Include="Scripts\moment-with-locales.min.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\plugins\cropper\cropper.min.js" />
+    <Content Include="Scripts\plugins\dataTables\dataTables.bootstrap.min.js" />
+    <Content Include="Scripts\plugins\dataTables\datatables.min.js" />
+    <Content Include="Scripts\plugins\dataTables\jquery.dataTables.min.js" />
+    <Content Include="Scripts\plugins\datepicker\bootstrap-datepicker.js" />
+    <Content Include="Scripts\plugins\datetimepicker\bootstrap-datetimepicker.min.js" />
+    <Content Include="Scripts\plugins\datetimepicker\datetimepicker.js" />
+    <Content Include="Scripts\plugins\datetimepicker\moment-with-locales.min.js" />
+    <Content Include="Scripts\plugins\duallistbox\jquery.bootstrap-duallistbox.js" />
+    <Content Include="Scripts\plugins\duallistbox\jquery.bootstrap-duallistbox.min.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-ar.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-bg.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-bg1251.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-cat.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-cn.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-cs.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-da.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-de.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-dk.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-el.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-en.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-es.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-fa.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-fi.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-fr.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-gl.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-he.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-hr.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-hr1250.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-hu.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-id.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-is.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-it.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-ja.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-kr.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-lt.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-mne.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-nl.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-no.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-pl.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-pt-br.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-pt.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-ro.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-ru.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-sk.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-sr-latin.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-sr.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-sv.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-th.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-tr.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-tw.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-ua.js" />
+    <Content Include="Scripts\plugins\jqGrid\i18n\grid.locale-vi.js" />
+    <Content Include="Scripts\plugins\jqGrid\jquery.jqGrid.min.js" />
+    <Content Include="Scripts\plugins\ladda\ladda.jquery.min.js" />
+    <Content Include="Scripts\plugins\ladda\ladda.min.js" />
+    <Content Include="Scripts\plugins\ladda\spin.min.js" />
+    <Content Include="Scripts\plugins\modal\modal.js" />
+    <Content Include="Scripts\plugins\sweetalert\swal.js" />
+    <Content Include="Scripts\plugins\sweetalert\sweetalert.min.js" />
+    <Content Include="Scripts\plugins\toastr\toastr.min.js" />
+    <Content Include="Scripts\toastr.js" />
+    <Content Include="Scripts\toastr.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\.gitattributes" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\.gitignore" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\bootstrap-checkbox.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\bootstrap-checkbox.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\bg.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\bg.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\es.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\es.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\pl.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\pl.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\pt.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\pt.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\ru.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\ru.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\tr.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\dist\js\i18n\tr.min.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\bootstrap-checkbox.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\i18n\bg.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\i18n\es.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\i18n\pl.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\i18n\pt.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\i18n\ru.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\i18n\tr.js" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\logo\horizontal.png" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\logo\logo.png" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\logo\vertical.png" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\css\bootstrap-colorpicker.css" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\css\bootstrap-colorpicker.min.css" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\img\bootstrap-colorpicker\alpha-horizontal.png" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\img\bootstrap-colorpicker\alpha.png" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\img\bootstrap-colorpicker\hue-horizontal.png" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\img\bootstrap-colorpicker\hue.png" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\img\bootstrap-colorpicker\saturation.png" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\js\bootstrap-colorpicker.js" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\js\bootstrap-colorpicker.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker.css" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker.min.css" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker.standalone.css" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker.standalone.min.css" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker3.css" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker3.min.css" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker3.standalone.css" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker3.standalone.min.css" />
+    <Content Include="Vendor\bootstrap-datepicker\js\bootstrap-datepicker.js" />
+    <Content Include="Vendor\bootstrap-datepicker\js\bootstrap-datepicker.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker-en-CA.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ar-tn.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ar.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.az.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.bg.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.bm.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.bn.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.br.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.bs.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ca.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.cs.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.cy.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.da.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.de.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.el.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.en-AU.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.en-CA.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.en-GB.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.en-IE.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.en-NZ.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.en-ZA.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.eo.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.es.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.et.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.eu.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.fa.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.fi.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.fo.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.fr-CH.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.fr.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.gl.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.he.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.hi.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.hr.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.hu.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.hy.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.id.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.is.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.it-CH.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.it.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ja.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ka.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.kh.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.kk.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.km.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ko.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.kr.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.lt.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.lv.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.me.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.mk.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.mn.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ms.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.nl-BE.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.nl.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.no.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.oc.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.pl.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.pt-BR.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.pt.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ro.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.rs-latin.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.rs.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ru.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.si.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.sk.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.sl.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.sq.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.sr-latin.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.sr.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.sv.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.sw.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.ta.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.tg.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.th.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.tk.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.tr.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.uk.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.uz-cyrl.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.uz-latn.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.vi.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.zh-CN.min.js" />
+    <Content Include="Vendor\bootstrap-datepicker\locales\bootstrap-datepicker.zh-TW.min.js" />
+    <Content Include="Vendor\bootstrap-typeahead\bootstrap-typeahead.js" />
+    <Content Include="Vendor\bootstrap-typeahead\bootstrap-typeahead.min.js" />
+    <Content Include="Vendor\bpmnio\bpmn-modeler.development.js" />
+    <Content Include="Vendor\bpmnio\bpmn.css" />
+    <Content Include="Vendor\bpmnio\diagram-js.css" />
+    <Content Include="Vendor\Chart.js\Chart.bundle.js" />
+    <Content Include="Vendor\Chart.js\Chart.bundle.min.js" />
+    <Content Include="Vendor\Chart.js\Chart.css" />
+    <Content Include="Vendor\Chart.js\Chart.min.css" />
+    <Content Include="Vendor\Chart.js\Chart.min.js" />
+    <Content Include="Vendor\chartist\full\chartist-plugin-legend.css" />
+    <Content Include="Vendor\chartist\full\chartist-plugin-legend.js" />
+    <Content Include="Vendor\chartist\full\chartist.css" />
+    <Content Include="Vendor\chartist\full\chartist.js" />
+    <Content Include="Vendor\chartist\full\chartist.min.css" />
+    <Content Include="Vendor\chartist\full\chartist.min.js" />
+    <Content Include="Vendor\eonasdan-bootstrap-datetimepicker\build\css\bootstrap-datetimepicker.css" />
+    <Content Include="Vendor\eonasdan-bootstrap-datetimepicker\build\js\bootstrap-datetimepicker.js" />
+    <Content Include="Vendor\eonasdan-bootstrap-datetimepicker\build\js\bootstrap-datetimepicker.min.js" />
+    <Content Include="Vendor\Flot\jquery.canvaswrapper.js" />
+    <Content Include="Vendor\Flot\jquery.colorhelpers.js" />
+    <Content Include="Vendor\Flot\jquery.flot.axislabels.js" />
+    <Content Include="Vendor\Flot\jquery.flot.browser.js" />
+    <Content Include="Vendor\Flot\jquery.flot.composeImages.js" />
+    <Content Include="Vendor\Flot\jquery.flot.crosshair.js" />
+    <Content Include="Vendor\Flot\jquery.flot.drawSeries.js" />
+    <Content Include="Vendor\Flot\jquery.flot.errorbars.js" />
+    <Content Include="Vendor\Flot\jquery.flot.fillbetween.js" />
+    <Content Include="Vendor\Flot\jquery.flot.flatdata.js" />
+    <Content Include="Vendor\Flot\jquery.flot.hover.js" />
+    <Content Include="Vendor\Flot\jquery.flot.image.js" />
+    <Content Include="Vendor\Flot\jquery.flot.legend.js" />
+    <Content Include="Vendor\Flot\jquery.flot.logaxis.js" />
+    <Content Include="Vendor\Flot\jquery.flot.navigate.js" />
+    <Content Include="Vendor\Flot\jquery.flot.saturated.js" />
+    <Content Include="Vendor\Flot\jquery.flot.selection.js" />
+    <Content Include="Vendor\Flot\jquery.flot.stack.js" />
+    <Content Include="Vendor\Flot\jquery.flot.symbol.js" />
+    <Content Include="Vendor\Flot\jquery.flot.threshold.js" />
+    <Content Include="Vendor\Flot\jquery.flot.tickrotor.js" />
+    <Content Include="Vendor\Flot\jquery.flot.touch.js" />
+    <Content Include="Vendor\Flot\jquery.flot.touchNavigate.js" />
+    <Content Include="Vendor\Flot\jquery.flot.uiConstants.js" />
+    <Content Include="Vendor\gijgo\css\gijgo.css" />
+    <Content Include="Vendor\gijgo\css\gijgo.min.css" />
+    <Content Include="Vendor\gijgo\fonts\gijgo-material.svg" />
+    <Content Include="Vendor\gijgo\js\gijgo.js" />
+    <Content Include="Vendor\gijgo\js\gijgo.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.bg-bg.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.bg-bg.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.de-de.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.de-de.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.es-es.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.es-es.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.fr-fr.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.fr-fr.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.it-it.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.it-it.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.ja-jp.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.ja-jp.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.pt-br.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.pt-br.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.ru-ru.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.ru-ru.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.tr-tr.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.tr-tr.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.zh-cn.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.zh-cn.min.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.zh-tw.js" />
+    <Content Include="Vendor\gijgo\js\messages\messages.zh-tw.min.js" />
+    <Content Include="Vendor\gridstack\gridstack.jQueryUI.min.js" />
+    <Content Include="Vendor\gridstack\gridstack.min.css" />
+    <Content Include="Vendor\gridstack\gridstack.min.js" />
+    <Content Include="Vendor\gridstack\jquery-ui.js" />
+    <Content Include="Vendor\gridstack\lodash.min.js" />
+    <Content Include="Vendor\html.sortable\dist\html5sortable.min.js" />
+    <Content Include="Vendor\jqgrid\css\ui-anim_basic_16x16_2.gif" />
+    <Content Include="Vendor\jqgrid\css\ui.jqgrid-bootstrap-ui.css" />
+    <Content Include="Vendor\jqgrid\css\ui.jqgrid-bootstrap.css" />
+    <Content Include="Vendor\jqgrid\css\ui.jqgrid-bootstrap4.css" />
+    <Content Include="Vendor\jqgrid\css\addons\ui.multiselect.css" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-ar.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-bg.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-ca.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-cn.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-cs.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-de.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-dk.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-el.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-es.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-fa.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-fi.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-fr.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-gl.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-he.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-hr.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-hu.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-id.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-is.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-it.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-ja.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-kr.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-lt.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-me.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-nl.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-no.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-pl.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-pt-br.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-pt.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-ro.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-ru.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-sk.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-sq.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-sr-latin.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-sr.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-sv.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-th.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-tr.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-tw.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-ua.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-uk.js" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-vi.js" />
+    <Content Include="Vendor\jqgrid\js\jquery.jqGrid.js" />
+    <Content Include="Vendor\jqgrid\js\jquery.jqGrid.min.js" />
+    <Content Include="Vendor\jquery-resizable\jquery-resizable.js" />
+    <Content Include="Vendor\jquery-resizable\resizable.css" />
+    <Content Include="Vendor\jquery-resizable\vsizegrip.png" />
+    <Content Include="Vendor\jscookie\js-cookie.js" />
+    <Content Include="Vendor\mjolnic-bootstrap-colorpicker\dist\css\bootstrap-colorpicker.css" />
+    <Content Include="Vendor\mjolnic-bootstrap-colorpicker\dist\img\bootstrap-colorpicker\alpha-horizontal.png" />
+    <Content Include="Vendor\mjolnic-bootstrap-colorpicker\dist\img\bootstrap-colorpicker\alpha.png" />
+    <Content Include="Vendor\mjolnic-bootstrap-colorpicker\dist\img\bootstrap-colorpicker\hue-horizontal.png" />
+    <Content Include="Vendor\mjolnic-bootstrap-colorpicker\dist\img\bootstrap-colorpicker\hue.png" />
+    <Content Include="Vendor\mjolnic-bootstrap-colorpicker\dist\img\bootstrap-colorpicker\saturation.png" />
+    <Content Include="Vendor\mjolnic-bootstrap-colorpicker\dist\js\bootstrap-colorpicker.js" />
+    <Content Include="Vendor\moment\min\moment-with-locales.js" />
+    <Content Include="Vendor\select2\dist\js\i18n\es.js" />
+    <Content Include="Vendor\superslides\jquery.animate-enhanced.min.js" />
+    <Content Include="Vendor\superslides\jquery.easing.1.3.js" />
+    <Content Include="Vendor\superslides\jquery.superslides.js" />
+    <Content Include="Vendor\superslides\jquery.superslides.min.js" />
+    <Content Include="Vendor\superslides\superslides.css" />
+    <Content Include="Views\favicon.ico" />
+    <Content Include="webservices\agente.asmx" />
+    <Content Include="Areas\Operacion\Views\Lotes\HistorialCaja.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\HistorialEmpleado.cshtml" />
+    <Content Include="Areas\proyectos\Views\MetasProduccions\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\MetasProduccions\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\MetasProduccions\Details.cshtml" />
+    <Content Include="Areas\proyectos\Views\MetasProduccions\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\MetasProduccions\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\Workload\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\Workload\FinalizarProceso.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\BuscarCajas.cshtml" />
+    <Content Include="Areas\proyectos\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\proyectos\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\proyectos\Views\admin\tablaModuloEtapa.cshtml" />
+    <Content Include="Areas\proyectos\Views\admin\PermisosProceso.cshtml" />
+    <Content Include="Areas\Operacion\Views\seleccion\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\seleccion\_seleccionActual.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\MenuProyectos.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\EmpleadosProyecto.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\DeleteRolEmpleado.cshtml" />
+    <Content Include="Areas\Operacion\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Operacion\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\TipoLotesProyecto.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\DeleteLoteProyecto.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\EntregasProyecto.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\CreateEntrega.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\EditEntrega.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\DeleteEntrega.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\HorariosProyecto.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\CreateHorario.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\EditHorario.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\DeleteHorario.cshtml" />
+    <Content Include="Areas\Publica\Views\web.config" />
+    <Content Include="Areas\Publica\Views\Asistencia\Index.cshtml" />
+    <Content Include="Areas\Publica\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Publica\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Publica\Views\Asistencia\ReporteAsistencia.cshtml" />
+    <Content Include="Areas\Publica\Views\ReporteAsistencia\Index.cshtml" />
+    <Content Include="Areas\Publica\Views\Asistencia\MenuAsistenciaProyectos.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\CambiarContrasena.cshtml" />
+    <Content Include="Areas\Operacion\Views\ElementosEtapa\Consulta.cshtml" />
+    <Content Include="Areas\proyectos\Views\workflow\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\workflow\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\workflow\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\workflow\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\admin\MenuPermisosProyectos.cshtml" />
+    <Content Include="Areas\proyectos\Views\Metadatoss\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\Metadatoss\_FormaPlantillaMetadatos.cshtml" />
+    <Content Include="Areas\proyectos\Views\Metadatoss\_ListaPlantillaMetadatos.cshtml" />
+    <Content Include="Areas\proyectos\Views\Metadatoss\_FormaCampoMetadato.cshtml" />
+    <Content Include="Areas\proyectos\Views\Metadatoss\_ListaCamposPlantilla.cshtml" />
+    <Content Include="Content\plugins\dataTables\i18n\spanish.json" />
+    <Content Include="Areas\Tasks\Views\web.config" />
+    <Content Include="Areas\Operacion\Views\ElementosEtapa\PartialAsignarCaja.cshtml" />
+    <Content Include="Areas\Operacion\Views\ElementosEtapa\PartialFinalizarCaja.cshtml" />
+    <Content Include="Areas\proyectos\Views\Metadatoss\DataUpload.cshtml" />
+    <Content Include="Areas\Tasks\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Tasks\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Tasks\Views\bookmarks\Index.cshtml" />
+    <Content Include="Areas\Tasks\Views\bookmarks\_FormaIndiceExpediente.cshtml" />
+    <Content Include="Areas\Tasks\Views\bookmarks\_ListaIndiceDocumento.cshtml" />
+    <Content Include="Areas\Tasks\Views\bookmarks\ListaExpedientes.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\_FormaCaja.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\_ListaExpedientes.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\_FormaExpediente.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\_FormaExpedientesVarios.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\_FormaMultiplesCajas.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\Precarga.cshtml" />
+    <Content Include="Areas\Operacion\Views\ordenservicio\_ListaCajasPrecarga.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_ImagenEmpleado.cshtml" />
+    <Content Include="webservices\kiosk.asmx" />
+    <Content Include="webservices\ProcesoAgente.asmx" />
+    <Content Include="Areas\Operacion\Views\DxCrudo\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\Recover.cshtml" />
+    <Content Include="Areas\proyectos\Views\DefectoEtapaLotes\Create.cshtml" />
+    <Content Include="Areas\proyectos\Views\DefectoEtapaLotes\Delete.cshtml" />
+    <Content Include="Areas\proyectos\Views\DefectoEtapaLotes\Details.cshtml" />
+    <Content Include="Areas\proyectos\Views\DefectoEtapaLotes\Edit.cshtml" />
+    <Content Include="Areas\proyectos\Views\DefectoEtapaLotes\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\HistorialDefectos\Create.cshtml" />
+    <Content Include="Areas\Operacion\Views\HistorialDefectos\Delete.cshtml" />
+    <Content Include="Areas\Operacion\Views\HistorialDefectos\Details.cshtml" />
+    <Content Include="Areas\Operacion\Views\HistorialDefectos\Edit.cshtml" />
+    <Content Include="Areas\Operacion\Views\HistorialDefectos\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\HistorialDefectos\_ListaDefectos.cshtml" />
+    <Content Include="Content\toastr.scss" />
+    <Content Include="Content\toastr.less" />
+    <Content Include="Areas\Operacion\Views\Lotes\AddCajasLote.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\CajaElementoLote.cshtml" />
+    <Content Include="Areas\Operacion\Views\MuestreoQA\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\MuestreoQA\_ListaSeleccionQA.cshtml" />
+    <Content Include="Areas\Operacion\Views\EvaluacionQA\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\QAProyecto\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\QAProyecto\ListaEtapasLote.cshtml" />
+    <Content Include="Areas\proyectos\Views\RemoteAgent\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\RemoteAgent\_TablaAgentes.cshtml" />
+    <Content Include="Areas\proyectos\Views\RemoteAgent\_TablaPlugins.cshtml" />
+    <Content Include="Areas\proyectos\Views\RemoteAgent\_PluginSettings.cshtml" />
+    <Content Include="Areas\proyectos\Views\Inventory\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\Inventory\_InventoryViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_ProjectCostViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_SelectorColumnas.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_EditorCostoBasico.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_EditoCategoriasTipos.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_EditorCostoInventario.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_Modalgeneral.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_ProjectCostInvetoryViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_SelectorColumnasInv.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_EditorCostoRol.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_ProjectCostRolViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\CostConfig\_SelectorColumnasRol.cshtml" />
+    <Content Include="Areas\kpi\Views\web.config" />
+    <Content Include="Areas\proyectos\Views\Empleados\_EditorEmpleadoUnico.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_EmployeeViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_ModalGeneral.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_SelectorColumnasEmp.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_EditorEmpleadoInfoAdicional.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_ChangePasswordEmpleado.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_BarCode.cshtml" />
+    <Content Include="Content\Templates\empleados.xlsx" />
+    <Content Include="Areas\proyectos\Views\Empleados\_MassUploadResume.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_ModalUploadMassFile.cshtml" />
+    <Content Include="Areas\proyectos\Views\horarios\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_ProjectViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_EditorProyectos.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_SelectorColumnasProyectos.cshtml" />
+    <Content Include="Areas\kpi\Views\metas\_TargetTrackingStepGlobalConfig.cshtml" />
+    <Content Include="Areas\kpi\Views\Shared\_ModalKPIParams.cshtml" />
+    <Content Include="Areas\home\Views\dashboard\_KPIPanel.cshtml" />
+    <Content Include="Areas\home\Views\dashboard\_AddKPI.cshtml" />
+    <Content Include="Areas\proyectos\Views\horarios\_HorariosViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\horarios\_SelectorColumnasHorarios.cshtml" />
+    <Content Include="Areas\proyectos\Views\horarios\_EditoHorario.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_DetalleLote.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_CajasViewer.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_ModalGeneral.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_EditorAddCajasLote.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_EditorRenombrarCaja.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_DetalleCaja.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_HistorialCajaViewer.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_ExpedientesViewer.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_EditorAddExpedienteCaja.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_EditorAddElemtosLote.cshtml" />
+    <Content Include="Areas\proyectos\Views\roles\_EditorRoles.cshtml" />
+    <Content Include="Areas\proyectos\Views\roles\_RolesViewer.cshtml" />
+    <Content Include="Areas\proyectos\Views\TipoLotes\_EditorTipoLote.cshtml" />
+    <Content Include="Areas\proyectos\Views\TipoLotes\_TipoLoteViewer.cshtml" />
+    <Content Include="Areas\kpi\Views\Operacion\_OperacionesUnitariasConfig.cshtml" />
+    <Content Include="Areas\home\Views\dashboard\_MenuKPISelector.cshtml" />
+    <Content Include="Content\app\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\app\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Content\app\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\app\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Content\app\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Areas\proyectos\Views\proyectos\Config.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_SitioLaboral.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_SitioLaboralLista.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_SitioLaboralHorarioLista.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_EditorLotes.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_LotesViewer.cshtml" />
+    <Content Include="Areas\Operacion\Views\Lotes\_SelectorColumnasLotes.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_ProyectoEmpleadosLista.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_EmpleadoProyecto.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_AddEmpleado.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_BuscarEmpleado.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_CambiarContrasena.cshtml" />
+    <Content Include="Areas\proyectos\Views\Empleados\_UploadCsvEmpleados.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_BarcodeEmpleado.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_TiposLoteLista.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_MetaProduccionProyecto.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_MetaProduccionProyectoModal.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_MetaProduccionProyectoList.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_NominaProyectoList.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_NominaProyectoEditor.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_NominaProyectoModal.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_InventarioProyectoList.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_InventarioProyectoModal.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_InvetarioPRoyectoEditor.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_CostoProyectoModal.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_CostoProyectoList.cshtml" />
+    <Content Include="Areas\proyectos\Views\proyectos\_CostoProyectoEditor.cshtml" />
+    <Content Include="Areas\Operacion\Views\ControlPanel\Index.cshtml" />
+    <Content Include="Areas\Operacion\Views\ControlPanel\_CpanelTaskList.cshtml" />
+    <Content Include="Areas\Operacion\Views\ControlPanel\_SelectorColumnas.cshtml" />
+    <Content Include="Areas\proyectos\Views\bpm\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\bpm\_Diagram.cshtml" />
+    <Content Include="Areas\proyectos\Views\bpm\_ShapeModal.cshtml" />
+    <Content Include="Areas\proyectos\Views\admin\Seguridad.cshtml" />
+    <Content Include="Areas\proyectos\Views\admin\_SeguridadModulo.cshtml" />
+    <Content Include="Areas\proyectos\Views\admin\_SeguridadRol.cshtml" />
+    <Content Include="Areas\Sys\Views\web.config" />
+    <Content Include="Areas\Sys\Views\SysConfig\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\Asistencia\Index.cshtml" />
+    <Content Include="Areas\proyectos\Views\Asistencia\_ReporteAsistencia.cshtml" />
+    <Content Include="Areas\proyectos\Views\Asistencia\_Justificante.cshtml" />
+    <Content Include="Areas\kpi\Views\cost\_KPICurrencyResume.cshtml" />
+    <None Include="Properties\PublishProfiles\angle-mvc-jquery-full.pubxml" />
+    <None Include="Properties\PublishProfiles\Angle-MVC5-jQuery.pubxml" />
+    <Content Include="recursos\fonts\free3of9.txt" />
+    <Content Include="recursos\fonts\license.txt" />
+    <Content Include="Scripts\app\app.init.js" />
+    <Content Include="Scripts\app\controllers\Empleados.js" />
+    <Content Include="Scripts\app\controllers\Lotes.js" />
+    <Content Include="Scripts\app\home\login.js" />
+    <Content Include="Scripts\app\modules\bootstrap-start.js" />
+    <Content Include="Scripts\app\modules\calendar.js" />
+    <Content Include="Scripts\app\modules\chart-easypie.js" />
+    <Content Include="Scripts\app\modules\chart-knob.js" />
+    <Content Include="Scripts\app\modules\chartxxxx.js" />
+    <Content Include="Scripts\app\modules\chartist.js" />
+    <Content Include="Scripts\app\modules\classyloader.js" />
+    <Content Include="Scripts\app\modules\clear-storage.js" />
+    <Content Include="Scripts\app\modules\color-picker.js" />
+    <Content Include="Scripts\app\modules\constants.js" />
+    <Content Include="Scripts\app\modules\flatdoc.js" />
+    <Content Include="Scripts\app\modules\fullscreen.js" />
+    <Content Include="Scripts\app\modules\gmap.js" />
+    <Content Include="Scripts\app\modules\load-css.js" />
+    <Content Include="Scripts\app\modules\localize.js" />
+    <Content Include="Scripts\app\modules\maps-vector.js" />
+    <Content Include="Scripts\app\modules\morris.js" />
+    <Content Include="Scripts\app\modules\navbar-search.js" />
+    <Content Include="Scripts\app\modules\notify.js" />
+    <Content Include="Scripts\app\modules\now.js" />
+    <Content Include="Scripts\app\modules\panel-tools.js" />
+    <Content Include="Scripts\app\modules\play-animation.js" />
+    <Content Include="Scripts\app\modules\porlets.js" />
+    <Content Include="Scripts\app\modules\rickshaw.js" />
+    <Content Include="Scripts\app\modules\select2.js" />
+    <Content Include="Scripts\app\modules\sidebar.js" />
+    <Content Include="Scripts\app\modules\skycons.js" />
+    <Content Include="Scripts\app\modules\slimscroll.js" />
+    <Content Include="Scripts\app\modules\sparkline.js" />
+    <Content Include="Scripts\app\modules\sweetalert.js" />
+    <Content Include="Scripts\app\modules\table-checkall.js" />
+    <Content Include="Scripts\app\modules\toggle-state.js" />
+    <Content Include="Scripts\app\modules\tour.js" />
+    <Content Include="Scripts\app\modules\trigger-resize.js" />
+    <Content Include="Scripts\app\modules\utils.js" />
+    <Content Include="Scripts\app\operacion\LoteItems.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\demo\demo-datatable.js" />
+    <Content Include="Scripts\demo\demo-flot.js" />
+    <Content Include="Scripts\demo\demo-forms.js" />
+    <Content Include="Scripts\demo\demo-jqcloud.js" />
+    <Content Include="Scripts\demo\demo-jqgrid.js" />
+    <Content Include="Scripts\demo\demo-nestable.js" />
+    <Content Include="Scripts\demo\demo-panels.js" />
+    <Content Include="Scripts\demo\demo-rtl.js" />
+    <Content Include="Scripts\demo\demo-search.js" />
+    <Content Include="Scripts\demo\demo-sortable.js" />
+    <Content Include="Scripts\demo\demo-upload.js" />
+    <Content Include="Scripts\demo\demo-vector-map.js" />
+    <Content Include="Scripts\demo\demo-wizard.js" />
+    <Content Include="Scripts\demo\demo-xeditable.js" />
+    <None Include="Properties\PublishProfiles\Default Settings.pubxml" />
+    <Content Include="recursos\fonts\fre3of9x.ttf" />
+    <Content Include="recursos\fonts\free3of9.ttf" />
+    <None Include="Scripts\jquery-2.2.4.intellisense.js" />
+    <Content Include="Scripts\jquery-2.2.4.js" />
+    <Content Include="Scripts\jquery-2.2.4.min.js" />
+    <Content Include="Scripts\jquery-2.2.4.min.map" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Vendor\animate.css\animate.min.css" />
+    <Content Include="Vendor\animo.js\animo.js" />
+    <Content Include="Vendor\blueimp-canvas-to-blob\js\canvas-to-blob.js" />
+    <Content Include="Vendor\blueimp-file-upload\css\jquery.fileupload.css" />
+    <Content Include="Vendor\blueimp-file-upload\img\loading.gif" />
+    <Content Include="Vendor\blueimp-file-upload\img\progressbar.gif" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-angular.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-audio.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-image.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-jquery-ui.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-process.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-ui.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-validate.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload-video.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.fileupload.js" />
+    <Content Include="Vendor\blueimp-file-upload\js\jquery.iframe-transport.js" />
+    <Content Include="Vendor\blueimp-load-image\js\load-image.all.min.js" />
+    <Content Include="Vendor\blueimp-tmpl\js\tmpl.js" />
+    <Content Include="Vendor\bootstrap-filestyle\src\bootstrap-filestyle.js" />
+    <Content Include="Vendor\bootstrap-tagsinput\dist\bootstrap-tagsinput.css" />
+    <Content Include="Vendor\bootstrap-tagsinput\dist\bootstrap-tagsinput.min.js" />
+    <Content Include="Vendor\bootstrap-tour\build\css\bootstrap-tour-standalone.css" />
+    <Content Include="Vendor\bootstrap-tour\build\js\bootstrap-tour-standalone.js" />
+    <Content Include="Vendor\bootstrap-wysiwyg\bootstrap-wysiwyg.js" />
+    <Content Include="Vendor\bootstrap-wysiwyg\external\jquery.hotkeys.js" />
+    <Content Include="Vendor\bootstrap\dist\css\bootstrap.css" />
+    <Content Include="Vendor\bootstrap\dist\js\bootstrap.js" />
+    <Content Include="Vendor\Chart.js\Chart.js" />
+    <Content Include="Vendor\chartist\dist\chartist.js" />
+    <Content Include="Vendor\chartist\dist\chartist.min.css" />
+    <Content Include="Vendor\chosen_v1.2.0\chosen-sprite%402x.png" />
+    <Content Include="Vendor\chosen_v1.2.0\chosen-sprite.png" />
+    <Content Include="Vendor\chosen_v1.2.0\chosen.jquery.min.js" />
+    <Content Include="Vendor\chosen_v1.2.0\chosen.min.css" />
+    <Content Include="Vendor\cropper\dist\cropper.css" />
+    <Content Include="Vendor\cropper\dist\cropper.js" />
+    <Content Include="Vendor\d3\d3.min.js" />
+    <Content Include="Vendor\datatables-buttons\js\buttons.bootstrap.js" />
+    <Content Include="Vendor\datatables-buttons\js\buttons.colVis.js" />
+    <Content Include="Vendor\datatables-buttons\js\buttons.flash.js" />
+    <Content Include="Vendor\datatables-buttons\js\buttons.html5.js" />
+    <Content Include="Vendor\datatables-buttons\js\buttons.print.js" />
+    <Content Include="Vendor\datatables-buttons\js\dataTables.buttons.js" />
+    <Content Include="Vendor\datatables-colvis\css\dataTables.colVis.css" />
+    <Content Include="Vendor\datatables-colvis\js\dataTables.colVis.js" />
+    <Content Include="Vendor\datatables-responsive\js\dataTables.responsive.js" />
+    <Content Include="Vendor\datatables-responsive\js\responsive.bootstrap.js" />
+    <Content Include="Vendor\dataTables.fontAwesome\index.css" />
+    <Content Include="Vendor\datatables\media\css\dataTables.bootstrap.css" />
+    <Content Include="Vendor\datatables\media\images\favicon.ico" />
+    <Content Include="Vendor\datatables\media\images\sort_asc.png" />
+    <Content Include="Vendor\datatables\media\images\sort_asc_disabled.png" />
+    <Content Include="Vendor\datatables\media\images\sort_both.png" />
+    <Content Include="Vendor\datatables\media\images\sort_desc.png" />
+    <Content Include="Vendor\datatables\media\images\sort_desc_disabled.png" />
+    <Content Include="Vendor\datatables\media\js\dataTables.bootstrap.js" />
+    <Content Include="Vendor\datatables\media\js\jquery.dataTables.min.js" />
+    <Content Include="Vendor\eonasdan-bootstrap-datetimepicker\build\css\bootstrap-datetimepicker.min.css" />
+    <Content Include="Vendor\fastclick\lib\fastclick.js" />
+    <Content Include="Vendor\flatdoc\flatdoc.js" />
+    <Content Include="Vendor\flot-spline\js\jquery.flot.spline.min.js" />
+    <Content Include="Vendor\flot.tooltip\js\jquery.flot.tooltip.min.js" />
+    <Content Include="Vendor\Flot\jquery.flot.categories.js" />
+    <Content Include="Vendor\Flot\jquery.flot.js" />
+    <Content Include="Vendor\Flot\jquery.flot.pie.js" />
+    <Content Include="Vendor\Flot\jquery.flot.resize.js" />
+    <Content Include="Vendor\Flot\jquery.flot.time.js" />
+    <Content Include="Vendor\fontawesome\css\font-awesome.min.css" />
+    <Content Include="Vendor\fontawesome\fonts\fontawesome-webfont.svg" />
+    <Content Include="Vendor\fullcalendar\dist\fullcalendar.css" />
+    <Content Include="Vendor\fullcalendar\dist\fullcalendar.min.js" />
+    <Content Include="Vendor\fullcalendar\dist\gcal.js" />
+    <Content Include="Vendor\html.sortable\dist\html.sortable.js" />
+    <Content Include="Vendor\ika.jvectormap\jquery-jvectormap-1.2.2.css" />
+    <Content Include="Vendor\ika.jvectormap\jquery-jvectormap-1.2.2.min.js" />
+    <Content Include="Vendor\ika.jvectormap\jquery-jvectormap-us-mill-en.js" />
+    <Content Include="Vendor\ika.jvectormap\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="Vendor\jqcloud2\dist\jqcloud.css" />
+    <Content Include="Vendor\jqcloud2\dist\jqcloud.js" />
+    <Content Include="Vendor\jqgrid\css\ui.jqgrid.css" />
+    <Content Include="Vendor\jqgrid\js\i18n\grid.locale-en.js" />
+    <Content Include="Vendor\jquery-classyloader\js\jquery.classyloader.min.js" />
+    <Content Include="Vendor\jQuery-gMap\jquery.gmap.min.js" />
+    <Content Include="Vendor\jquery-knob\js\jquery.knob.js" />
+    <Content Include="Vendor\jquery-localize-i18n\dist\jquery.localize.js" />
+    <Content Include="Vendor\jQuery-Storage-API\jquery.storageapi.js" />
+    <Content Include="Vendor\jquery-ui\jquery-ui.js" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-icons_222222_256x240.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-icons_454545_256x240.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-icons_888888_256x240.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\jquery-ui.css" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\jquery-ui.min.css" />
+    <Content Include="Vendor\jquery-ui\themes\smoothness\theme.css" />
+    <Content Include="Vendor\jquery-ui\ui\core.js" />
+    <Content Include="Vendor\jquery-ui\ui\data.js" />
+    <Content Include="Vendor\jquery-ui\ui\disable-selection.js" />
+    <Content Include="Vendor\jquery-ui\ui\effect.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-blind.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-bounce.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-clip.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-drop.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-explode.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-fade.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-fold.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-highlight.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-puff.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-pulsate.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-scale.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-shake.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-size.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-slide.js" />
+    <Content Include="Vendor\jquery-ui\ui\effects\effect-transfer.js" />
+    <Content Include="Vendor\jquery-ui\ui\escape-selector.js" />
+    <Content Include="Vendor\jquery-ui\ui\focusable.js" />
+    <Content Include="Vendor\jquery-ui\ui\form-reset-mixin.js" />
+    <Content Include="Vendor\jquery-ui\ui\form.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-af.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ar-DZ.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ar.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-az.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-be.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-bg.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-bs.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ca.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-cs.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-cy-GB.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-da.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-de.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-el.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-en-AU.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-en-GB.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-en-NZ.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-eo.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-es.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-et.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-eu.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-fa.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-fi.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-fo.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-fr-CA.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-fr-CH.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-fr.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-gl.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-he.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-hi.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-hr.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-hu.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-hy.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-id.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-is.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-it-CH.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-it.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ja.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ka.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-kk.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-km.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ko.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ky.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-lb.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-lt.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-lv.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-mk.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ml.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ms.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-nb.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-nl-BE.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-nl.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-nn.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-no.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-pl.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-pt-BR.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-pt.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-rm.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ro.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ru.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-sk.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-sl.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-sq.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-sr-SR.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-sr.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-sv.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-ta.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-th.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-tj.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-tr.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-uk.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-vi.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-zh-CN.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-zh-HK.js" />
+    <Content Include="Vendor\jquery-ui\ui\i18n\datepicker-zh-TW.js" />
+    <Content Include="Vendor\jquery-ui\ui\ie.js" />
+    <Content Include="Vendor\jquery-ui\ui\jquery-1-7.js" />
+    <Content Include="Vendor\jquery-ui\ui\keycode.js" />
+    <Content Include="Vendor\jquery-ui\ui\labels.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\core.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\data.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\disable-selection.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\effect.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\escape-selector.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\focusable.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\form-reset-mixin.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\form.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-af.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ar-DZ.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ar.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-az.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-be.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-bg.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-bs.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ca.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-cs.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-cy-GB.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-da.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-de.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-el.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-en-AU.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-en-GB.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-en-NZ.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-eo.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-es.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-et.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-eu.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-fa.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-fi.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-fo.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-fr-CA.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-fr-CH.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-fr.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-gl.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-he.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-hi.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-hr.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-hu.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-hy.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-id.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-is.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-it-CH.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-it.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ja.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ka.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-kk.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-km.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ko.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ky.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-lb.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-lt.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-lv.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-mk.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ml.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ms.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-nb.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-nl-BE.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-nl.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-nn.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-no.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-pl.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-pt-BR.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-pt.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-rm.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ro.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ru.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-sk.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-sl.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-sq.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-sr-SR.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-sr.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-sv.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-ta.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-th.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-tj.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-tr.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-uk.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-vi.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-zh-CN.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-zh-HK.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\i18n\datepicker-zh-TW.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\ie.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\jquery-1-7.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\keycode.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\labels.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\plugin.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\position.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\safe-active-element.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\safe-blur.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\scroll-parent.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\tabbable.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\unique-id.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\version.js" />
+    <Content Include="Vendor\jquery-ui\ui\minified\widget.js" />
+    <Content Include="Vendor\jquery-ui\ui\plugin.js" />
+    <Content Include="Vendor\jquery-ui\ui\position.js" />
+    <Content Include="Vendor\jquery-ui\ui\safe-active-element.js" />
+    <Content Include="Vendor\jquery-ui\ui\safe-blur.js" />
+    <Content Include="Vendor\jquery-ui\ui\scroll-parent.js" />
+    <Content Include="Vendor\jquery-ui\ui\tabbable.js" />
+    <Content Include="Vendor\jquery-ui\ui\unique-id.js" />
+    <Content Include="Vendor\jquery-ui\ui\version.js" />
+    <Content Include="Vendor\jquery-ui\ui\widget.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\accordion.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\autocomplete.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\button.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\checkboxradio.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\controlgroup.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\datepicker.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\dialog.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\draggable.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\droppable.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\menu.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\mouse.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\progressbar.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\resizable.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\selectable.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\selectmenu.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\slider.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\sortable.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\spinner.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\tabs.js" />
+    <Content Include="Vendor\jquery-ui\ui\widgets\tooltip.js" />
+    <Content Include="Vendor\jquery-validation\dist\jquery.validate.js" />
+    <Content Include="Vendor\jquery.easing\js\jquery.easing.js" />
+    <Content Include="Vendor\jquery.easy-pie-chart\dist\jquery.easypiechart.js" />
+    <Content Include="Vendor\jquery.inputmask\dist\jquery.inputmask.bundle.js" />
+    <Content Include="Vendor\jquery.steps\build\jquery.steps.js" />
+    <Content Include="Vendor\jqueryui-touch-punch\jquery.ui.touch-punch.min.js" />
+    <Content Include="Vendor\jquery\dist\jquery.js" />
+    <Content Include="Vendor\loaders.css\loaders.css" />
+    <Content Include="Vendor\matchMedia\matchMedia.js" />
+    <Content Include="Vendor\modernizr\modernizr.custom.js" />
+    <Content Include="Vendor\moment\min\moment-with-locales.min.js" />
+    <Content Include="Vendor\morris.js\morris.css" />
+    <Content Include="Vendor\morris.js\morris.js" />
+    <Content Include="Vendor\nestable\jquery.nestable.js" />
+    <Content Include="Vendor\parsleyjs\dist\parsley.min.js" />
+    <Content Include="Vendor\raphael\raphael.js" />
+    <Content Include="Vendor\rickshaw\rickshaw.js" />
+    <Content Include="Vendor\rickshaw\rickshaw.min.css" />
+    <Content Include="Vendor\screenfull\dist\screenfull.js" />
+    <Content Include="Vendor\seiyria-bootstrap-slider\dist\bootstrap-slider.min.js" />
+    <Content Include="Vendor\seiyria-bootstrap-slider\dist\css\bootstrap-slider.min.css" />
+    <Content Include="Vendor\select2-bootstrap-theme\dist\select2-bootstrap.css" />
+    <Content Include="Vendor\select2\dist\css\select2.css" />
+    <Content Include="Vendor\select2\dist\js\select2.js" />
+    <Content Include="Vendor\simple-line-icons\css\simple-line-icons.css" />
+    <Content Include="Vendor\simple-line-icons\fonts\Simple-Line-Icons.svg" />
+    <Content Include="Vendor\skycons\skycons.js" />
+    <Content Include="Vendor\slimScroll\jquery.slimscroll.min.js" />
+    <Content Include="Vendor\sparkline\index.js" />
+    <Content Include="Vendor\spinkit\css\spinkit.css" />
+    <Content Include="Vendor\sweetalert\dist\sweetalert.css" />
+    <Content Include="Vendor\sweetalert\dist\sweetalert.min.js" />
+    <Content Include="Vendor\weather-icons\css\weather-icons-wind.min.css" />
+    <Content Include="Vendor\weather-icons\css\weather-icons.min.css" />
+    <Content Include="Vendor\weather-icons\font\weathericons-regular-webfont.svg" />
+    <Content Include="Vendor\whirl\dist\whirl.css" />
+    <Content Include="Vendor\x-editable\dist\bootstrap3-editable\css\bootstrap-editable.css" />
+    <Content Include="Vendor\x-editable\dist\bootstrap3-editable\img\clear.png" />
+    <Content Include="Vendor\x-editable\dist\bootstrap3-editable\img\loading.gif" />
+    <Content Include="Vendor\x-editable\dist\bootstrap3-editable\js\bootstrap-editable.js" />
+    <Content Include="Vendor\x-editable\dist\bootstrap3-editable\js\bootstrap-editable.min.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\_Footer.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_Offsidebar.cshtml" />
+    <Content Include="Views\Shared\_Sidebar.cshtml" />
+    <Content Include="Views\Shared\_TopNavbar.cshtml" />
+    <Content Include="Views\Dashboard\Dashboard_v1.cshtml" />
+    <Content Include="Views\Widgets\Index.cshtml" />
+    <Content Include="Views\Elements\Animations.cshtml" />
+    <Content Include="Views\Elements\Buttons.cshtml" />
+    <Content Include="Views\Elements\Carousel.cshtml" />
+    <Content Include="Views\Elements\Colors.cshtml" />
+    <Content Include="Views\Elements\DropdownAnimations.cshtml" />
+    <Content Include="Views\Elements\GridMasonry.cshtml" />
+    <Content Include="Views\Elements\Grid.cshtml" />
+    <Content Include="Views\Elements\IconsFont.cshtml" />
+    <Content Include="Views\Elements\IconsWeather.cshtml" />
+    <Content Include="Views\Elements\Notifications.cshtml" />
+    <Content Include="Views\Elements\Panels.cshtml" />
+    <Content Include="Views\Elements\Portlets.cshtml" />
+    <Content Include="Views\Elements\Spinners.cshtml" />
+    <Content Include="Views\Elements\Typo.cshtml" />
+    <Content Include="Views\Forms\FormExtended.cshtml" />
+    <Content Include="Views\Forms\FormStandard.cshtml" />
+    <Content Include="Views\Forms\FormValidation.cshtml" />
+    <Content Include="Views\Tables\TableDatatable.cshtml" />
+    <Content Include="Views\Tables\TableExtended.cshtml" />
+    <Content Include="Views\Tables\TableStandard.cshtml" />
+    <Content Include="Views\Maps\MapsGoogle.cshtml" />
+    <Content Include="Views\Maps\MapsVector.cshtml" />
+    <Content Include="Views\Pages\Error_404.cshtml" />
+    <Content Include="Views\Pages\Lock.cshtml" />
+    <Content Include="Views\Pages\Login.cshtml" />
+    <Content Include="Views\Pages\Recover.cshtml" />
+    <Content Include="Views\Multilevels\Multilevel_1.cshtml" />
+    <Content Include="Views\Multilevels\Multilevel_3.cshtml" />
+    <Content Include="Views\Extras\Calendar.cshtml" />
+    <Content Include="Views\Extras\Invoice.cshtml" />
+    <Content Include="Views\Extras\Mailbox.cshtml" />
+    <Content Include="Views\Extras\UserProfile.cshtml" />
+    <Content Include="Views\Extras\Search.cshtml" />
+    <Content Include="Views\Pages\Template.cshtml" />
+    <Content Include="Views\Extras\Timeline.cshtml" />
+    <Content Include="Views\Extras\Todo.cshtml" />
+    <Content Include="Views\Documentation\Index.cshtml" />
+    <Content Include="Views\Charts\ChartFlot.cshtml" />
+    <Content Include="Views\Charts\ChartRadial.cshtml" />
+    <Content Include="Views\Shared\_LayoutPage.cshtml" />
+    <Content Include="Views\Pages\Register.cshtml" />
+    <Content Include="Views\Movies\Create.cshtml" />
+    <Content Include="Views\Movies\Delete.cshtml" />
+    <Content Include="Views\Movies\Details.cshtml" />
+    <Content Include="Views\Movies\Edit.cshtml" />
+    <Content Include="Views\Movies\Index.cshtml" />
+    <Content Include="Views\Dashboard\Dashboard_v2.cshtml" />
+    <Content Include="Views\Dashboard\Dashboard_v3.cshtml" />
+    <Content Include="Views\Elements\Nestable.cshtml" />
+    <Content Include="Views\Elements\Sortable.cshtml" />
+    <Content Include="Views\Tables\TableJQGrid.cshtml" />
+    <Content Include="Views\Forms\FormXEditable.cshtml" />
+    <Content Include="Views\Forms\FormWizard.cshtml" />
+    <Content Include="Views\Forms\FormUpload.cshtml" />
+    <Content Include="Views\Dashboard\Dashboard_h.cshtml" />
+    <Content Include="Views\Shared\_LayoutHorizontal.cshtml" />
+    <Content Include="Views\Shared\_TopNavbarHorizontal.cshtml" />
+    <Content Include="Views\Charts\ChartJS.cshtml" />
+    <Content Include="Views\Charts\ChartChartist.cshtml" />
+    <Content Include="Views\Charts\ChartMorris.cshtml" />
+    <Content Include="Views\Charts\ChartRickshaw.cshtml" />
+    <Content Include="Views\Blog\Blog.cshtml" />
+    <Content Include="Views\Blog\BlogArticles.cshtml" />
+    <Content Include="Views\Blog\BlogArticleView.cshtml" />
+    <Content Include="Views\Blog\BlogPost.cshtml" />
+    <Content Include="Views\Ecommerce\EcommerceOrders.cshtml" />
+    <Content Include="Views\Forum\ForumCategories.cshtml" />
+    <Content Include="Views\Forum\ForumTopics.cshtml" />
+    <Content Include="Views\Forum\ForumDiscussion.cshtml" />
+    <Content Include="Views\Ecommerce\EcommerceOrderView.cshtml" />
+    <Content Include="Views\Ecommerce\EcommerceProducts.cshtml" />
+    <Content Include="Views\Ecommerce\EcommerceProductView.cshtml" />
+    <Content Include="Views\Elements\Tour.cshtml" />
+    <Content Include="Views\Elements\SweetAlert.cshtml" />
+    <Content Include="Views\Forms\FormImgCrop.cshtml" />
+    <Content Include="Views\Ecommerce\EcommerceCheckout.cshtml" />
+    <Content Include="Views\Pages\Error_500.cshtml" />
+    <Content Include="Views\Pages\Maintenance.cshtml" />
+    <Content Include="Views\Extras\BugTracker.cshtml" />
+    <Content Include="Views\Extras\ContactDetails.cshtml" />
+    <Content Include="Views\Extras\Contacts.cshtml" />
+    <Content Include="Views\Extras\Faq.cshtml" />
+    <Content Include="Views\Extras\FileManager.cshtml" />
+    <Content Include="Views\Extras\Followers.cshtml" />
+    <Content Include="Views\Extras\HelpCenter.cshtml" />
+    <Content Include="Views\Extras\Plans.cshtml" />
+    <Content Include="Views\Extras\ProjectDetails.cshtml" />
+    <Content Include="Views\Extras\Projects.cshtml" />
+    <Content Include="Views\Extras\SocialBoard.cshtml" />
+    <Content Include="Views\Extras\TeamViewer.cshtml" />
+    <Content Include="Views\Extras\VoteLinks.cshtml" />
+    <Content Include="Views\Extras\Settings.cshtml" />
+    <Content Include="Vendor\datatables\media\images\Sorting icons.psd" />
+    <Content Include="Vendor\fontawesome\fonts\fontawesome-webfont.eot" />
+    <Content Include="Vendor\fontawesome\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Vendor\fontawesome\fonts\fontawesome-webfont.woff" />
+    <Content Include="Vendor\fontawesome\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Vendor\fontawesome\fonts\FontAwesome.otf" />
+    <Content Include="Vendor\simple-line-icons\fonts\Simple-Line-Icons.eot" />
+    <Content Include="Vendor\simple-line-icons\fonts\Simple-Line-Icons.ttf" />
+    <Content Include="Vendor\simple-line-icons\fonts\Simple-Line-Icons.woff" />
+    <Content Include="Vendor\simple-line-icons\fonts\Simple-Line-Icons.woff2" />
+    <Content Include="Vendor\weather-icons\font\weathericons-regular-webfont.eot" />
+    <Content Include="Vendor\weather-icons\font\weathericons-regular-webfont.ttf" />
+    <Content Include="Vendor\weather-icons\font\weathericons-regular-webfont.woff" />
+    <Content Include="Vendor\weather-icons\font\weathericons-regular-webfont.woff2" />
+    <Content Include="Vendor\html.sortable\dist\html5sortable.min.js.map" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\.npmrc" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\.travis.yml" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\composer.json" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\js\.jscsrc" />
+    <Content Include="Vendor\bootstrap-checkbox-1.5.0\LICENSE" />
+    <Content Include="Vendor\gijgo\fonts\gijgo-material.eot" />
+    <Content Include="Vendor\gijgo\fonts\gijgo-material.ttf" />
+    <Content Include="Vendor\gijgo\fonts\gijgo-material.woff" />
+    <Content Include="Views\login\Index.cshtml" />
+    <Content Include="Vendor\chartist\full\chartist.css.map" />
+    <Content Include="Vendor\chartist\full\chartist.min.js.map" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\.github\CODE_OF_CONDUCT.md" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\.github\CONTRIBUTING.md" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\.github\ISSUE_TEMPLATE.md" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\.github\PULL_REQUEST_TEMPLATE.md" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\css\bootstrap-colorpicker.css.map" />
+    <Content Include="Vendor\bootstrap-colorpicker-2.5.2\dist\css\bootstrap-colorpicker.min.css.map" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker.css.map" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker.standalone.css.map" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker3.css.map" />
+    <Content Include="Vendor\bootstrap-datepicker\css\bootstrap-datepicker3.standalone.css.map" />
+    <Content Include="Vendor\bpmnio\bpmn.woff2" />
+    <Content Include="Views\Shared\error.cshtml" />
+    <Content Include="Views\Error\unauth.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Error\noproject.cshtml" />
+    <Content Include="Views\Profile\Index.cshtml" />
+    <Content Include="Views\Profile\_ModalGeneral.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\home\Models\" />
+    <Folder Include="Areas\home\Views\Shared\" />
+    <Folder Include="Areas\kpi\Models\" />
+    <Folder Include="Areas\kpi\Views\Inventario\" />
+    <Folder Include="Areas\Operacion\Models\" />
+    <Folder Include="Areas\Operacion\Views\Incidencias\" />
+    <Folder Include="Areas\proyectos\Models\" />
+    <Folder Include="Areas\proyectos\Views\ControlAsistencia\" />
+    <Folder Include="Areas\proyectos\Views\Cost\" />
+    <Folder Include="Areas\proyectos\Views\Metadatos\" />
+    <Folder Include="Areas\Publica\Models\" />
+    <Folder Include="Areas\Sys\Models\" />
+    <Folder Include="Areas\Sys\Views\Shared\" />
+    <Folder Include="Areas\Tasks\Models\" />
+    <Folder Include="bin\" />
+    <Folder Include="Vendor\blueimp-file-upload\js\cors\" />
+    <Folder Include="Vendor\blueimp-file-upload\js\vendor\" />
+    <Folder Include="Vendor\bootstrap-menu\" />
+    <Folder Include="Views\Common\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ControlDefiniciones\ControlDefiniciones.csproj">
+      <Project>{cd0c7106-ffeb-45f2-8823-031df8799168}</Project>
+      <Name>ControlDefiniciones</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ControlUtil\ControlUtil.csproj">
+      <Project>{0ba5f3c8-4511-4c0a-804c-233e69c836de}</Project>
+      <Name>ControlUtil</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ControlViewModelPatch\ControlViewModelPatch.csproj">
+      <Project>{0968cd51-fc39-48d0-923b-4d993244dcfc}</Project>
+      <Name>ControlViewModelPatch</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DBModelSQL\DBModelSQL.csproj">
+      <Project>{baf9cc60-d78d-4e51-9925-3b7b168b1149}</Project>
+      <Name>DBModelSQL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>54849</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:54849/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,3 @@
+﻿CREATE LOGIN [webapp]
+    WITH PASSWORD = N'e4yh.knanf@8UfuzkmjE9ellmsFT7_&#$!~<dfbLn{xajNfe', SID = 0x0A506DED56219540893AEAB9C1198FA1, DEFAULT_LANGUAGE = [us_english], CHECK_POLICY = OFF;
+

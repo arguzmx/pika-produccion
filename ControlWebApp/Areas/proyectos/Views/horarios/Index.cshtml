@@ -1,0 +1,106 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+
+}
+
+
+    <div class="content-heading">
+        Horarios
+        <small>Administra los horarios de la organización</small>
+        @Html.AntiForgeryToken()
+        <input type="hidden" value="@P.ToStringVal()" id="acl" />
+    </div>
+
+
+
+
+<div class="panel-container" id="mainrow">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div id="panelDemo1" class="panel panel-default">
+            <div class="panel-heading">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="pull-right">
+                        <div class="btn-group">
+                            @if (P.Escritura)
+                            {
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Adicionar horario"
+                                        class="btn btn-default" id="BtnAddH" onclick="return Addhorario()">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Editar el horario seleccionado"
+                                        class="btn btn-default" id="BtnEditCosto" onclick="return EditHorario()">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+
+                            }
+                            @if (P.Eliminacion)
+                            {
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Eliminar los horarios seleccionados"
+                                        class="btn btn-default" id="BtnDelCostos" onclick="return DeleteHorario()">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+
+                            }
+
+                            <button type="button" style="display:none;"
+                                    data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                    class="btn btn-default" id="BtnPickColumn">
+                                <i class="fa fa-th"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="panel-wrapper collapse in">
+                <div class="panel-body">
+                    <div id="listado" class="col-lg-12 col-sm-12 col-md-12">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "horarios", new { Area = "proyectos" }, new { id = "baseurl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+</div>
+
+@section BodyArea {
+    <div id="modals">
+        @Html.Partial("_SelectorColumnasHorarios")
+        @Html.Partial("_EditoHorario")
+    </div>
+
+
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+    @Styles.Render("~/bundles/datetimePickerCss")
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/moment")
+    @Scripts.Render("~/bundles/datetimePicker")
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+
+    <script src="~/Scripts/app/proyectos/horarios/horaios-principal.js"></script>
+    <script src="~/Scripts/app/proyectos/horarios/horarios-grid.js"></script>
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+
+}

@@ -1,0 +1,49 @@
+﻿@using ControlViewModel.Proyectos.proyectos
+
+@model ModeloEmpProyecto
+
+    <div class="col-lg-6 col-cm-6 col-md-12">
+        <div class="form-group">
+            <label>Buscar</label>
+            <input name="searchempleado" id="searchempleado" class="form-control" />
+        </div>
+    </div>
+
+<div class="col-lg-6 col-cm-6 col-md-12">
+    <div class="form-group">
+        <label>Sitio</label>
+        <select name="sitio_search" id="sitio_search" class="form-control">
+            <option value="0">Todos</option>
+            @foreach (var item in Model.Sitios)
+            {
+                <option value="@item.IdSitioLaboral">@item.Nombre</option>
+            }
+        </select>
+    </div>
+</div>
+
+<div class="col-lg-6 col-cm-6 col-md-12">
+    <div class="form-group">
+        <label>Rol</label>
+        <select name="rol_search" id="rol_search" class="form-control">
+            <option value="0">Todos</option>
+            @foreach (var item in Model.Roles)
+            {
+                <option value="@item.IdRol">@item.Nombre</option>
+            }
+        </select>
+    </div>
+</div>
+
+<div class="col-lg-6 col-cm-6 col-md-12">
+    <div class="form-group">
+        <label>Horario</label>
+        <select name="horario_search" id="horario_search" class="form-control">
+            <option value="0">Todos</option>
+            @foreach (var item in Model.Horarios)
+            {
+                <option value="@item.IdHorarioLaboral">@item.Nombre</option>
+            }
+        </select>
+    </div>
+</div>

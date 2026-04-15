@@ -1,0 +1,149 @@
+﻿@using DBModelSQL.DataModel
+@using ControlDefiniciones.enums
+@using System.Collections.Specialized
+@{
+    ViewBag.Title = "Consulta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string idproyecto = "";
+    string idlote = "";
+    string idetapa = "";
+    string idestado = "0";
+    if (Request.Cookies["filtroe"] != null)
+    {
+        idproyecto = Request.Cookies["filtroe"].Value.Split('|')[0];
+        idlote = Request.Cookies["filtroe"].Value.Split('|')[1];
+        idetapa = Request.Cookies["filtroe"].Value.Split('|')[2];
+        idestado = Request.Cookies["filtroe"].Value.Split('|')[3];
+    }
+}
+
+<h3>Flujo de trabajo por etapas</h3>
+
+<div class="row">
+    <div class="text-center" id="divMensaje">
+        <br />
+        <h4 class="">Seleccione Proyecto, Lote, Etapa y Estado</h4>
+    </div>
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="idproyecto" id="idproyecto" value="@idproyecto" />
+    <input type="hidden" name="idlote" id="idlote" value="@idlote" />
+    <input type="hidden" name="idetapa" id="idetapa" value="@idetapa" />
+    <input type="hidden" name="idestado" id="idestado" value="@idestado" />
+
+    <div class="col-lg-12">
+        <div class="col-lg-3">
+            <label>Lote</label>
+            <select id="IdLote" class="form-control"></select>
+        </div>
+        <div class="col-lg-3">
+            <label>Etapa</label>
+            <select id="IdEtapaProceso" class="form-control"></select>
+        </div>
+        <div class="col-lg-3">
+            <label>Estado</label>
+            <select id="Estado" class=form-control>
+                <option value="0">--Seleccione estado--</option>
+                <option value="1">Pendientes</option>
+                <option value="2">En proceso</option>
+                <option value="3">Con errores</option>
+                <option value="4">Finalizados</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <div style="margin-top:25px;">
+                <button type="button" id="searchButton" class="btn btn-labeled btn-info"><span class="btn-label"><i class="fa fa-search"></i></span>&nbsp;Buscar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+            </div>
+            @Html.Hidden("IdProyecto", ViewData["cookieIdProyecto"])
+            @Html.Hidden("IdTipoLote", ViewData["cookieIdTipoLote"])
+        </div>
+    </div>
+        <div class="row">
+            <div class="col-lg-12">
+                &nbsp;
+            </div>
+        </div>
+    <div class="row">
+        <div id="divTableElementos" style="padding:20px;">
+            <div class="col-md-12">
+                <div id="">
+                    <table id="tablaElementosEtapa" class="table table-hover table-striped"></table>
+                    @*<table id="tablaElementosEtapaEnProceso" class="table table-hover table-striped"></table>*@
+                </div>
+                <div id="pagerTablaElementos">
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    @*<div id='modalOperacionCaja' class='modal inmodal fade in'>
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div id='contentModalOperacion'>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+
+    <div class="hide">
+        @Html.ActionLink("Consulta", "obtieneLotes", "ElementosEtapa", new { id = "linkObtieneLotes" })
+        @Html.ActionLink("Consulta", "obtieneEtapas", "ElementosEtapa", new { id = "linkObtieneEtapas" })
+        @Html.ActionLink("Consulta", "obtieneLotesDelTipo", "ElementosEtapa", new { id = "linkobtieneLotesDelTipo" })
+        @Html.ActionLink("Asignar", "PartialAsignarCaja", null, new { id = "linkAsignarCaja", origin = "dasboard" })
+        @Html.ActionLink("Asignar", "PartialFinalizarCaja", null, new { id = "linkFinalizarCaja", origin = "dasboard" })
+        @Html.Hidden("hdnPageSize", ViewData["PageSize"])
+    </div>
+
+
+    <div class="modal inmodal" id="modalOperacionCaja" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                @*<div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                        <i class="fa fa-laptop modal-icon"></i>
+                        <h4 class="modal-title">Asignar caja</h4>
+                    </div>*@
+                <div class="modal-body">
+                    <div id='contentModalOperacion'>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="spinner" class="loader-demo">
+        <div class="line-scale">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+</div>
+
+@section styles{
+
+    <link href="~/Content/plugins/sweetalert/sweetalert.css" rel="stylesheet" />
+    <link href="~/Content/plugins/jqGrid/ui.jqgrid-bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/plugins/toastr/toastr.min.css" rel="stylesheet" />
+
+}
+
+
+@section scripts{
+    <script src="~/Scripts/plugins/modal/modal.js"></script>
+    <script src="~/Scripts/plugins/sweetalert/sweetalert.min.js"></script>
+    <script src="~/Scripts/plugins/jqGrid/i18n/grid.locale-es.js"></script>
+    <script src="~/Scripts/plugins/jqGrid/jquery.jqGrid.min.js"></script>
+    <script src="~/Scripts/app/comunes/JQGridControllerjs.js"></script>
+    <script src="~/Scripts/plugins/toastr/toastr.min.js"></script>
+    <script src="~/Scripts/app/operacion/ElementosEtapa/BuscarElementosEtapa.js"></script>
+    <script src="~/Scripts/app/operacion/ElementosEtapa/zBuscarElementosEtapa.js"></script>
+}

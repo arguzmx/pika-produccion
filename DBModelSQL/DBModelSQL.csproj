@@ -1,0 +1,675 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BAF9CC60-D78D-4E51-9925-3B7B168B1149}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DBModelSQL</RootNamespace>
+    <AssemblyName>DBModelSQL</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DataModel\AgenteRemoto\AgenteRemoto.cs" />
+    <Compile Include="DataModel\AgenteRemoto\ConfiguracionPlugin.cs" />
+    <Compile Include="DataModel\AgenteRemoto\PluginAgenteRemoto.cs" />
+    <Compile Include="DataModel\ArguzControlEntities.cs" />
+    <Compile Include="DataModel\Caja.cs" />
+    <Compile Include="DataModel\CampoPlantillaMetadatos.cs" />
+    <Compile Include="DataModel\ColaProcesamientoAgente.cs" />
+    <Compile Include="DataModel\ConfiguracionSistema.cs" />
+    <Compile Include="DataModel\ContribucionIndicadorMetaProduccion.cs" />
+    <Compile Include="DataModel\Costos\CategoriaCosto.cs" />
+    <Compile Include="DataModel\Costos\ConversionMoneda.cs" />
+    <Compile Include="DataModel\Costos\CostoInventarioProyecto.cs" />
+    <Compile Include="DataModel\Costos\CostoRolProyecto.cs" />
+    <Compile Include="DataModel\Costos\CostoProyecto.cs" />
+    <Compile Include="DataModel\Costos\Moneda.cs" />
+    <Compile Include="DataModel\Costos\PeriodoPago.cs" />
+    <Compile Include="DataModel\Costos\TipoCosto.cs" />
+    <Compile Include="DataModel\DecisionEtapa.cs" />
+    <Compile Include="DataModel\DefectoEtapaLote.cs" />
+    <Compile Include="DataModel\DefectosSeleccionQA.cs" />
+    <Compile Include="DataModel\DiaHorarioLaboral.cs" />
+    <Compile Include="DataModel\Documento.cs" />
+    <Compile Include="DataModel\DocumentoTipoLote.cs" />
+    <Compile Include="DataModel\ElementoMetaProdccion.cs" />
+    <Compile Include="DataModel\ElementoSeleccionQA.cs" />
+    <Compile Include="DataModel\Empleado.cs" />
+    <Compile Include="DataModel\Enums.cs" />
+    <Compile Include="DataModel\ErrorProceso.cs" />
+    <Compile Include="DataModel\EstadisticaExpedientesV1.cs" />
+    <Compile Include="DataModel\EstadisticaLote.cs" />
+    <Compile Include="DataModel\EstadisticaProcesoV1.cs" />
+    <Compile Include="DataModel\EstadoActualObjeto.cs" />
+    <Compile Include="DataModel\EtapaProceso.cs" />
+    <Compile Include="DataModel\EventoAsistencia.cs" />
+    <Compile Include="DataModel\Expediente.cs" />
+    <Compile Include="DataModel\FolderLF.cs" />
+    <Compile Include="DataModel\HistorialCaja.cs" />
+    <Compile Include="DataModel\HistorialDefectos.cs" />
+    <Compile Include="DataModel\HistorialMuestreo.cs" />
+    <Compile Include="DataModel\HistorialProceso.cs" />
+    <Compile Include="DataModel\HorarioLaboral.cs" />
+    <Compile Include="DataModel\HorarioProyecto.cs" />
+    <Compile Include="DataModel\IndicadorMetaProduccion.cs" />
+    <Compile Include="DataModel\IndiceDocumento.cs" />
+    <Compile Include="DataModel\InstanciaProceso.cs" />
+    <Compile Include="DataModel\InstanciaVariableProceso.cs" />
+    <Compile Include="DataModel\Inventario\ActivoInventario.cs" />
+    <Compile Include="DataModel\Inventario\CategoriaInventario.cs" />
+    <Compile Include="DataModel\Inventario\InventarioProyecto.cs" />
+    <Compile Include="DataModel\Inventario\TipoActivoInventario.cs" />
+    <Compile Include="DataModel\JsonIgnoreAttribute.cs" />
+    <Compile Include="DataModel\JustificanteAsistencia.cs" />
+    <Compile Include="DataModel\kpi\ChartType.cs" />
+    <Compile Include="DataModel\kpi\Indicator.cs" />
+    <Compile Include="DataModel\kpi\IndicatorParam..cs" />
+    <Compile Include="DataModel\kpi\IndicatorType.cs" />
+    <Compile Include="DataModel\kpi\IndicatorColumnDef.cs" />
+    <Compile Include="DataModel\kpi\UserDashboardKPI.cs" />
+    <Compile Include="DataModel\ListaModulos.cs" />
+    <Compile Include="DataModel\ListaValoresCampoPlantillaMetadatos.cs" />
+    <Compile Include="DataModel\LogProcesoAgente.cs" />
+    <Compile Include="DataModel\Lote.cs" />
+    <Compile Include="DataModel\LoteProyecto.cs" />
+    <Compile Include="DataModel\LotesProyecto.cs" />
+    <Compile Include="DataModel\MetaDiariaProduccion.cs" />
+    <Compile Include="DataModel\MetaProduccion.cs" />
+    <Compile Include="DataModel\ModuloSistema.cs" />
+    <Compile Include="DataModel\MuestreoEtapa.cs" />
+    <Compile Include="DataModel\NotaCaja.cs" />
+    <Compile Include="DataModel\NotaExpediente.cs" />
+    <Compile Include="DataModel\PermisoEtapa.cs" />
+    <Compile Include="DataModel\PermisoEtapaRol.cs" />
+    <Compile Include="DataModel\PermisoModulo.cs" />
+    <Compile Include="DataModel\PlantillaMetadatos.cs" />
+    <Compile Include="DataModel\Proceso.cs" />
+    <Compile Include="DataModel\Proyecto.cs" />
+    <Compile Include="DataModel\ProyectoPlantillaMetadatos.cs" />
+    <Compile Include="DataModel\ProyectoQAEstapa.cs" />
+    <Compile Include="DataModel\ProyectoQAInfo.cs" />
+    <Compile Include="DataModel\ResultadoMuestreo.cs" />
+    <Compile Include="DataModel\Rol.cs" />
+    <Compile Include="DataModel\RolEmpleado.cs" />
+    <Compile Include="DataModel\RolSupervisado.cs" />
+    <Compile Include="DataModel\RutaDocumento.cs" />
+    <Compile Include="DataModel\RutaRed.cs" />
+    <Compile Include="DataModel\SegEmpleados.cs" />
+    <Compile Include="DataModel\SeleccionCaja.cs" />
+    <Compile Include="DataModel\SeleccionExpediente.cs" />
+    <Compile Include="DataModel\SeleccionQA.cs" />
+    <Compile Include="DataModel\SesionPermanente.cs" />
+    <Compile Include="DataModel\SitioLaboral.cs" />
+    <Compile Include="DataModel\TipoLote.cs" />
+    <Compile Include="DataModel\TipoObjetoSistema.cs" />
+    <Compile Include="DataModel\TipoProcesoEtapa.cs" />
+    <Compile Include="DataModel\TurnoHorarioLaboral.cs" />
+    <Compile Include="DataModel\VariableProceso.cs" />
+    <Compile Include="DataModel\VerificacionCaptura.cs" />
+    <Compile Include="DataModel\VerificacionCapturaItem.cs" />
+    <Compile Include="DataModel\VistaDetalleLote.cs" />
+    <Compile Include="DataModel\VistaEstadisticaEmpleadoAbiertos.cs" />
+    <Compile Include="DataModel\VistaEstadisticaEmpleadoFinalizados.cs" />
+    <Compile Include="DataModel\VistaEstadoActualCaja.cs" />
+    <Compile Include="DataModel\VistaExpedienteOrdenServicio.cs" />
+    <Compile Include="DataModel\VistaHistorialCaja.cs" />
+    <Compile Include="DataModel\VistaProcesoActualCaja.cs" />
+    <Compile Include="DataModel\VistaReporteEjecucionActual.cs" />
+    <Compile Include="DataModel\VistaReporteHistorial.cs" />
+    <Compile Include="DataModel\VistaResumenCajas.cs" />
+    <Compile Include="DataModel\VistaResumenLote.cs" />
+    <Compile Include="DataModel\WF\Plugin\ConfiguracionPlugin.cs" />
+    <Compile Include="DataModel\WF\Plugin\Enums.cs" />
+    <Compile Include="DataModel\WF\Plugin\Plugin.cs" />
+    <Compile Include="DataModel\WF\Security\WFClient.cs" />
+    <Compile Include="DataModel\WF\WorkFlow\Enums.cs" />
+    <Compile Include="DataModel\WF\WorkFlow\InstanceTask.cs" />
+    <Compile Include="DataModel\WF\WorkFlow\IWorkflowProvider.cs" />
+    <Compile Include="DataModel\WF\WorkFlow\WorkFlowTask.cs" />
+    <Compile Include="DataModel\XReporteFiscalia.cs" />
+    <Compile Include="Migrations\201808011826507_Inicial.cs" />
+    <Compile Include="Migrations\201808011826507_Inicial.Designer.cs">
+      <DependentUpon>201808011826507_Inicial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201808011853069_FunionalidadDefectos.cs" />
+    <Compile Include="Migrations\201808011853069_FunionalidadDefectos.Designer.cs">
+      <DependentUpon>201808011853069_FunionalidadDefectos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201808011858364_VistasSQL.cs" />
+    <Compile Include="Migrations\201808011858364_VistasSQL.Designer.cs">
+      <DependentUpon>201808011858364_VistasSQL.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201808021701005_EtapaParaDefecto.cs" />
+    <Compile Include="Migrations\201808021701005_EtapaParaDefecto.Designer.cs">
+      <DependentUpon>201808021701005_EtapaParaDefecto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201808061857440_TipoObjectoDefectos.cs" />
+    <Compile Include="Migrations\201808061857440_TipoObjectoDefectos.Designer.cs">
+      <DependentUpon>201808061857440_TipoObjectoDefectos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201808061925057_TipoObjectoDefectosIndices.cs" />
+    <Compile Include="Migrations\201808061925057_TipoObjectoDefectosIndices.Designer.cs">
+      <DependentUpon>201808061925057_TipoObjectoDefectosIndices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201808142205328_SesionesPermanentes01.cs" />
+    <Compile Include="Migrations\201808142205328_SesionesPermanentes01.Designer.cs">
+      <DependentUpon>201808142205328_SesionesPermanentes01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810091722149_SeleccioNQA.cs" />
+    <Compile Include="Migrations\201810091722149_SeleccioNQA.Designer.cs">
+      <DependentUpon>201810091722149_SeleccioNQA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810091850520_SeleccioNQA01.cs" />
+    <Compile Include="Migrations\201810091850520_SeleccioNQA01.Designer.cs">
+      <DependentUpon>201810091850520_SeleccioNQA01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810101621516_SeleccionQA05.cs" />
+    <Compile Include="Migrations\201810101621516_SeleccionQA05.Designer.cs">
+      <DependentUpon>201810101621516_SeleccionQA05.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810101631336_SeleccionQA06.cs" />
+    <Compile Include="Migrations\201810101631336_SeleccionQA06.Designer.cs">
+      <DependentUpon>201810101631336_SeleccionQA06.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810120142580_SeleccionQA07.cs" />
+    <Compile Include="Migrations\201810120142580_SeleccionQA07.Designer.cs">
+      <DependentUpon>201810120142580_SeleccionQA07.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201901030046409_BPMWorkflowUpdate.cs" />
+    <Compile Include="Migrations\201901030046409_BPMWorkflowUpdate.Designer.cs">
+      <DependentUpon>201901030046409_BPMWorkflowUpdate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201901031631506_QAProyectos.cs" />
+    <Compile Include="Migrations\201901031631506_QAProyectos.Designer.cs">
+      <DependentUpon>201901031631506_QAProyectos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201901041908166_QAUPDATE01.cs" />
+    <Compile Include="Migrations\201901041908166_QAUPDATE01.Designer.cs">
+      <DependentUpon>201901041908166_QAUPDATE01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902190141065_wfCLIENTS001.cs" />
+    <Compile Include="Migrations\201902190141065_wfCLIENTS001.Designer.cs">
+      <DependentUpon>201902190141065_wfCLIENTS001.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902211717054_WFPlugin01.cs" />
+    <Compile Include="Migrations\201902211717054_WFPlugin01.Designer.cs">
+      <DependentUpon>201902211717054_WFPlugin01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902212357043_AttrEtapaProcesoEliminada.cs" />
+    <Compile Include="Migrations\201902212357043_AttrEtapaProcesoEliminada.Designer.cs">
+      <DependentUpon>201902212357043_AttrEtapaProcesoEliminada.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902270201585_CajaUpdateDigitalizacionAlterna.cs" />
+    <Compile Include="Migrations\201902270201585_CajaUpdateDigitalizacionAlterna.Designer.cs">
+      <DependentUpon>201902270201585_CajaUpdateDigitalizacionAlterna.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903032013199_VerificaiconCapturaQA.cs" />
+    <Compile Include="Migrations\201903032013199_VerificaiconCapturaQA.Designer.cs">
+      <DependentUpon>201903032013199_VerificaiconCapturaQA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903032029392_VerificaiconCapturaQA2.cs" />
+    <Compile Include="Migrations\201903032029392_VerificaiconCapturaQA2.Designer.cs">
+      <DependentUpon>201903032029392_VerificaiconCapturaQA2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903151530519_CapturaITemUpdaet001.cs" />
+    <Compile Include="Migrations\201903151530519_CapturaITemUpdaet001.Designer.cs">
+      <DependentUpon>201903151530519_CapturaITemUpdaet001.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903191919410_ErroresDeProceso.cs" />
+    <Compile Include="Migrations\201903191919410_ErroresDeProceso.Designer.cs">
+      <DependentUpon>201903191919410_ErroresDeProceso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903191938538_AgentesRemotos.cs" />
+    <Compile Include="Migrations\201903191938538_AgentesRemotos.Designer.cs">
+      <DependentUpon>201903191938538_AgentesRemotos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903191948509_AgentesRemotos01.cs" />
+    <Compile Include="Migrations\201903191948509_AgentesRemotos01.Designer.cs">
+      <DependentUpon>201903191948509_AgentesRemotos01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903191955222_AgentesRemotos02.cs" />
+    <Compile Include="Migrations\201903191955222_AgentesRemotos02.Designer.cs">
+      <DependentUpon>201903191955222_AgentesRemotos02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903192029103_AgentesRemotos03.cs" />
+    <Compile Include="Migrations\201903192029103_AgentesRemotos03.Designer.cs">
+      <DependentUpon>201903192029103_AgentesRemotos03.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903212327293_ConiguracionPlugins.cs" />
+    <Compile Include="Migrations\201903212327293_ConiguracionPlugins.Designer.cs">
+      <DependentUpon>201903212327293_ConiguracionPlugins.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903261953014_ProcessErrUPdate01.cs" />
+    <Compile Include="Migrations\201903261953014_ProcessErrUPdate01.Designer.cs">
+      <DependentUpon>201903261953014_ProcessErrUPdate01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903262056540_ProcessErrUPdate02.cs" />
+    <Compile Include="Migrations\201903262056540_ProcessErrUPdate02.Designer.cs">
+      <DependentUpon>201903262056540_ProcessErrUPdate02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903262323195_ProcessErrUPdate03.cs" />
+    <Compile Include="Migrations\201903262323195_ProcessErrUPdate03.Designer.cs">
+      <DependentUpon>201903262323195_ProcessErrUPdate03.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904011820322_ControlInventario.cs" />
+    <Compile Include="Migrations\201904011820322_ControlInventario.Designer.cs">
+      <DependentUpon>201904011820322_ControlInventario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904011823456_ControlCostos.cs" />
+    <Compile Include="Migrations\201904011823456_ControlCostos.Designer.cs">
+      <DependentUpon>201904011823456_ControlCostos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904011912157_ControlInventario02.cs" />
+    <Compile Include="Migrations\201904011912157_ControlInventario02.Designer.cs">
+      <DependentUpon>201904011912157_ControlInventario02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904011928472_ControlInventario03.cs" />
+    <Compile Include="Migrations\201904011928472_ControlInventario03.Designer.cs">
+      <DependentUpon>201904011928472_ControlInventario03.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904021837150_CoreccionFechaAsigancion.cs" />
+    <Compile Include="Migrations\201904021837150_CoreccionFechaAsigancion.Designer.cs">
+      <DependentUpon>201904021837150_CoreccionFechaAsigancion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904101732001_TiposCosto.cs" />
+    <Compile Include="Migrations\201904101732001_TiposCosto.Designer.cs">
+      <DependentUpon>201904101732001_TiposCosto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904102121365_CostosUpdate01.cs" />
+    <Compile Include="Migrations\201904102121365_CostosUpdate01.Designer.cs">
+      <DependentUpon>201904102121365_CostosUpdate01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904151743173_CotosInvetarioUpdate01.cs" />
+    <Compile Include="Migrations\201904151743173_CotosInvetarioUpdate01.Designer.cs">
+      <DependentUpon>201904151743173_CotosInvetarioUpdate01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904162113197_CostosInventarioUpdate02.cs" />
+    <Compile Include="Migrations\201904162113197_CostosInventarioUpdate02.Designer.cs">
+      <DependentUpon>201904162113197_CostosInventarioUpdate02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904162146542_CostosInventarioUpdate03.cs" />
+    <Compile Include="Migrations\201904162146542_CostosInventarioUpdate03.Designer.cs">
+      <DependentUpon>201904162146542_CostosInventarioUpdate03.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904172119235_CostosRol01.cs" />
+    <Compile Include="Migrations\201904172119235_CostosRol01.Designer.cs">
+      <DependentUpon>201904172119235_CostosRol01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904221621104_FechasProyecto.cs" />
+    <Compile Include="Migrations\201904221621104_FechasProyecto.Designer.cs">
+      <DependentUpon>201904221621104_FechasProyecto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904221846144_FechasProyecto02.cs" />
+    <Compile Include="Migrations\201904221846144_FechasProyecto02.Designer.cs">
+      <DependentUpon>201904221846144_FechasProyecto02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904261555392_ReconfiguracionHorarios.cs" />
+    <Compile Include="Migrations\201904261555392_ReconfiguracionHorarios.Designer.cs">
+      <DependentUpon>201904261555392_ReconfiguracionHorarios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904291657539_DashboardInicial.cs" />
+    <Compile Include="Migrations\201904291657539_DashboardInicial.Designer.cs">
+      <DependentUpon>201904291657539_DashboardInicial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904291713030_DashboardTiposIndicador.cs" />
+    <Compile Include="Migrations\201904291713030_DashboardTiposIndicador.Designer.cs">
+      <DependentUpon>201904291713030_DashboardTiposIndicador.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904291733103_DashboardTiposIndicadorCorreccion.cs" />
+    <Compile Include="Migrations\201904291733103_DashboardTiposIndicadorCorreccion.Designer.cs">
+      <DependentUpon>201904291733103_DashboardTiposIndicadorCorreccion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201904302125520_KPIViewportUpdate.cs" />
+    <Compile Include="Migrations\201904302125520_KPIViewportUpdate.Designer.cs">
+      <DependentUpon>201904302125520_KPIViewportUpdate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905022107323_KPIChartJSONSuport.cs" />
+    <Compile Include="Migrations\201905022107323_KPIChartJSONSuport.Designer.cs">
+      <DependentUpon>201905022107323_KPIChartJSONSuport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905022119377_KPIChartJSONSuport02.cs" />
+    <Compile Include="Migrations\201905022119377_KPIChartJSONSuport02.Designer.cs">
+      <DependentUpon>201905022119377_KPIChartJSONSuport02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905022125198_KPIChartJSONSuport03.cs" />
+    <Compile Include="Migrations\201905022125198_KPIChartJSONSuport03.Designer.cs">
+      <DependentUpon>201905022125198_KPIChartJSONSuport03.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905032101239_KPIChartJSONSuport04.cs" />
+    <Compile Include="Migrations\201905032101239_KPIChartJSONSuport04.Designer.cs">
+      <DependentUpon>201905032101239_KPIChartJSONSuport04.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905072230163_KPIUpdateChartTypesAndCAche.cs" />
+    <Compile Include="Migrations\201905072230163_KPIUpdateChartTypesAndCAche.Designer.cs">
+      <DependentUpon>201905072230163_KPIUpdateChartTypesAndCAche.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201905100125121_ActualizacionHorarios.cs" />
+    <Compile Include="Migrations\201905100125121_ActualizacionHorarios.Designer.cs">
+      <DependentUpon>201905100125121_ActualizacionHorarios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906040113166_KPITAblesSupport.cs" />
+    <Compile Include="Migrations\201906040113166_KPITAblesSupport.Designer.cs">
+      <DependentUpon>201906040113166_KPITAblesSupport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906042202590_KpiTableColumDef.cs" />
+    <Compile Include="Migrations\201906042202590_KpiTableColumDef.Designer.cs">
+      <DependentUpon>201906042202590_KpiTableColumDef.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906050004500_KpiTableColumDefSorting.cs" />
+    <Compile Include="Migrations\201906050004500_KpiTableColumDefSorting.Designer.cs">
+      <DependentUpon>201906050004500_KpiTableColumDefSorting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906071737037_KPIPivotAndPrams.cs" />
+    <Compile Include="Migrations\201906071737037_KPIPivotAndPrams.Designer.cs">
+      <DependentUpon>201906071737037_KPIPivotAndPrams.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906102033317_KPIPivotSortType.cs" />
+    <Compile Include="Migrations\201906102033317_KPIPivotSortType.Designer.cs">
+      <DependentUpon>201906102033317_KPIPivotSortType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906251555036_CostoDefaultRol.cs" />
+    <Compile Include="Migrations\201906251555036_CostoDefaultRol.Designer.cs">
+      <DependentUpon>201906251555036_CostoDefaultRol.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906251831251_ConversionMonedas.cs" />
+    <Compile Include="Migrations\201906251831251_ConversionMonedas.Designer.cs">
+      <DependentUpon>201906251831251_ConversionMonedas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906271847279_ActualizacionCostos.cs" />
+    <Compile Include="Migrations\201906271847279_ActualizacionCostos.Designer.cs">
+      <DependentUpon>201906271847279_ActualizacionCostos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906272146399_ActualizacionCostos2.cs" />
+    <Compile Include="Migrations\201906272146399_ActualizacionCostos2.Designer.cs">
+      <DependentUpon>201906272146399_ActualizacionCostos2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907012128107_FechaDeEmpleadoenProyecto.cs" />
+    <Compile Include="Migrations\201907012128107_FechaDeEmpleadoenProyecto.Designer.cs">
+      <DependentUpon>201907012128107_FechaDeEmpleadoenProyecto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907092021263_BPMdiagram.cs" />
+    <Compile Include="Migrations\201907092021263_BPMdiagram.Designer.cs">
+      <DependentUpon>201907092021263_BPMdiagram.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907181740226_ActualizacionPermiso.cs" />
+    <Compile Include="Migrations\201907181740226_ActualizacionPermiso.Designer.cs">
+      <DependentUpon>201907181740226_ActualizacionPermiso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907302141228_FechaProyectoRol.cs" />
+    <Compile Include="Migrations\201907302141228_FechaProyectoRol.Designer.cs">
+      <DependentUpon>201907302141228_FechaProyectoRol.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201908011749347_ConfiguracionSistena.cs" />
+    <Compile Include="Migrations\201908011749347_ConfiguracionSistena.Designer.cs">
+      <DependentUpon>201908011749347_ConfiguracionSistena.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ControlDefiniciones\ControlDefiniciones.csproj">
+      <Project>{cd0c7106-ffeb-45f2-8823-031df8799168}</Project>
+      <Name>ControlDefiniciones</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201808011826507_Inicial.resx">
+      <DependentUpon>201808011826507_Inicial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808011853069_FunionalidadDefectos.resx">
+      <DependentUpon>201808011853069_FunionalidadDefectos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808011858364_VistasSQL.resx">
+      <DependentUpon>201808011858364_VistasSQL.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808021701005_EtapaParaDefecto.resx">
+      <DependentUpon>201808021701005_EtapaParaDefecto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808061857440_TipoObjectoDefectos.resx">
+      <DependentUpon>201808061857440_TipoObjectoDefectos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808061925057_TipoObjectoDefectosIndices.resx">
+      <DependentUpon>201808061925057_TipoObjectoDefectosIndices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808142205328_SesionesPermanentes01.resx">
+      <DependentUpon>201808142205328_SesionesPermanentes01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810091722149_SeleccioNQA.resx">
+      <DependentUpon>201810091722149_SeleccioNQA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810091850520_SeleccioNQA01.resx">
+      <DependentUpon>201810091850520_SeleccioNQA01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810101621516_SeleccionQA05.resx">
+      <DependentUpon>201810101621516_SeleccionQA05.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810101631336_SeleccionQA06.resx">
+      <DependentUpon>201810101631336_SeleccionQA06.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810120142580_SeleccionQA07.resx">
+      <DependentUpon>201810120142580_SeleccionQA07.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901030046409_BPMWorkflowUpdate.resx">
+      <DependentUpon>201901030046409_BPMWorkflowUpdate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901031631506_QAProyectos.resx">
+      <DependentUpon>201901031631506_QAProyectos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901041908166_QAUPDATE01.resx">
+      <DependentUpon>201901041908166_QAUPDATE01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902190141065_wfCLIENTS001.resx">
+      <DependentUpon>201902190141065_wfCLIENTS001.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902211717054_WFPlugin01.resx">
+      <DependentUpon>201902211717054_WFPlugin01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902212357043_AttrEtapaProcesoEliminada.resx">
+      <DependentUpon>201902212357043_AttrEtapaProcesoEliminada.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902270201585_CajaUpdateDigitalizacionAlterna.resx">
+      <DependentUpon>201902270201585_CajaUpdateDigitalizacionAlterna.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903032013199_VerificaiconCapturaQA.resx">
+      <DependentUpon>201903032013199_VerificaiconCapturaQA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903032029392_VerificaiconCapturaQA2.resx">
+      <DependentUpon>201903032029392_VerificaiconCapturaQA2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903151530519_CapturaITemUpdaet001.resx">
+      <DependentUpon>201903151530519_CapturaITemUpdaet001.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903191919410_ErroresDeProceso.resx">
+      <DependentUpon>201903191919410_ErroresDeProceso.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903191938538_AgentesRemotos.resx">
+      <DependentUpon>201903191938538_AgentesRemotos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903191948509_AgentesRemotos01.resx">
+      <DependentUpon>201903191948509_AgentesRemotos01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903191955222_AgentesRemotos02.resx">
+      <DependentUpon>201903191955222_AgentesRemotos02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903192029103_AgentesRemotos03.resx">
+      <DependentUpon>201903192029103_AgentesRemotos03.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903212327293_ConiguracionPlugins.resx">
+      <DependentUpon>201903212327293_ConiguracionPlugins.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903261953014_ProcessErrUPdate01.resx">
+      <DependentUpon>201903261953014_ProcessErrUPdate01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903262056540_ProcessErrUPdate02.resx">
+      <DependentUpon>201903262056540_ProcessErrUPdate02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903262323195_ProcessErrUPdate03.resx">
+      <DependentUpon>201903262323195_ProcessErrUPdate03.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904011820322_ControlInventario.resx">
+      <DependentUpon>201904011820322_ControlInventario.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904011823456_ControlCostos.resx">
+      <DependentUpon>201904011823456_ControlCostos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904011912157_ControlInventario02.resx">
+      <DependentUpon>201904011912157_ControlInventario02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904011928472_ControlInventario03.resx">
+      <DependentUpon>201904011928472_ControlInventario03.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904021837150_CoreccionFechaAsigancion.resx">
+      <DependentUpon>201904021837150_CoreccionFechaAsigancion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904101732001_TiposCosto.resx">
+      <DependentUpon>201904101732001_TiposCosto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904102121365_CostosUpdate01.resx">
+      <DependentUpon>201904102121365_CostosUpdate01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904151743173_CotosInvetarioUpdate01.resx">
+      <DependentUpon>201904151743173_CotosInvetarioUpdate01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904162113197_CostosInventarioUpdate02.resx">
+      <DependentUpon>201904162113197_CostosInventarioUpdate02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904162146542_CostosInventarioUpdate03.resx">
+      <DependentUpon>201904162146542_CostosInventarioUpdate03.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904172119235_CostosRol01.resx">
+      <DependentUpon>201904172119235_CostosRol01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904221621104_FechasProyecto.resx">
+      <DependentUpon>201904221621104_FechasProyecto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904221846144_FechasProyecto02.resx">
+      <DependentUpon>201904221846144_FechasProyecto02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904261555392_ReconfiguracionHorarios.resx">
+      <DependentUpon>201904261555392_ReconfiguracionHorarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904291657539_DashboardInicial.resx">
+      <DependentUpon>201904291657539_DashboardInicial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904291713030_DashboardTiposIndicador.resx">
+      <DependentUpon>201904291713030_DashboardTiposIndicador.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904291733103_DashboardTiposIndicadorCorreccion.resx">
+      <DependentUpon>201904291733103_DashboardTiposIndicadorCorreccion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201904302125520_KPIViewportUpdate.resx">
+      <DependentUpon>201904302125520_KPIViewportUpdate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905022107323_KPIChartJSONSuport.resx">
+      <DependentUpon>201905022107323_KPIChartJSONSuport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905022119377_KPIChartJSONSuport02.resx">
+      <DependentUpon>201905022119377_KPIChartJSONSuport02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905022125198_KPIChartJSONSuport03.resx">
+      <DependentUpon>201905022125198_KPIChartJSONSuport03.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905032101239_KPIChartJSONSuport04.resx">
+      <DependentUpon>201905032101239_KPIChartJSONSuport04.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905072230163_KPIUpdateChartTypesAndCAche.resx">
+      <DependentUpon>201905072230163_KPIUpdateChartTypesAndCAche.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201905100125121_ActualizacionHorarios.resx">
+      <DependentUpon>201905100125121_ActualizacionHorarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906040113166_KPITAblesSupport.resx">
+      <DependentUpon>201906040113166_KPITAblesSupport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906042202590_KpiTableColumDef.resx">
+      <DependentUpon>201906042202590_KpiTableColumDef.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906050004500_KpiTableColumDefSorting.resx">
+      <DependentUpon>201906050004500_KpiTableColumDefSorting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906071737037_KPIPivotAndPrams.resx">
+      <DependentUpon>201906071737037_KPIPivotAndPrams.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906102033317_KPIPivotSortType.resx">
+      <DependentUpon>201906102033317_KPIPivotSortType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906251555036_CostoDefaultRol.resx">
+      <DependentUpon>201906251555036_CostoDefaultRol.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906251831251_ConversionMonedas.resx">
+      <DependentUpon>201906251831251_ConversionMonedas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906271847279_ActualizacionCostos.resx">
+      <DependentUpon>201906271847279_ActualizacionCostos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906272146399_ActualizacionCostos2.resx">
+      <DependentUpon>201906272146399_ActualizacionCostos2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907012128107_FechaDeEmpleadoenProyecto.resx">
+      <DependentUpon>201907012128107_FechaDeEmpleadoenProyecto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907092021263_BPMdiagram.resx">
+      <DependentUpon>201907092021263_BPMdiagram.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907181740226_ActualizacionPermiso.resx">
+      <DependentUpon>201907181740226_ActualizacionPermiso.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907302141228_FechaProyectoRol.resx">
+      <DependentUpon>201907302141228_FechaProyectoRol.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201908011749347_ConfiguracionSistena.resx">
+      <DependentUpon>201908011749347_ConfiguracionSistena.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

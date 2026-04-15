@@ -1,0 +1,46 @@
+﻿
+
+<div id="modaladdkpi" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 id="wtitle" class="modal-title"><i class="fa fa-bar-chart text-warning "></i>&nbsp;&nbsp;Añadir indicador</h4>
+            </div>
+            <div class="modal-body">
+                <form name="formaddkpi" id="formaddkpi">
+                    <input type="hidden"  name="id" id="id" value=""/>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="form-group">
+                            <label>Título</label>
+                            <input name="title" id="title" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <label class="col-sm-2 control-label">Adicionar</label>
+                        <div class="col-sm-10">
+                            <label class="radio-inline c-radio">
+                                <input id="posinicio" type="radio" name="pos" value="0" checked="checked" />
+                                <span class="fa fa-circle"></span>Al Inicio
+                            </label>
+                            <label class="radio-inline c-radio">
+                                <input id="posfinal" type="radio" name="pos" value="1" />
+                                <span class="fa fa-circle"></span>Al Final
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="BtdAddKpi" onclick="AddKPI()">Aplicar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ 

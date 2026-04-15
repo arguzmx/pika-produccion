@@ -1,0 +1,76 @@
+﻿@using DBModelSQL.DataModel
+@{
+    Proyecto proyecto = ((Proyecto)ViewBag.SelectedProject);
+    int index = ViewBag.SelectedTab;
+}
+<br />
+<div class="row">
+    <div class="col-md-4"><h1>@proyecto.Nombre</h1></div>
+    <div class="col-md-8 pull-left">
+        <br />
+        @if (proyecto.Status == (short)ControlDefiniciones.enums.StatusProyecto.Abierto)
+        {
+            using (Html.BeginForm("CerrarProyecto", "proyectos",
+                new { area = "proyectos", IdProyecto = proyecto.IdProyecto },
+                FormMethod.Post, new { id = "frmCerrarProyecto" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger">Cerrar proyecto</button>
+            }
+        }
+        @if (proyecto.Status == (short)ControlDefiniciones.enums.StatusProyecto.Cerrado)
+        {
+            using (Html.BeginForm("AbrirProyecto", "proyectos",
+                new { area = "proyectos", IdProyecto = proyecto.IdProyecto },
+                FormMethod.Post, new { id = "frmAbrirProyecto" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-primary">Abrir proyecto</button>
+            }
+
+        }</div>
+</div>
+
+
+<div class="row pull-right">
+    @Html.ActionLink("Regresar", "Index", "proyectos", new { Area = "proyectos", IdProyecto = ((Proyecto)ViewBag.SelectedProject).IdProyecto, index = ViewBag.SelectedTab }, null)
+</div>
+<div role="tabpanel">
+    <ul class="nav nav-tabs">
+        <li class="@(index == 6 ? "active" : "")">
+            @Html.ActionLink("Asistencia", "ReporteAsistencia", "Asistencia", new { Area = "publica", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>
+        <li class="@(index == 0 ? "active" : "")">
+            @Html.ActionLink("Sitios", "Index", "sitiosLaborales", new { Area = "proyectos", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>
+        <li class="@(index == 1 ? "active" : "")">
+            @Html.ActionLink("Empleados", "EmpleadosProyecto", "Empleados", new { Area = "proyectos", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>
+        <li class="@(index == 2 ? "active" : "")">
+            @Html.ActionLink("Tipos de Lote", "TipoLotesProyecto", "Lotes", new { Area = "Operacion", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>
+        @*<li class="@(index == 3 ? "active" : "")">
+            @Html.ActionLink("Entregas", "EntregasProyecto", "proyectos", new { Area = "proyectos", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>*@
+        <li class="@(index == 4 ? "active" : "")">
+            @Html.ActionLink("Horario", "HorariosProyecto", "proyectos", new { Area = "proyectos", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>
+        <li class="@(index == 5 ? "active" : "")">
+            @Html.ActionLink("Metas producción", "Index", "MetasProduccions", new { area = "proyectos", IdProyecto = proyecto.IdProyecto }, null)
+        </li>
+        <li class="@(index == 7 ? "active" : "")">
+            @Html.ActionLink("Permisos", "Permisos", "admin", new { area = "proyectos", IdProyecto = proyecto.IdProyecto }, null)
+        </li>
+        <li class="@(index == 8 ? "active" : "")">
+            @Html.ActionLink("Plantillas", "Index", "Metadatoss", new { area = "proyectos", IdProyecto = proyecto.IdProyecto }, null)
+        </li>
+        <li class="@(index == 9 ? "active" : "")">
+            @Html.ActionLink("Configuración QA", "Index", "QAProyecto", new { area = "proyectos", IdProyecto = proyecto.IdProyecto }, null)
+        </li>
+    </ul>
+
+
+</div>
+
+
+

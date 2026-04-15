@@ -1,0 +1,291 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Operacion.ControlPanel
+@using ControlViewModel.Login
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<ListaEtapasTarea> Etapas = (List<ListaEtapasTarea>)ViewBag.Etapas;
+    List<ListaEtapasTarea> EtapasPadre = (List<ListaEtapasTarea>)ViewBag.EtapasPadre;
+    List<ListaLotesTarea> Lotes = (List<ListaLotesTarea>)ViewBag.Lotes;
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+
+}
+
+<div class="content-heading">
+    Administrador de tareas
+    <small>Gestiona las tareas en ejecución</small>
+    @Html.AntiForgeryToken()
+</div>
+
+<div class="panel-container" id="mainrow">
+    <div class="panel-left" style="width:400px;">
+        <div class="row">
+            <div class="col-lg-12">
+                <div role="tabpanel" id="tabpanel">
+                    <!-- Nav tabs-->
+                    <ul role="tablist" class="nav nav-tabs">
+                        <li role="presentation" class="active">
+                            <a href="#panelsearch" aria-controls="panelsearch" role="tab" data-toggle="tab">Búsqueda</a>
+                        </li>
+                    </ul>
+                    <!-- Tab panes-->
+                    <div class="tab-content">
+                        <div id="panelsearch" role="tabpanel" class="tab-pane active">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                    <div class="pull-left">
+                                        <button type="button" class="mb-sm btn btn-default" onclick="ClearFilter(true)">Limpiar</button>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                    <div class="pull-right">
+                                        <button type="button" class="mb-sm btn btn-warning" onclick="ApplyFilter()">Buscar</button>
+                                    </div>
+                                </div>
+                                <hr />
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label>Estado</label>
+                                    </div>
+                                    <select id="IdEstado" name="IdEstado" class="form-control">
+                                        <option value="2">En proceso</option>
+                                        <option value="0">Pendientes</option>
+                                        <option value="1">Finalizados</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    &nbsp;
+                                </div>
+                            </div>
+                            <form role="form" id="frmfilter">
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st0 st1 st2">
+                                        <div class="form-group">
+                                            <label>Etapas</label>
+                                        </div>
+                                        <select id="IdEtapaProceso" name="IdEtapaProceso[]" multiple="multiple" class="form-control" style="width:100%">
+                                            @foreach (var ep in EtapasPadre)
+                                            {
+                                                <optgroup label="@ep.Tipo">
+                                                    @foreach (var item in Etapas.Where(x => x.IdTipoLote == ep.IdTipoLote).ToList())
+                                                    {
+                                                        <option value="@item.IdEtapaProceso">@item.Etapa</option>
+                                                    }
+                                                </optgroup>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st0 st1 st2">
+                                        &nbsp;
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st0 st1 st2">
+                                        <div class="form-group">
+                                            <label>Lotes</label>
+                                        </div>
+                                        <select id="IdLote" name="IdLote[]" multiple="multiple" class="form-control" style="width:100%">
+                                            @foreach (var ep in EtapasPadre)
+                                            {
+                                                <optgroup label="@ep.Tipo">
+                                                    @foreach (var item in Lotes.Where(x => x.IdTipoLote == ep.IdTipoLote).ToList())
+                                                    {
+                                                        <option value="@item.IdLote">@item.Lote</option>
+                                                    }
+                                                </optgroup>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st1">
+                                        &nbsp;
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st1">
+                                        <div class="form-group">
+                                            <label>Personal</label>
+                                        </div>
+                                        <select id="IdEmpleado" name="IdEmpleado[]" multiple="multiple" class="form-control" style="width:100%"></select>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st1">
+                                        &nbsp;
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st1">
+                                        <div class="form-group">
+                                            <label>Caja</label>
+                                            <input type="text" name="idcaja" id="idcaja" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 st st1">
+                                        <label>Fecha</label>
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                                <div id="DTPFechaI" class="input-group date dtpick-date">
+                                                    <input type="text" id="FechaI" name="FechaI" placeholder="" class="form-control" />
+                                                    <span class="input-group-addon">
+                                                        <span class="fa fa-calendar"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                                <div id="DTPFechaF" class="input-group date dtpick-date">
+                                                    <input type="text" id="FechaF" name="FechaF" placeholder="" class="form-control" />
+                                                    <span class="input-group-addon">
+                                                        <span class="fa fa-calendar"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="splitter">
+    </div>
+
+    <div class="panel-right">
+        <div class="row">
+            <div class="col-lg-12" id="tareas">
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+
+                        <div class="col-lg-2 col-md-2 col-sm-4">
+                            <div class="text-bold" style="padding-top:5px;">
+                                Personal
+                            </div>
+                        </div>
+                        <div class="col-lg-10 col-md-10 col-sm-8">
+                            <div style="padding-top:2px;">
+                                <select id="IdEmpleadoAsignar" name="IdEmpleadoAsignar" class="form-control" style="width:100%"></select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+
+                        <div class="pull-right">
+                            <div class="btn-group ">
+                                @if (P.Escritura)
+                                {
+
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Asignar estado"
+                                            class="btn btn-default" id="BtnAsignarEstado">
+                                        <i class="fa fa-magic"></i>
+                                    </button>
+
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Asigna la tarea al usuario"
+                                            class="btn btn-default st st0 st2" id="BntAssignarTarea">
+                                        <i class="fa fa-user"></i>
+                                    </button>
+
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Finaliza las tareas seleccioandas"
+                                            class="btn btn-default st st2" id="BtnFinalizarTarea">
+                                        <i class="fa fa-archive"></i>
+                                    </button>
+                                }
+
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                        class="btn btn-default" id="BtnPickColumn">
+                                    <i class="fa fa-th"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div id="listatareas" class="col-lg-12">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "ControlPanel", new { Area = "Operacion" }, new { id = "baseurl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+    <input type="hidden" name="idproyecto" id="idproyecto" value="@ViewBag.IdProyecto" />
+</div>
+
+
+@section BodyArea {
+    <div id="modals" class="">
+        @Html.Partial("_SelectorColumnas")
+
+        <div id="stateModal" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 id="wtitle" class="modal-title"><i class="fa fa-th text-warning "></i>&nbsp;&nbsp;Cambiar a etapa</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 st st0 st1 st2">
+                                <div class="form-group">
+                                    <label>Asignar etapa</label>
+                                </div>
+                                <select id="IdNuevaEtapa" name="IdNuevaEtapa" class="form-control">
+                                    @foreach (var ep in EtapasPadre)
+                                    {
+                                        <optgroup label="@ep.Tipo">
+                                            @foreach (var item in Etapas.Where(x => x.IdTipoLote == ep.IdTipoLote).ToList())
+                                            {
+                                                <option value="@item.IdEtapaProceso">@item.Etapa</option>
+                                            }
+                                        </optgroup>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-lg-12 col-md-12 col-sm-12 st st0 st1 st2">
+                                &nbsp;
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12 st st0 st1 st2">
+                                    <span class="text-justify text-danger">Al asignar la etapa la tarea actual será cancelada y quedrá pendiente en la etapa seleccionada</span>
+                                </div>
+                            </div>
+                        </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn btn-default">Cancelar</button>
+                        <button type="button" class="btn btn-primary" id="BtnSetState">Asignar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+    @Styles.Render("~/bundles/datetimePickerCss")
+    <link href="~/Vendor/select2/dist/css/select2.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/moment")
+    @Scripts.Render("~/bundles/datetimePicker")
+    <script src="~/Vendor/select2/dist/js/select2.js"></script>
+    <script src="~/Vendor/select2/dist/js/i18n/es.js"></script>
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="~/Scripts/app/operacion/ControlPanel/controlpanel-principal.js"></script>
+    <script src="~/Scripts/app/operacion/ControlPanel/controlpanel-tareas.js"></script>
+}

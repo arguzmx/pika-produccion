@@ -1,0 +1,328 @@
+﻿@using DBModelSQL.DataModel
+@using ControlDefiniciones.enums
+@using System.Collections.Specialized
+@model List<Caja>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    EtapaProceso etapa = (EtapaProceso)ViewBag.etapa;
+    List<Caja> cajas_prod = (List<Caja>)ViewBag.cajas_prod;
+    List<Caja> cajas_error = (List<Caja>)ViewBag.cajas_error;
+    List<EstadoActualObjeto> EmpleadosProceso = (List<EstadoActualObjeto>)ViewBag.EmpleadosProceso;
+
+    int index = 0;
+    bool addCaja = false;
+    StringDictionary listaErrores = (StringDictionary)ViewBag.listaErrores;
+    string lblPendientes = "Pendientes";
+    string lblIcon = "fa-clock-o";
+    switch ((TipoEtapa)etapa.Estado)
+    {
+        case TipoEtapa.fin:
+            lblPendientes = "Finalizados";
+            lblIcon = "fa-check";
+            break;
+
+        case TipoEtapa.error:
+            lblPendientes = "Con error";
+            lblIcon = "fa-bell";
+            break;
+    }
+    List<Empleado> empleados = Angle.Models.ProcesoDigitalizacion.obtieneEmpleados();
+
+}
+
+<h2>@etapa.Etapa </h2>
+<div role="tabpanel" class="panel">
+
+    <!-- Nav tabs-->
+    <ul role="tablist" class="nav nav-tabs nav-justified">
+        <li role="presentation" class="active">
+            <a href="#home" aria-controls="home" role="tab" data-toggle="tab">
+                <em class="fa @lblIcon fa-fw"></em>&nbsp;@lblPendientes <div class="label label-danger pull-right">@Model.Count</div>
+            </a>
+        </li>
+
+
+        @if (etapa.Estado != (short)TipoEtapa.fin)
+        {
+            <li role="presentation">
+                <a href="#profile" aria-controls="profile" role="tab" data-toggle="tab">
+                    <em class="fa  fa-gear fa-fw"></em>&nbsp;En proceso  <div class="label label-danger pull-right">@cajas_prod.Count</div>
+                </a>
+            </li>
+        }
+
+
+
+        @if (ViewBag.TipoEjecucion == (short)TipoEjecucion.automatica_agente)
+        {
+            <li role="presentation">
+                <a href="#werror" aria-controls="werror" role="tab" data-toggle="tab">
+                    <em class="fa  fa-gear fa-fw"></em>&nbsp;Con errores  <div class="label label-danger pull-right">@cajas_error.Count</div>
+                </a>
+            </li>
+        }
+
+    </ul>
+    <!-- Tab panes-->
+    <div class="tab-content p0">
+        <div id="home" role="tabpanel" class="tab-pane active">
+
+            @if (Model.Count > 0)
+            {
+                <table class="table table-bordered table-hover table-striped">
+                    <tr>
+                        <th>
+                            Caja
+                        </th>
+
+                        <th></th>
+                    </tr>
+
+                    @if (Model != null)
+                    {
+                        foreach (var item in Model)
+                        {
+                            addCaja = false;
+
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CodigoInterno)
+                                </td>
+                                <td>
+                                    @{
+                                        switch ((TipoSeleccion)etapa.TipoSeleccion)
+                                        {
+                                            case TipoSeleccion.cualquiera:
+                                                addCaja = true;
+                                                break;
+                                            case TipoSeleccion.primera:
+                                                if (index == 0)
+                                                {
+                                                    addCaja = true;
+                                                }
+                                                break;
+
+                                            case TipoSeleccion.ultima:
+                                                if (index == (Model.Count - 1))
+                                                {
+                                                    addCaja = true;
+                                                }
+                                                break;
+                                        }
+
+
+                                        switch ((short)ViewBag.TipoEjecucion)
+                                        {
+                                            case (short)TipoEjecucion.sin_ejecucion:
+                                            case (short)TipoEjecucion.automatica_agente:
+                                                addCaja = false;
+                                                break;
+
+
+                                        }
+                                        if (addCaja && etapa.Estado != (short)TipoEtapa.fin)
+                                        {
+                                            <span>@Html.ActionLink("Asignar", "AsignarCaja", new { id = item.IdCaja, idetapa = etapa.IdEtapaProceso })</span>
+                                        }
+                                        index++;
+                                    }
+
+                                </td>
+                            </tr>
+                                            }
+                                        }
+
+                </table>
+                                        }
+                                        else
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-4">
+
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <h5>No hay cajas para procesar</h5>
+                                                </div>
+                                            </div>
+
+                                        }
+
+
+
+
+
+        </div>
+
+        @if (etapa.Estado != (short)TipoEtapa.fin)
+        {
+            <div id="profile" role="tabpanel" class="tab-pane">
+
+                @if (cajas_prod.Count > 0)
+                {
+                    <table class="table table-bordered table-hover table-striped">
+                        <tr>
+
+                            <th>
+                                Caja
+                            </th>
+                            <th>
+                                Asignada a
+                            </th>
+                            <th>
+                                Fecha
+                            </th>
+                            <th></th>
+                        </tr>
+
+                        @if (cajas_prod != null)
+                    {
+                        foreach (var item in cajas_prod)
+                        {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CodigoInterno)
+                                    </td>
+                                    <th>
+                                        @{
+
+                                            string nombre;
+                                            //Linea de prueba
+                                            try
+                                            {
+                                                EstadoActualObjeto ea = EmpleadosProceso.Where(x => x.IdObjetoAsociado == item.IdCaja).SingleOrDefault();
+                                                if (ea != null)
+                                                {
+                                                    nombre = empleados.Find(x => x.IdEmpleado == ea.IdEmpleado).Nombre + " " + empleados.Find(x => x.IdEmpleado == ea.IdEmpleado).Apellidos;
+                                                }
+                                                else
+                                                {
+                                                    nombre = "NULL";
+                                                }
+
+
+                                            }
+                                            catch (Exception ex)
+                                            {
+
+                                                nombre = "Desconocido " + item.IdEmpleado + "<br>" + ex.Message;
+                                            }
+
+
+                                        }
+                                        @nombre
+                                    </th>
+
+                                    <td>
+                                        @if (item.FechaAsignacion != null)
+                                        {
+                                            <span> @(((DateTime)item.FechaAsignacion).ToString("dd/MM/yyyy hh:mm:ss")) </span>
+                                        }
+                                        else
+                                        {
+                                            <span>???</span>
+                                        }
+
+
+                                    </td>
+
+                                    <td>
+                                        @if (ViewBag.TipoEjecucion == (short)TipoEjecucion.manual)
+                                        {
+                                            <span>@Html.ActionLink("Finalizar", "FinalizarCaja", new { id = item.IdCaja, idetapa = etapa.IdEtapaProceso })</span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                                                }
+                                            }
+
+                    </table>
+
+                                            }
+                                            else
+                                            {
+
+                                                <div class="row">
+                                                    <div class="col-md-4">
+
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <h5>No hay cajas en proceso</h5>
+                                                    </div>
+                                                </div>
+
+                                            }
+
+
+            </div>
+
+                                            }
+        @if (ViewBag.TipoEjecucion == (short)TipoEjecucion.automatica_agente)
+        {
+            <div id="werror" role="tabpanel" class="tab-pane">
+
+                @if (cajas_error.Count > 0)
+                {
+                    <table class="table table-bordered table-hover table-striped">
+                        <tr>
+                            <th>
+                                Caja
+                            </th>
+
+                            <th>
+                                Errores
+                            </th>
+                            <th>
+                            </th>
+                        </tr>
+
+                        @if (cajas_error != null)
+                    {
+                        foreach (var item in cajas_error)
+                        {
+                            addCaja = false;
+
+                                <tr>
+                                    <td>
+                                        @item.CodigoInterno
+                                    </td>
+                                    <td>
+                                        @if (listaErrores.ContainsKey(item.IdCaja.ToString()))
+                                        {
+                                            <span>
+                                                @Html.Raw(listaErrores[item.IdCaja.ToString()])
+                                            </span>
+                                        }
+
+                                    </td>
+                                    <td>
+                                        @Html.ActionLink("Marcar corregido", "CorregirCaja", new { id = item.IdCaja, idetapa = etapa.IdEtapaProceso })
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </table>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-md-4">
+
+                        </div>
+                        <div class="col-md-4">
+                            <h5>No hay cajas para procesar</h5>
+                        </div>
+                    </div>
+
+                }
+
+
+            </div>
+        }
+
+    </div>
+</div>

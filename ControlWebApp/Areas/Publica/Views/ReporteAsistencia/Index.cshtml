@@ -1,0 +1,157 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Publica
+@model ReporteAsistencia
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Index";
+    string hdnIdProyecto = ViewData["hdnIdProyecto"].ToString() != "" ? ViewData["hdnIdProyecto"].ToString() : "";
+    Proyecto p = (Proyecto)ViewBag.SelectedProject != null ? (Proyecto)ViewBag.SelectedProject : null;
+    bool tabs = hdnIdProyecto != "" ? true : false;
+}
+
+@if (!string.IsNullOrEmpty(hdnIdProyecto))
+{
+    @Html.Partial("~/Areas/Publica/Views/Asistencia/MenuAsistenciaProyectos.cshtml")
+}
+
+<div>
+    <div class="col-lg-6">
+        <br />
+    </div>
+    <div class="col-lg-6">
+        <div class="pull-right bottom">
+            <label class="text-warning" style="display:none" id="divResult">Seleccione un proyecto</label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    @*<div class="col-md-3"></div>*@
+    <div class="col-md-12">
+        @Html.Hidden("hdnIdProy", hdnIdProyecto)
+        @using (Html.BeginForm("DetalleReporte", "ReporteAsistencia", FormMethod.Post, new { id = "frmReporteAsistencia" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("tabs", tabs)
+            <div>
+                <div class="col-md-3">
+                    <label>Proyecto</label>
+                    @if (!string.IsNullOrEmpty(hdnIdProyecto))
+                    {
+                        <p>@p.Nombre</p>
+                        @Html.Hidden("IdProyecto", hdnIdProyecto)
+                    }
+                    else
+                    {
+                        @Html.DropDownList("IdProyecto", (SelectList)ViewData["listaProyecto"], "Todos", new { @class = "form-control" })
+                    }
+                </div>
+                <div class="col-md-3">
+                    <label>Sitio</label>
+                    @Html.DropDownList("IdSitioLaboral", (SelectList)ViewData["listaSitioLaboral"], "Todos", new { @class = "form-control" })
+                </div>
+                <div class="col-md-2">
+                    <label>Horario</label>
+                    <select class="form-control" id="IdHorarioLaboral" name="IdHorarioLaboral"><option value="0">---Horario---</option></select>
+                </div>
+                <div class="col-md-2">
+                    <label>Turno</label>
+                    <select class="form-control" id="IdTurnoHorarioLaboral" , name="IdTurnoHorarioLaboral"><option value="0">---Turno---</option></select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" id="exportDetalleReporte" class="btn btn-labeled btn-default"><span class="btn-label"><i class="fa fa-download"></i></span>Descargar</button>
+                </div>
+            </div>
+            <div>
+                <div class="col-md-3"></div>
+                <div class="col-md-3"></div>
+                <div class="col-md-2">
+                    <label>Fecha Inicio</label>
+                    @Html.TextBox("FechaInicio", ViewData["fechaInicio"] as string, "{dd/mm/yyy}", new { @class = "form-control", type = "date" })
+                </div>
+                <div class="col-md-2">
+                    <label>Fecha fin</label>
+                    @Html.TextBox("FechaFin", ViewData["fechaFin"] as string, "{dd/mm/yyy}", new { @class = "form-control", type = "date" })
+                </div>
+                <div class="col-md-2">
+                    <br />
+                    <button type="submit" id="sbtButton" class="btn btn-labeled btn-info"><span class="btn-label"><i class="fa fa-search"></i></span>&nbsp;Buscar&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+<div class="row">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Empleado</th>
+                @foreach (DiaEvento dia in Model.FechasHeader)
+                {
+                    <th>
+                        @*@dia.dayOfWeek*@ @dia.DiaActual.Date.ToShortDateString()
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.reportes != null)
+            {
+                foreach (ReporteAsistencia reporte in Model.reportes)
+                {
+                    <tr>
+                        <td>@reporte.empleado.Apellidos @reporte.empleado.Nombre</td>
+                        @foreach (DiaEvento dia in reporte.Fechas)
+                    {
+                        if (dia.IdEmpleado == reporte.empleado.IdEmpleado)
+                        {
+                                <td>
+
+                                    @if (!dia.Falta)
+                                    {
+                                        <p>
+                                            @dia.HoraLlegada.ToShortTimeString() - @dia.HoraSalida.ToShortTimeString()
+                                            @if (dia.Retardo)
+                                            {
+                                                <span><i class="fa fa-clock-o"></i></span>
+                                            }
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <p>Inasistencia</p>
+                                    }
+
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    @if (dia.NoLaborable)
+                                    {
+                                        <p class="text-muted">No laborable</p>
+                                    }
+                                    else
+                                    {
+                                        <p>Inasistencia</p>
+                                    }
+                                </td>
+                            }
+                        }
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+
+<div class="hide">
+    @Html.ActionLink("linkEmpleados", "", "Empleados", new { Area = "proyectos" }, new { id = "linkEmpleados" })
+</div>
+@section scripts{
+    <script src="~/Scripts/app/publica/ReporteAsistencia.js"></script>
+}

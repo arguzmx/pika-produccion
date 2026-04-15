@@ -1,0 +1,260 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.qa
+@using ControlViewModel.Login
+@model SeleccionQA
+@{
+    /**/
+
+    ViewBag.Title = "Muetreos de control de calidad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<SeleccionEvaluacion> l = (List<SeleccionEvaluacion>)ViewBag.Items;
+    int idx = 1;
+    List<DefectoEtapaLote> Defectos = (List<DefectoEtapaLote>)ViewBag.Defectos;
+    string Json = "";
+    int defectos = l.Where(x => x.Defecto == true).Count();
+    int limite = (int)(Math.Truncate(Model.Muestra * Model.LimiteError));
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+
+
+<div class="content-heading">
+    @Model.Nombre
+    <small>Evaluación de calidad</small>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    <input type="hidden" value="@P.ToStringVal()" id="acl" />
+    @Html.AntiForgeryToken()
+    <input type="hidden" id="idseleccion" name="idseleccion" value="@Model.Id" />
+    <input type="hidden" id="limite" name="limite" value="@limite" />
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <table style="width:100%;">
+                <tr>
+                    <td style="width:50%;"></td>
+                    <td></td>
+                </tr>
+            </table>
+            <div class="row">
+
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Mostrar</label>
+                        <select id="filtro" name="filtro" class="form-control" onchange="SetFilter()">
+                            <option value="0">Todos</option>
+                            <option value="1">Pendientes</option>
+                            <option value="2">Evaluados</option>
+                            <option value="3">Evaluados con defectos</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <table class="form-group">
+                            <tr>
+                                <td>
+                                    <strong>Elementos mostrados</strong>
+                                </td>
+                                <td style="padding:10px;font-weight:bolder;">
+                                    <div class="text-danger" id="total">@l.Count.ToString()</div>
+                                </td>
+                                <td>
+                                    <strong>Defectos</strong>
+                                </td>
+                                <td style="padding:10px;font-weight:bolder;">
+                                    <div class="text-danger" id="totald">@defectos.ToString()</div>
+                                </td>
+                                <td>
+                                    <strong>&nbsp;el límite es&nbsp;</strong>
+                                </td>
+                                <td style="padding:10px;font-weight:bolder;">
+                                    <div class="text-danger">@limite</div>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+                <div class="col-lg-4">
+                    <div class="pull-right">
+                        <table>
+                            <tr>
+                                <td>
+                                    <div class="form-group">
+                                        <label>&nbsp;</label>
+                                        <a href="#" onclick="EndEval()" class="btn btn-default form-control">Regresar</a>
+                                    </div>
+                                </td>
+                                <td style="padding-left:5px;">
+                                    <div class="form-group">
+                                        <label>&nbsp;</label>
+                                        <a href="#" onclick="PostEvaluacion(false, false)" class="btn btn-info form-control">Guardar</a>
+                                    </div>
+                                </td>
+                                <td style="padding-left:5px;">
+                                    <div class="form-group" id="btnfinalizar">
+                                        <label>&nbsp;</label>
+                                        <a href="#" onclick="PostEvaluacion(true, false)" class="btn btn-info form-control">Finalizar</a>
+                                    </div>
+                                    <div class="form-group" id="btnrechazar" style="display:none;">
+                                        <label>&nbsp;</label>
+                                        <a href="#" onclick="PostEvaluacion(true, true)" class="btn btn-danger form-control">Rechazar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    &nbsp;
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div id="evaluacion">
+                        <table class="table table-bordered table-responsive table-striped">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Caja
+                                    </th>
+                                    <th>
+                                        Expediente
+                                    </th>
+                                    <th>
+                                        Defectos
+                                    </th>
+                                    <th>
+                                        Revisado
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (SeleccionEvaluacion e in l)
+                                {
+                                    string esdefecto = "";
+                                    if ((e.Defectos.Count > 0) || (!string.IsNullOrEmpty(e.Comentario)))
+                                    {
+                                        esdefecto = "QAError";
+                                    }
+
+                                    Json += "{'Id':" + e.Id.ToString() + ", 'Defecto':" + ((e.Defecto) ? "1" : "0") + ", 'Finalizado':" + ((e.Finalizado) ? "1" : "0") + "},";
+
+                                    string rid = "rdefecto-" + e.Id.ToString();
+                                    <tr class="rowdefecto @esdefecto" style="vertical-align:top;" id="@rid">
+                                        <td style="width:20%">
+                                            @e.Caja
+                                        </td>
+                                        <td style="width:20%">
+                                            @e.Expediente
+                                        </td>
+                                        <td>
+                                            @{
+                                                string id = "defecto-" + e.Id;
+
+
+                                                foreach (DefectoEtapaLote d in Defectos)
+                                                {
+                                                    string chk = "";
+                                                    if (e.Defectos.Where(x => x.DefectoEtapaLoteId == d.Id).Count() > 0)
+                                                    {
+                                                        chk = "checked";
+                                                    }
+                                                    id = "defecto-" + e.Id + "-" + d.Id;
+                                                    <table style="width:100%;">
+                                                        <tr>
+                                                            <td style="width:5%;">
+                                                                <div class="checkbox c-checkbox">
+                                                                    <label>
+                                                                        <input type="checkbox" @chk name="@id" id="@id" onchange="SetDefecto('@rid','@id', '@e.Id', '@d.Id')" />
+                                                                        <span class="fa fa-times"></span>
+                                                                    </label>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                &nbsp;@d.Nombre
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+
+                                                }
+
+                                                id = "defecto-" + e.Id + "-0";
+                                                <span>
+                                                    <textarea name="@id" id="@id" onblur="SetDefectoOtro('@id')" class="form-control">@e.Comentario</textarea>
+                                                </span>
+
+                                            }
+
+                                        </td>
+                                        <td style="text-align:center;">
+                                            @{
+                                                string itemid = "item-" + e.Id;
+                                                string revisado = "";
+                                                if (e.Finalizado) { revisado = "checked"; }
+
+                                                <div class="checkbox c-checkbox">
+                                                    <label>
+                                                        <input type="checkbox" class="text-success" @revisado name="@itemid" id="@itemid" onchange="SetReview('@rid','@itemid')" />
+                                                        <span class="fa fa-times"></span>
+                                                    </label>
+                                                </div>
+
+                                                idx++;
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            @{
+                                Json = "[" + Json.TrimEnd(',') + "]";
+
+                                <span><input type="hidden" id="json" name="json" value="@Html.Raw(Json)" /></span>
+
+                            }
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+
+
+
+
+@section Scripts{
+
+    <script src="~/Scripts/app/qa/evalqa.js?v1.1.002"></script>
+
+}
+
+
+@section Styles {
+
+    <style>
+        .QAError {
+            font-weight: bolder;
+            color: red;
+        }
+
+        .QAHide {
+            display: none;
+        }
+    </style>
+
+}

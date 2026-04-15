@@ -1,0 +1,138 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.PlantillaMetadatos
+@using ControlDefiniciones.PantillaMetadatos
+@model DBModelSQL.DataModel.PlantillaMetadatos
+
+@{
+    ViewBag.Title = "Añadir datos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string formato = "Tipo de dato (Formato requerido) [TAB] Tipo de dato (Formato requerido) [TAB]  Tipo de dato (Formato requerido) [TAB]... \n";
+    if (Model.CampoPlantillaMetadatos != null)
+    {
+
+        var primerCampo = Model.CampoPlantillaMetadatos.FirstOrDefault();
+        if (primerCampo != null)
+        {
+            formato += primerCampo.Nombre;
+            Model.CampoPlantillaMetadatos.Remove(primerCampo);
+
+            foreach (CampoPlantillaMetadatos campo in Model.CampoPlantillaMetadatos)
+            {
+                formato += "\t" + campo.Nombre;
+            }
+
+            formato += "\n" + ListaTipoDatoCampo.getNombrePorTipo(primerCampo.TipoDato);
+            foreach (CampoPlantillaMetadatos campo in Model.CampoPlantillaMetadatos)
+            {
+                if (campo.TipoDato == (short)TipoDatoCampo.lista)
+                {
+                    formato += "\tLista(Elemento 1, Elemento 2, Elemento 3, ..., Elemento X)";
+                }
+                else if (campo.TipoDato == (short)TipoDatoCampo.fecha)
+                {
+                    formato += "\tFecha(yyyy-MM-dd)";
+                }
+                else if (campo.TipoDato == (short)TipoDatoCampo.fechahora)
+                {
+                    formato += "\tFecha Hora(yyyy-MM-dd HH:mm)";
+                }
+                else if (campo.TipoDato == (short)TipoDatoCampo.hora)
+                {
+                    formato += "\thora(HH:mm)";
+                }
+                else if (campo.TipoDato == (short)TipoDatoCampo.booleano)
+                {
+                    formato += "\tLógico(0 ó 1)";
+                }
+                else
+                {
+                    formato += "\t" + ListaTipoDatoCampo.getNombrePorTipo(campo.TipoDato);
+                }
+            }
+        }
+    }
+}
+
+<h2>Crear entradas de</h2>
+<h3 id="nombrePlantilla">@Model.Nombre</h3>
+
+@if (ViewBag.LineasConError == "exito")
+{
+    <h4 class="text-success" id="hResult">Datos añadidos correctamente.</h4>
+}
+
+
+@using (Html.BeginForm("DataUpload", "Metadatoss", FormMethod.Post, new { id = "frmDataUpload"}))
+{
+    @Html.AntiForgeryToken()
+    <div>
+        <h4>Datos</h4>
+        <hr />
+        <div class="row">
+            <div class="col-lg-10">
+                <div class="col-lg-6">
+                    <label>Plantilla</label>
+                    <select id="IdPlantillaMetadatos" name="IdPlantillaMetadatos" class="form-control">
+                    </select>
+                </div>
+                <div class="col-lg-6">
+                    <label>Lote</label>
+                    <select id="IdLote" name="IdLote" class="form-control">
+                        <option>--Sin Lote--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <br />
+                <button type="button" id="btnDescargarFormato" class="btn btn-labeled btn-default"><span class="btn-label"><i class="fa fa-download"></i></span>Descargar formato</button>
+            </div>
+        </div>
+        <div class="row">
+            @*@ViewData["cookieIdProyecto2"]
+            @ViewData["cookieIdTipoLote2"]
+            @Html.Hidden("IdProyecto", ViewData["cookieIdProyecto2"])
+            @Html.Hidden("IdTipoLote", ViewData["cookieIdTipoLote2"])*@
+            <div style="display:none">
+               
+                @*@Html.HiddenFor(x => x.IdPlantillaMetadatos);*@
+            </div>
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+                <p>Copie y pegue de Excel con el formato mostrado para cada renglón</p>
+            </div>
+            
+            <div class="form-group">
+                @Html.Label("", new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextArea("listado", new { rows = 15, @class = "form-control", placeholder = formato })
+                    <p class="pull-right"><span style="font-size:0.8em;">Puede agrandar el área de texto estirando desde la esquina inferior derecha</span></p>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" id="btnCreate" value="Create" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+<div class="hide">
+    @Html.ActionLink("Regresar", "ElementosLote", new { id = Model.IdPlantillaMetadatos })
+    @Html.ActionLink("Consulta", "obtieneLotes", "ElementosEtapa", new { area = "Operacion" } ,new { id = "linkObtieneLotes" })
+    @Html.ActionLink("Consulta", "obtieneLotesDelTipo", "ElementosEtapa", new { area = "Operacion" }, new { id = "linkobtieneLotesDelTipo" })
+    @Html.ActionLink("plantillas", "obtienePlantillas", "Metadatoss", null, new { id = "linkObtienePlantillas"})
+    @Html.ActionLink("DataUpload", "DataUpload", "Metadatoss", new { id = 0}, new { id = "linkDataUpload"})
+    @Html.ActionLink("Metadatos", "", "Metadatoss", null, new { id = "linkMetadatos" })
+    @Html.Hidden("vbIdProyecto", ViewData["vbIdProyecto"])
+    @Html.Hidden("vbIdPlantilla", ViewData["vbIdPlantilla"])
+    @Html.Hidden("vbIdTipoLote", ViewData["vbIdTipoLote"])
+    @Html.Hidden("vbIdLote", ViewData["vbIdLote"])
+</div>
+@section Scripts {
+    <script src="~/Scripts/app/operacion/LoteItems.js"></script>
+    <script src="~/Scripts/app/proyectos/Metadatos/DataUpload.js"></script>
+}

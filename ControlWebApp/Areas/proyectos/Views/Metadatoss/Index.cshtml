@@ -1,0 +1,178 @@
+﻿@model ControlViewModel.PlantillaMetadatos.ModeloMetadatos
+@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    Proyecto p = (Proyecto)ViewBag.SelectedProject != null ? (Proyecto)ViewBag.SelectedProject : null;
+}
+
+@if (p != null)
+{
+    @Html.Partial("~/Areas/Proyectos/Views/proyectos/MenuProyectos.cshtml")
+    <br /><br />
+}
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div id="cache"></div>
+    <div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        @if (p == null)
+                        {
+                            <h3>Plantillas <small>Define las plantillas del sistema</small></h3>
+                        }
+                        <div class="ibox-tools lockinput">
+
+                        </div>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row" id="WaitTipoModelo" style="display:none;">
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-4 b-r">
+                                <div id="ZonaPlantillaMetadatos">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div id="FormaPlantillaMetadatos">
+                                                @Html.Partial("_FormaPlantillaMetadatos", Model.PlantillaMetadatos)
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="pull-right">
+                                                @*<a class="ladda-button btn btn-anteponer-posponer btn-bitbucket" data-style="expand-right" id="btnAnteponerTipoModelo" data-toggle="tooltip" data-placement="bottom" title="Anteponer">
+                                                        <i class="fa fa-arrow-up"></i>
+                                                    </a>
+                                                    <a class="ladda-button btn btn-anteponer-posponer btn-bitbucket" data-style="expand-right" id="btnPosponerTipoModelo" data-toggle="tooltip" data-placement="bottom" title="Posponer">
+                                                        <i class="fa fa-arrow-down"></i>
+                                                    </a>*@
+                                                <a class="ladda-button btn btn-bitbucket btn-success" data-style="expand-right" id="btnUpdatePlantilla" data-toggle="tooltip" data-placement="bottom" title="Guardar cambios en plantilla">
+                                                    <i class="fa fa-check"></i>
+                                                </a>
+                                                <a class="ladda-button btn btn-bitbucket btn-primary" data-style="expand-right" id="btnAddPlantilla" data-toggle="tooltip" data-placement="bottom" title="Agregar plantilla">
+                                                    <i class="fa fa-plus"></i>
+                                                </a>
+                                                <a class="ladda-button btn btn-bitbucket btn-warning" data-style="expand-right" id="btnDeletePlantilla" data-toggle="tooltip" data-placement="bottom" title="Eliminar plantilla">
+                                                    <i class="fa fa-minus"></i>
+                                                </a>
+                                                <a class="ladda-button btn btn-bitbucket btn-danger" data-style="expand-right" id="btnEditPlantilla" data-toggle="tooltip" data-placement="bottom" title="Modificar plantilla">
+                                                    <i class="fa fa-pencil"></i>
+                                                </a>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div id="divListaPlantillas">
+                                                @Html.Partial("_ListaPlantillaMetadatos", Model.ListaPlantillaMetadatos)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8">
+                                <div class="tabs-container">
+                                    <ul class="nav nav-tabs">
+                                        <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">Datos</a></li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div id="tab-1" class="tab-pane active">
+                                            <div class="panel-body">
+                                                <div class="row">
+                                                    <div id="ZonaMetadatos">
+                                                        <div class="col-lg-5">
+
+                                                            <div class="col-sm-12">
+                                                                <div id="divFormCampoMetadato">
+                                                                    @Html.Partial("_FormaCampoMetadato", Model.CampoMetadato)
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12">
+                                                                <div class="pull-right">
+                                                                    <a class="ladda-button btn btn-bitbucket" data-style="expand-right" id="btnAnteponerCampo" data-toggle="tooltip" data-placement="bottom" title="Anteponer campo">
+                                                                        <i class="fa fa-arrow-up"></i>
+                                                                    </a>
+                                                                    <a class="ladda-button btn btn-bitbucket" data-style="expand-right" id="btnPosponerCampo" data-toggle="tooltip" data-placement="bottom" title="Posponer campo">
+                                                                        <i class="fa fa-arrow-down"></i>
+                                                                    </a>
+                                                                    <a class="ladda-button btn btn-bitbucket btn-success" data-style="expand-right" id="btnUpdateCampo" data-toggle="tooltip" data-placement="bottom" title="Guardar cambios en campo">
+                                                                        <i class="fa fa-check"></i>
+                                                                    </a>
+                                                                    <a class="ladda-button btn btn-bitbucket btn-primary" data-style="expand-right" id="btnAddCampo" data-toggle="tooltip" data-placement="bottom" title="Agregar campo">
+                                                                        <i class="fa fa-plus"></i>
+                                                                    </a>
+                                                                    <a class="ladda-button btn btn-bitbucket btn-warning" data-style="expand-right" id="btnDeleteCampo" data-toggle="tooltip" data-placement="bottom" title="Eliminar campo">
+                                                                        <i class="fa fa-minus"></i>
+                                                                    </a>
+                                                                    <a class="ladda-button btn btn-bitbucket btn-danger" data-style="expand-right" id="btnEditCampo" data-toggle="tooltip" data-placement="bottom" title="Modificar campo">
+                                                                        <i class="fa fa-pencil"></i>
+                                                                    </a>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-7" id="divListaCamposPlantilla">
+                                                            @Html.Partial("_ListaCamposPlantilla", new List<DBModelSQL.DataModel.CampoPlantillaMetadatos>())
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+
+                            <div class="col-lg-12">
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+
+<div class="hide">
+    @Html.ActionLink("UrlMetadatos", "", "Metadatoss", null, new { id = "linkMetadatos" })
+</div>
+@section styles{
+    @Styles.Render("~/plugins/laddaStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    <link href="~/Content/plugins/datetimepicker/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <link href="~/Content/plugins/toastr/toastr.min.css" rel="stylesheet" />
+<link href="~/Content/plugins/sweetalert/sweetalert.css" rel="stylesheet" />
+}
+
+
+
+
+@section scripts{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    @Scripts.Render("~/plugins/ladda")
+    @Scripts.Render("~/plugins/dataTables")
+    <script src="~/Scripts/plugins/sweetalert/sweetalert.min.js"></script>
+    <script src="~/Scripts/app/comunes/CRUDAjaxHelper.js"></script>
+    <script src="~/Scripts/plugins/datetimepicker/moment-with-locales.min.js"></script>
+    <script src="~/Scripts/plugins/datetimepicker/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/Scripts/plugins/toastr/toastr.min.js"></script>
+    <script src="~/Scripts/app/proyectos/Metadatos/ControladorPlantillaMetadato.js"></script>
+    <script src="~/Scripts/app/proyectos/Metadatos/ControladorCampoPlantilla.js"></script>
+}

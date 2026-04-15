@@ -1,0 +1,40 @@
+<!-- START Off Sidebar (right)-->
+<nav>
+   <div role="tabpanel">
+      <!-- Nav tabs-->
+      <ul role="tablist" class="nav nav-tabs nav-justified">
+         <li role="presentation" class="active">
+            <a href="#app-settings" aria-controls="app-settings" role="tab" data-toggle="tab">
+               <em class="fa fa-wrench fa-lg"></em>
+            </a>
+         </li>
+      </ul>
+      <!-- Tab panes-->
+      <div class="tab-content">
+          <div id="app-settings" role="tabpanel" class="tab-pane fade in active">
+              <h3 class="text-center text-thin">Configuración</h3>
+              <div class="p">
+                  <h4 class="text-muted text-thin">Proyecto</h4>
+                  <select name="GlobalProjectId" id="GlobalProjectId" class="form-control" onchange="GetTipoLote(this)"></select>
+              </div>
+              <div class="p">
+                  <h4 class="text-muted text-thin">Tipo de lote</h4>
+                  <select name="GlobalLoteId" id="GlobalLoteId" class="form-control"></select>
+
+                  <div class="row p">
+                      <div class="col-sm-6 col-lg-6 col-md-6 col-xs-6 ">
+
+
+                      </div>
+                      <div class="col-sm-6 col-lg-6 col-md-6 col-xs-6">
+                          <btn class="btn btn-danger  pull-right" onclick="UpdateProjectCookies()">Actualizar</btn>
+
+                      </div>
+                  </div>
+              </div>
+
+          </div>
+      </div>
+   </div>
+</nav>
+<!-- END Off Sidebar (right)-->

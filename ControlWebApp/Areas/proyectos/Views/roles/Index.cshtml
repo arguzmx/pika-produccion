@@ -1,0 +1,127 @@
+﻿@using ControlViewModel.Login
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+
+    <div class="content-heading">
+        Roles
+        <small>Administra los roles del sistema</small>
+        @Html.AntiForgeryToken()
+        <input type="hidden" value="@P.ToStringVal()" id="acl" />
+    </div>
+
+<div class="panel-container" id="mainrow">
+    <div class="panel-left">
+        <div class="row">
+            <div class=" col-lg-12 col-md-12 col-sm-12">
+                <!-- Nav tabs-->
+                <ul role="tablist" class="nav nav-tabs">
+                    <li role="presentation" class="active">
+                        <a href="#panelsearch" aria-controls="panelsearch" role="tab" data-toggle="tab">Búsqueda</a>
+                    </li>
+                </ul>
+                <!-- Tab panes-->
+                <div class="tab-content">
+                    <div id="panelsearch" role="tab" class="tab-pane active">
+                        <form role="form" id="frmfilter">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-12 col-sm-12">
+                                    <div class="pull-left">
+                                        <button type="button" class="mb-sm btn btn-default" onclick="ClearFilter()">Limpiar</button>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-12 col-sm-12">
+                                    <div class="pull-right">
+                                        <button type="button" class="mb-sm btn btn-warning" onclick="ApplyFilter()">Bucar</button>
+                                    </div>
+                                </div>
+                                <hr />
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label>Texto</label>
+                                        <input type="text" name="SContenido" id="SContenido" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="splitter"></div>
+    <div class="panel-right">
+        <div class="" id="roles">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                &nbsp;
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="pull-right">
+                    <div class="btn-group">
+                        @if (P.Escritura)
+                        {
+                            <button type="button"
+                                    data-toggle="tooltip" data-placement="top" title="Añade nuevo rol"
+                                    class="btn btn-default" id="BtnAddRol">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                            <button type="button"
+                                    data-toggle="tooltip" data-placement="top" title="Editar el rol seleccionado"
+                                    class="btn btn-default" id="BtnEditRol">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                        }
+                        @if (P.Eliminacion)
+                        {
+                            <button type="button"
+                                    data-toggle="tooltip" data-placement="top" title="Eliminar los lotes seleccionados"
+                                    class="btn btn-default" id="BtnDelRol">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+            <div class="" id="listaRoles">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "roles", new { Area = "proyectos" }, new { id = "baseurl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+</div>
+
+@section BodyArea {
+    <div id="modals" class="">
+        @Html.Partial("_EditorRoles")
+    </div>
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/moment")
+
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+
+    <script src="~/Scripts/app/proyectos/roles/roles-principal.js"></script>
+    <script src="~/Scripts/app/proyectos/roles/roles-grid.js"></script>
+
+
+}

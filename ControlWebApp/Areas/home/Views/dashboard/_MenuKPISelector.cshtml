@@ -1,0 +1,126 @@
+﻿@using DBModelSQL.DataModel
+@using DBModelSQL.DataModel.kpi
+@model List<IndicatorType>
+@{
+
+    string FirstType = "";
+}
+
+
+@if (Model.Count > 0)
+{
+               <div id="kpiselector">
+                   <select class="form-control" name="kpiselect" id="kpiselect">
+                       @foreach (var type in Model)
+                       {
+                       if (type.Indicators.Count > 0)
+                       {
+                       if (FirstType == "") {
+                       FirstType = type.Id;
+                       }
+
+                       <option value="@type.Id">@type.Name</option>
+                       }
+                       }
+                   </select>
+
+
+                   @foreach (var type in Model)
+                   {
+                   string DivName = "type-" + type.Id;
+                   string visible = type.Id == FirstType ? "" : "style='display:none;'";
+
+                  
+
+                   <div id="@DivName" @Html.Raw(visible) class="kpiitem">
+
+                       @foreach (var indicator in type.Indicators)
+                       {
+                           string idvisible = "";
+                           string url = indicator.Area + "/" + indicator.Controller + "/" + indicator.Method;
+                           string hname = "kpiselector-" + indicator.Id;
+
+                           string icono = "fa-line-chart";
+                           switch(indicator.ChartTypeId){
+                               case "labels":
+                                   icono="fa-tags";
+                                   break;
+
+                               case "knobs":
+                                   icono="fa-circle-o";
+                                   break;
+
+                               case "bars-categories":
+                               case "bars-stacked":
+                                   icono="fa-bar-chart";
+                                   break;
+
+                               case "lines":
+                                   icono="fa-line-chart";
+                                   break;
+
+                               case "table":
+                                   icono="fa-table";
+                                   break;
+
+                               case "doughnut":
+                                   icono="fa-circle-o";
+                                   break;
+
+
+                                case "pay":
+                                   icono="fa-pie-chart";
+                                   break;
+
+
+                               case "pivot":
+                                   icono = "fa-indent";
+                                   break;
+
+                               case "pie":
+                                   icono="fa-pie-chart";
+                                   break;
+
+
+                           }
+
+                       <a href="#" class="list-group-item kpi" @Html.Raw(idvisible) id="@hname" name="@hname" onclick="AddWidgetFromSelector('@indicator.Id','@indicator.Name')"
+                          data-content="@url" data-ajaxurl="@indicator.JSONDataURl" data-configurl="@indicator.UIConfigURL" data-charttype="@indicator.ChartTypeId">
+                           <div class="media-box">
+                               <div class="pull-left">
+                                   <em class="fa @icono fa-2x text-success"></em>
+                               </div>
+                               <div class="media-box-body clearfix">
+                                   <p class="m0">@indicator.Name</p>
+                                   <p class="m0 text-muted">
+                                       <small>@indicator.Description</small>
+                                   </p>
+                               </div>
+                           </div>
+                       </a>
+
+                       }
+
+                   </div>
+
+                   }
+               </div>
+}
+else
+{
+    <a href="#" class="list-group-item">
+        <div class="media-box">
+            <div class="pull-left">
+                <em class="fa fa-envelope fa-2x text-warning"></em>
+            </div>
+            <div class="media-box-body clearfix">
+                <p class="m0">No hay indicadores</p>
+                <p class="m0 text-muted">
+                    <small>No hay indicadores disponibles para mostrar</small>
+                </p>
+            </div>
+        </div>
+    </a>
+
+
+}

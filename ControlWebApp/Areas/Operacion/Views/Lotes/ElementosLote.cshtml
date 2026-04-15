@@ -1,0 +1,203 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<DBModelSQL.DataModel.VistaResumenLote>
+
+@{
+    ViewBag.Title = "ElementosLote";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    Lote lote = (Lote)ViewBag.Lote;
+    List<string> Cajas = new List<string>();
+    string CajaName = "";
+
+    foreach (Caja item in ((List<Caja>)ViewBag.Cajas))
+    {
+        if (Cajas.IndexOf(item.CodigoInterno) < 0)
+        {
+            Cajas.Add(item.CodigoInterno);
+        }
+    }
+
+    if (Cajas.Count > 0)
+    {
+        CajaName = Cajas[0];
+    }
+    int repetidas = (int)ViewBag.repetidas;
+}
+
+<h2>Lote: @lote.Nombre</h2>
+
+
+<div class="row" id="formone">
+
+
+    <div style="display:none">
+        @Html.ActionLink("Añadir Cajas", "AddCajasLote", "Lotes",new { id = @lote.IdLote }, new { id = "linkaddcaja" })
+        |
+        @Html.ActionLink("Añadir Expedientes", "AddElementosLote", "Lotes", new {  id = @lote.IdLote }, new { id = "linkaddexp" })
+        |
+        @Html.ActionLink("Exportar", "ExportElementosLote","Lotes", new { id = @lote.IdLote }, new { id = "linkexport" })
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            @using (Html.BeginForm("RenameCaja", "Lotes", FormMethod.Post, new { id = "frmcaja", name = "frmcaja" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="IdLote" id="IdLote" value="@lote.IdLote" />
+                <input type="hidden" name="rep" id="rep" value="@repetidas" />
+                <input type="hidden" name="op" id="op" value="" />
+                <input type="hidden" name="task" id="task" value="@((string)ViewBag.task)" />
+
+                <div class="col-lg-4">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <button class="btn btn-default btn-block" id="btnaddcajas">
+                                <i class="fa fa-archive"></i>&nbsp;&nbsp;Añadir cajas&nbsp;
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-6">
+                        <div class="form-group">
+
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-default ">
+                                    <i class="fa fa-file"></i>&nbsp;&nbsp;Expedientes&nbsp;
+                                </button>
+                                <button type="button" data-toggle="dropdown" class="btn dropdown-toggle btn-default">
+                                    <span class="caret"></span>
+                                    <span class="sr-only">default</span>
+                                </button>
+                                <ul role="menu" class="dropdown-menu">
+                                    <li>
+                                        <a href="#" id="btnaddboxexp">Añadir a la caja</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" id="btnaddexp">Añadir desde lista</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <button class="btn btn-default btn-block" id="btnexport">
+                                <i class="fa fa-download"></i>&nbsp;&nbsp;Exportar&nbsp;
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <button class="btn btn-block btn-flat" id="btnboxtitle">
+                            <span class="text-bold la-3x">Caja</span>
+                        </button>
+                        <select id="caja" name="caja" class="form-control" onchange="showCaja()">
+                            @foreach (Caja item in ((List<Caja>)ViewBag.Cajas))
+                            {
+                                <option value="@item.IdCaja">@item.CodigoInterno</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <button class="btn btn-primary btn-block" type="submit">
+                            <i class="fa fa-check"></i>&nbsp;&nbsp;Renombrar&nbsp;
+                        </button>
+                        <input type="text" id="newname" name="newname" class="form-control" value="@CajaName" />
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="form-group">
+                        <button class="btn btn-danger btn-block" id="btndelcaja">
+                            <i class="fa fa-archive"></i>&nbsp;&nbsp;Eliminar caja&nbsp;
+                        </button>
+
+                    </div>
+                    <div class="form-group">
+                        <button class="btn btn-danger btn-block" id="btndelexps">
+                            <i class="fa fa-file"></i>&nbsp;&nbsp;Eliminar expedientes&nbsp;
+                        </button>
+
+                    </div>
+                </div>
+
+
+
+
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div id="infocaja">
+            @if (Cajas.Count > 0)
+            {
+                @Html.Partial("CajaElementoLote", Model)
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/app/operacion/elementoslote.js"></script>
+
+
+
+}
+
+<div>
+    @Html.ActionLink("Regresar", "Index")
+</div>
+
+@section BodyArea {
+    <div id="modelAddExpe" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 id="modelAddExpeLabel" class="modal-title">Añadir expdientes a </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+
+
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Expediente inicial</label>
+                                    <input type="number" id="expini" min="1" class="form-control" />
+                                </div>
+
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Expediente final</label>
+                                    <input type="number" id="expfin" min="1" class="form-control" />
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn btn-default">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnaddexp">Crear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+

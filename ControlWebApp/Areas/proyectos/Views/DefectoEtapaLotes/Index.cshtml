@@ -1,0 +1,64 @@
+﻿@model IEnumerable<DBModelSQL.DataModel.DefectoEtapaLote>
+@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    EtapaProceso etapa = (EtapaProceso)ViewData["etapa"];
+}
+
+<h2>Defectos posibles para <span class="text-danger">@etapa.Etapa</span></h2>
+
+<p>
+    @Html.ActionLink("Crear", "Create" , "DefectoEtapaLotes", new { area = "proyectos" , l = ViewData["idlote"], p = ViewData["idetapa"] }, new { })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Severidad)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                @switch (item.Severidad)
+                {
+                    case 0:
+                        <span>Baja</span>
+                        break;
+
+                    case 5:
+                        <span>Media</span>
+                        break;
+
+
+                    case 10:
+                        <span>Alta</span>
+                        break;
+                }
+            </td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { id = item.Id }) |
+                @Html.ActionLink("Eliminar", "Delete", new { id = item.Id })
+            </td>
+        </tr>
+    }
+
+</table>
+<p>
+    @Html.ActionLink("Regresar", "Index", "Workflow", new { area = "proyectos", id = ViewData["idlote"] }, new { })
+</p>

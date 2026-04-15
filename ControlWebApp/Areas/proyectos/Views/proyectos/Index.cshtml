@@ -1,0 +1,199 @@
+﻿@using ControlViewModel.Login
+@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+
+<div class="content-heading">
+    Proyectos
+    <small>Administra los proyectos del sistema</small>
+    @Html.AntiForgeryToken()
+    <input type="hidden" value="@P.ToStringVal()" id="acl" />
+</div>
+
+<div class="panel-container" id="mainrow">
+    <div class="panel-left">
+        <div class="row">
+            <div class="col-lg-12">
+                <div role="tabpanel" id="tabpanel">
+                    <!-- Nav tabs-->
+                    <ul role="tablist" class="nav nav-tabs">
+                        <li role="presentation" class="active">
+                            <a href="#panelsearch" aria-controls="panelsearch" role="tab" data-toggle="tab">Búsqueda</a>
+                        </li>
+                    </ul>
+                    <!-- Tab panes-->
+                    <div class="tab-content">
+                        <div id="panelsearch" role="tabpanel" class="tab-pane active">
+                            <form role="form" id="frmfilter">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-left">
+                                            <button type="button" class="mb-sm btn btn-default" onclick="ClearFilter()">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-right">
+                                            <button type="button" class="mb-sm btn btn-warning" onclick="ApplyFilter()">Bucar</button>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Texto</label>
+                                            <input type="text" name="SContenido" id="SContenido" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+
+                                        <label>Fecha de creación</label>
+
+                                        <div id="SFechaC" class="input-group date dtpick-date">
+                                            <input type="text" id="FechaC" name="FechaC" placeholder="" class="form-control" />
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    @*<div class="col-lg-12 col-md-12 col-sm-12">
+
+                                            <label>Fecha Inicial</label>
+
+                                            <div id="SFechaI" class="input-group date dtpick-date">
+                                                <input type="text" id="FechaI" name="FechaI" placeholder="" class="form-control" />
+                                                <span class="input-group-addon">
+                                                    <span class="fa fa-calendar"></span>
+                                                </span>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="col-lg-12 col-md-12 col-sm-12">
+
+                                            <label>Fecha Final</label>
+
+                                            <div id="SFechaF" class="input-group date dtpick-date">
+                                                <input type="text" id="FechaF" name="FechaF" placeholder="" class="form-control" />
+                                                <span class="input-group-addon">
+                                                    <span class="fa fa-calendar"></span>
+                                                </span>
+                                            </div>
+
+
+                                        </div>*@
+                                </div>
+                                <div class="row">
+                                    <div class="form-group">
+                                        <div class="checkbox c-checkbox" style="padding-left:20px;">
+                                            <label>
+                                                <input type="checkbox" checked name="SStatus" id="SStatus" />
+                                                <span class="fa fa-check"></span><label for="SStatus" class="text-bold">Abierto</label>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="splitter">
+    </div>
+
+    <div class="panel-right">
+        <div class="row">
+            <div class="col-lg-12" id="proyectos">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 col-sm-12">
+                        &nbsp;
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12">
+                        <div class="pull-right">
+                            <div class="btn-group">
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Detalles del proyecto"
+                                        class="btn btn-default" id="BtnDetailsProyecto">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="btn-group">
+                                @if (P.Escritura)
+                                {
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Añade nuevo proyecto"
+                                            class="btn btn-default" id="BtnAddProyecto">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Editar el proyecto seleccionado"
+                                            class="btn btn-default" id="BtnEditProyecto">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                }
+                                @if (P.Eliminacion)
+                                {
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Eliminar los proyectos seleccionados"
+                                            class="btn btn-default" id="BtnDelProyecto">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                }
+
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                        class="btn btn-default" id="BtnPickColumn">
+                                    <i class="fa fa-th"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="listaProyectos" class="col-lg-12">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "proyectos", new { Area = "proyectos" }, new { id = "baseurl" })
+    @Html.ActionLink("Detalles", "ReporteAsistencia", "Asistencia", new { Area = "publica" }, new { id = "detailsUrl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+</div>
+
+
+@section BodyArea {
+    <div id="modals" class="">
+        @Html.Partial("_EditorProyectos", new Proyecto())
+        @Html.Partial("_SelectorColumnasProyectos")
+    </div>
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+    @Styles.Render("~/bundles/datetimePickerCss")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/moment")
+    @Scripts.Render("~/bundles/datetimePicker")
+
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+
+    <script src="~/Scripts/app/proyectos/proyectos/proyectos-principal.js"></script>
+    <script src="~/Scripts/app/proyectos/proyectos/proyectos-grid.js"></script>
+}

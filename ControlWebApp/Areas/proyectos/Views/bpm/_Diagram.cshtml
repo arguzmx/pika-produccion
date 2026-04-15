@@ -1,0 +1,63 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Hello World</title>
+
+    <!-- required modeler styles -->
+    <link rel="stylesheet" href="https://unpkg.com/bpmn-js@4.0.1/dist/assets/diagram-js.css">
+    <link rel="stylesheet" href="https://unpkg.com/bpmn-js@4.0.1/dist/assets/bpmn-font/css/bpmn.css">
+    <link href="~/Scripts/app/bpm/bpm-addons.css" rel="stylesheet" />
+
+    <!-- modeler distro -->
+    <script src="https://unpkg.com/bpmn-js@4.0.1/dist/bpmn-modeler.development.js"></script>
+
+    <!-- needed for this example only -->
+    <script src="https://unpkg.com/jquery@3.3.1/dist/jquery.js"></script>
+
+    <!-- example styles -->
+    <style>
+        html, body, #canvas {
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .diagram-note {
+            background-color: rgba(66, 180, 21, 0.7);
+            color: White;
+            border-radius: 5px;
+            font-family: Arial;
+            font-size: 12px;
+            padding: 5px;
+            min-height: 16px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .needs-discussion:not(.djs-connection) .djs-visual > :nth-child(1) {
+            stroke: rgba(66, 180, 21, 0.7) !important; /* color elements as red */
+        }
+
+        #save-button {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas"></div>
+    <div style="display:none;">
+        <input type="hidden" value="@ViewBag.Id" name="id" id="id" />
+        @Html.ActionLink("Index", "Index", "bpm", new { Area = "proyectos" }, new { id = "baseurl" })
+        <button id="save-button">print to console</button>
+
+    </div>
+    <script src="~/Scripts/app/bpm/bpm-principal.js"></script>
+
+</body>
+</html>

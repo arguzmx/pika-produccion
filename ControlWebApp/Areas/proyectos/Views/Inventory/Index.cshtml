@@ -1,0 +1,570 @@
+﻿@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+    List<Proyecto> p = ViewBag.Proyectos as List<Proyecto>;
+    List<SitioLaboral> s = ViewBag.Sitios as List<SitioLaboral>;
+}
+
+
+    <h3>
+        Administrador de inventario
+        <small>Administra el inventario de la empresa</small>
+        @Html.AntiForgeryToken()
+        <input type="hidden" value="@P.ToStringVal()" id="acl" />
+    </h3>
+
+
+<div class="panel-container" id="mainrow">
+    <div class="panel-left">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div role="tabpanel">
+                    <!-- Nav tabs-->
+                    <ul role="tablist" class="nav nav-tabs">
+                        <li role="presentation" class="active">
+                            <a href="#home" aria-controls="home" role="tab" data-toggle="tab">Categorías</a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#search" aria-controls="search" role="tab" data-toggle="tab">Búsqueda</a>
+                        </li>
+                    </ul>
+                    <!-- Tab panes-->
+                    <div class="tab-content">
+                        <div id="home" role="tabpanel" class="tab-pane active">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12" id="mnucategories">
+                                    <div class="pull-right">
+                                        <div class="btn-group">
+                                            @if (P.Escritura)
+                                            {
+                                                <div class="btn-group mb-sm"
+                                                     data-toggle="tooltip" data-placement="top" title="Adicionar categprías y tipos">
+                                                    <button type="button" class="btn btn-default" data-toggle="dropdown">
+                                                        <i class="fa fa-plus"></i>&nbsp;&nbsp;
+                                                        <span class="caret"></span>
+                                                    </button>
+                                                    <ul role="menu" class="dropdown-menu">
+                                                        <li>
+                                                            <a href="#" id="BtnAddCategoria">Categoría</a>
+                                                        </li>
+                                                        <li class="divider"></li>
+                                                        <li>
+                                                            <a href="#" id="BtnAddTipo">Tipo</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <button type="button"
+                                                        data-toggle="tooltip" data-placement="top" title="Editar el elemento seleccionado"
+                                                        class="btn btn-default" id="BtnEditCatTipo">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                            }
+                                            @if (P.Eliminacion)
+                                            {
+                                                <button type="button"
+                                                        data-toggle="tooltip" data-placement="top" title="Eliminar el elemento seleccionado"
+                                                        class="btn btn-default" id="DelCatTipo">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+
+                                    <div id="tree"></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div id="search" role="tabpanel" class="tab-pane">
+                            <form role="form">
+
+
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Contenido</label>
+                                            <input type="text" name="Contenido" id="Contenido" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Proyecto</label>
+                                            <select name="ProyectoId" id="ProyectoId" class="form-control" onchange="UpdatePRojectStites(this)">
+                                                <option value="">Cualquiera</option>
+                                                @foreach (var item in p)
+                                                {
+                                                    <option value="@item.IdProyecto">@item.Nombre</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Asignación</label>
+                                            <select name="AsignacionId" id="AsignacionId" class="form-control">
+                                                <option value="0">Todos</option>
+                                                <option value="1">Asignados</option>
+                                                <option value="2">Sin Asignar</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12" style="display:none;">
+                                        <div class="form-group">
+                                            <label>Sitio</label>
+                                            <select name="SitioId" id="SitioId" class="form-control">
+                                                @foreach (var item in s)
+                                                {
+                                                    <option value="@item.IdSitioLaboral">@item.Nombre</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="pull-right">
+                                            <button type="button" class="mb-sm btn btn-warning" onclick="ApplyFilter()">Aplicar</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="splitter">
+    </div>
+
+    <div class="panel-right">
+
+        <div class="row">
+            <div class="col-lg-12" id="inventario">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 col-sm-12">
+                        <div style="padding-top:6px;">
+                            <span class="text-bold">Inventario&nbsp;&nbsp;</span><span class="text-bold text-warning" id="invtitle"></span>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="pull-right">
+                            <div class="btn-group">
+                                @if (P.Escritura)
+                                {
+
+                                    <div class="btn-group mb-sm"
+                                         data-toggle="tooltip" data-placement="top" title="Asigna o recupera inventarios de proyecto">
+                                        <button type="button" class="btn btn-default" data-toggle="dropdown">
+                                            <i class="fa fa-truck"></i>
+                                            <span class="caret"></span>
+                                        </button>
+                                        <ul role="menu" class="dropdown-menu">
+                                            <li>
+                                                <a href="#" id="BtnAddToProject">Asignar</a>
+                                            </li>
+                                            <li class="divider"></li>
+                                            <li>
+                                                <a href="#" id="BtnRemoveFromProject">Recuperar</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Adiciona un nuevo activo"
+                                            class="btn btn-default" id="BtnAddActivo">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Editar el activo seleccionado"
+                                            class="btn btn-default" id="BtnEditActivo">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+
+                                }
+                                @if (P.Eliminacion)
+                                {
+                                    <button type="button"
+                                            data-toggle="tooltip" data-placement="top" title="Eliminar los activos seleccionado"
+                                            class="btn btn-default" id="BtnDelActivo">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+
+                                }
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                        class="btn btn-default" id="BtnPickColumn">
+                                    <i class="fa fa-th"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="padding-top:10px;">
+                    <div id="listado" class="col-lg-12">
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "Inventory", new { Area = "proyectos" }, new { id = "baseurl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+</div>
+
+@section BodyArea {
+    <div id="moaladdcategory" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title"><i class="fa fa-folder text-warning "></i>&nbsp;&nbsp;<span id="atitle">Adicionar</span></h4>
+                </div>
+                <div class="modal-body">
+                    <form role="form">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" id="aname" placeholder="Nombre" class="form-control" />
+                            <input type="hidden" id="aid" value="0" />
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="BtnAddCategorySubmit">Crear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modalactivoinventario" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title"><i class="fa fa-barcode text-warning "></i>&nbsp;&nbsp;<span id="actitle">Adicionar</span></h4>
+                </div>
+                <div class="modal-body">
+                    <form role="form" id="frmactivo">
+                        <input type="hidden" name="Id" id="Id" value="" />
+                        <input type="hidden" name="CategoriaInventarioId" id="CategoriaInventarioId" value="" />
+                        <input type="hidden" name="TipoActivoInventarioId" id="TipoActivoInventarioId" value="" />
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label>Descripción</label>
+                                    <input type="text" id="Descripcion" name="Descripcion" placeholder="Dscripción o nombre del activo" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label>No Serie</label>
+                                    <input type="text" id="NoSerie" name="NoSerie" placeholder="Número de serie/inventario del activo" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label>Código de barras</label>
+                                    <input type="text" id="CodigoBarras" name="CodigoBarras" placeholder="Código de barras del activo" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label>Marca</label>
+                                    <input type="text" id="Marca" name="Marca" placeholder="" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label>Modelo</label>
+                                    <input type="text" id="Modelo" name="Modelo" placeholder="" class="form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                <div class="checkbox c-checkbox">
+                                    <label>
+                                        <input type="checkbox" name="Desechable" id="Desechable" />
+                                        <span class="fa fa-check"></span>Desechable
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                <div class="checkbox c-checkbox">
+                                    <label>
+                                        <input type="checkbox" name="Costeable" id="Costeable" />
+                                        <span class="fa fa-check"></span>Genera costo
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                <div class="checkbox c-checkbox">
+                                    <label>
+                                        <input type="checkbox" name="RequiereGarantia" id="RequiereGarantia" />
+                                        <span class="fa fa-check"></span>Requiere garantía
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                <div class="checkbox c-checkbox">
+                                    <label>
+                                        <input type="checkbox" name="RequiereMantenimiento" id="RequiereMantenimiento" />
+                                        <span class="fa fa-check"></span>Requiere mantenimiento
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="rengloncopias">
+                            <div class="col-lg-2 col-md-4 col-sm-4 col-lg-offset-5 col-md-offset-4 col-sm-offset-4">
+                                <div class="text-center">
+                                    <label class="text-danger">Copias</label>
+                                    <input type="number" id="Copias" name="Copias" class="form-control" value="1" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="BtnAddActivoSubmit">Crear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modalwait" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 id="wtitle" class="modal-title"><i class="fa fa-clock-o text-warning "></i>&nbsp;&nbsp;Espere...</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <div class="line-scale">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modalcolinventario" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 id="wtitle" class="modal-title"><i class="fa fa-th text-warning "></i>&nbsp;&nbsp;Seleccione las columnas a mostrar</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row" id="invcolumns">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Categoria" id="Categoria">
+                                    <span class="fa fa-check text-gray-dark"></span>Categoría
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Tipo" id="Tipo">
+                                    <span class="fa fa-check text-gray-dark"></span>Tipo
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Marca" id="Marca">
+                                    <span class="fa fa-check text-gray-dark"></span>Marca
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Modelo" id="Modelo">
+                                    <span class="fa fa-check text-gray-dark"></span>Modelo
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="NoSerie" id="NoSerie">
+                                    <span class="fa fa-check text-gray-dark"></span>No. Serie
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="CodigoBarras" id="CodigoBarras">
+                                    <span class="fa fa-check text-gray-dark"></span>Código de barras
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Descripcion" id="Descripcion">
+                                    <span class="fa fa-check text-gray-dark"></span>Descripción
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Desechable" id="Desechable">
+                                    <span class="fa fa-check text-gray-dark"></span>Desechable
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Costeable" id="Costeable">
+                                    <span class="fa fa-check text-gray-dark"></span>Costeable
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="RequiereGarantia" id="RequiereGarantia">
+                                    <span class="fa fa-check text-gray-dark"></span>Garantía
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="RequiereMantenimiento" id="RequiereMantenimiento">
+                                    <span class="fa fa-check text-gray-dark"></span>Mantenimiento
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="checkbox c-checkbox">
+                                <label>
+                                    <input type="checkbox" name="Proyecto" id="Proyecto">
+                                    <span class="fa fa-check text-gray-dark"></span>Proyecto
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="BtnSetColumns">Aplicar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modalproyectos" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 id="ptitle" class="modal-title"><i class="fa fa-truck text-warning "></i>&nbsp;&nbsp;Seleccione el proyecto</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 col-md-12">
+                            <div class="form-group">
+                                <label>Proyecto</label>
+                                <select name="SetProyectoId" id="SetProyectoId" class="form-control">
+                                    @foreach (var item in p)
+                                    {
+                                        <option value="@item.IdProyecto">@item.Nombre</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-sm-12 col-md-12">
+                            <div class="checkbox c-checkbox pull-right">
+                                <label>
+                                    <input type="checkbox" name="AssetReasignar" id="AssetReasignar">
+                                    <span class="fa fa-check text-gray-dark"></span>Reasignar de otros proyectos
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="BtnSetToProject">Asignar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/gijgo/css/gijgo.min.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/Spinkit")
+    @Styles.Render("~/bundles/LoadersCss")
+}
+@section Scripts {
+
+    @*@Scripts.Render("~/bundles/InventoryAdmin");*@
+
+
+
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="~/Vendor/gijgo/js/gijgo.js"></script>
+    <script src="~/Scripts/app/proyectos/inventory/invcrud-activos.js"></script>
+    <script src="~/Scripts/app/proyectos/inventory/invcrud-categorias.js"></script>
+    <script src="~/Scripts/app/proyectos/inventory/invcrud-tipos.js"></script>
+    <script src="~/Scripts/app/proyectos/inventory/inventory-grid.js"></script>
+    <script src="~/Scripts/app/proyectos/inventory/inventory-principal.js"></script>
+}

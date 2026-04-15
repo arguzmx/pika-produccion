@@ -1,0 +1,128 @@
+﻿@model DBModelSQL.DataModel.HistorialDefectos
+@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<Empleado> empleados = ViewBag.empleados;
+    List<DefectoEtapaLote> defectos = ViewBag.defectos;
+    List<EtapaProceso> etapas = ViewBag.etapas;
+}
+
+<h2>Defectos de producción</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <h4>Nuevo defecto de producción</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <input type="hidden" name="IdProyecto" id="IdProyecto" value="@ViewBag.IdProyecto" />
+    <input type="hidden" name="IdReportadoPor" id="IdReportadoPor" value="@ViewBag.IdReportadoPor" />
+    <input type="hidden" name="IdSitioLaboral" id="IdSitioLaboral" value="@ViewBag.IdSitioLaboral" />
+    <input type="hidden" name="IdTipoLote" id="IdTipoLote" value="@ViewBag.IdTipoLote" />
+    <input type="hidden" name="IdObjetoAsociado" id="IdObjetoAsociado" value="0" />
+
+    <div class="form-group">
+        @Html.Label("Etapa proceso", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <select name="IdEtapaProceso" id="IdEtapaProceso" class="form-control" onchange="loadTypes(this);">
+                @foreach (EtapaProceso ep in etapas)
+                {
+                    <option @(Model.IdEtapaProceso == ep.IdEtapaProceso ? "selected" : "") value="@ep.IdEtapaProceso">@ep.Etapa</option>
+
+                }
+            </select>
+            @Html.ValidationMessageFor(model => model.IdEtapaProceso, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        @Html.Label("Defectos", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <select name="DefectoEtapaLoteId" id="DefectoEtapaLoteId" class="form-control">
+                @foreach (DefectoEtapaLote d in defectos)
+                {
+                    <option  @(Model.TipoElemento.GetHashCode()==d.Id ? "selected": "") value="@d.Id">@d.TipoElemento.ToString() - @d.Nombre</option>
+
+                }
+            </select>
+            @Html.ValidationMessageFor(model => model.DefectoEtapaLoteId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Empleado", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <select name="IdEmpleado" id="IdEmpleado" class="form-control">
+                <option value="0">Asignado</option>
+                @foreach (Empleado e in empleados)
+                {
+                    <option @(Model.IdEmpleado == e.IdEmpleado ? "selected" : "") value="@e.IdEmpleado">@e.Nombre @e.Apellidos</option>
+
+                }
+            </select>
+            @Html.ValidationMessageFor(model => model.IdEmpleado, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Caja/Expediente", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.CodigoExterno, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.CodigoExterno, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            
+            <input type="submit" value="Crear" class="btn btn-default" />
+        </div>
+    </div>
+</div>
+}
+
+<div>
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.ActionLink("Regresar", "Index")
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+
+        function loadTypes(element) {
+            var id = $(element).val();
+            $.ajax({
+                type: "GET",
+                url: "ObtieneDefectos?id=" + id,
+                success: function (data) {
+                    $("#DefectoEtapaLoteId").empty();
+                    $.each(data, function (i) {
+
+                        var nombre = data[i].Nombre;
+                        switch (parseInt(data[i].TipoElemento)) {
+                            case 0:
+                                nombre = "Caja - " + nombre;
+                                break;
+
+                            case 1:
+                                nombre = "Expediente - " + nombre;
+                                break;
+
+                            case 2:
+                                nombre = "Documento - " + nombre;
+                                break;
+                        }
+
+                        $("#DefectoEtapaLoteId").append($('<option></option>').attr("value", data[i].Id).text(nombre));
+                    });
+                }
+            });
+        }
+
+    </script>
+
+}

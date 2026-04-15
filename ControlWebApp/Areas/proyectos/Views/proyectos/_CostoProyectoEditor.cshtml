@@ -1,0 +1,90 @@
+﻿@using  DBModelSQL.DataModel.Costos
+@using DBModelSQL.DataModel.Inventario
+@model  ControlViewModel.Proyectos.proyectos.CostoProyectoTableRow
+@{ 
+    List<Moneda> Monedas = (List<Moneda>)ViewBag.Monedas;
+    List<PeriodoPago> Periodos = (List<PeriodoPago>)ViewBag.Periodos;
+    string MonedaId = "MXP";
+    if (!string.IsNullOrEmpty(Model.MonedaId)) {
+        MonedaId = Model.MonedaId;
+    }
+}
+    <form role="form" id="frmCostoPry">
+        @Html.HiddenFor(x => x.Id)
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <input type="text" id="Descripcion" name="Descripcion" value="@Model.Descripcion" class="form-control" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Costo</label>
+                    <input type="number" id="Costo" name="Costo" value="@Model.Costo" class="form-control" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Cantidad</label>
+                    <input type="number" id="Cantidad" name="Cantidad" value="@Model.Cantidad" class="form-control" />
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>Moneda</label>
+                    <select name="MonedaId" id="MonedaId" class="form-control">
+                        @foreach (var item in Monedas)
+                        {
+                            <option value="@item.Id" @(MonedaId == item.Id ? "selected" : "")>@item.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                @{
+                    string Desechable = Model.Desechable ? "checked" : "";
+
+                }
+                <div class="checkbox c-checkbox">
+                    <label>
+                        <input type="checkbox" @Desechable name="Desechable" id="Desechable" />
+                        <span class="fa fa-check"></span>Consumible
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+        <hr />
+        </div>
+            <div class="row">
+
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    @{
+                        string EsRecurrente = Model.EsRecurrente ? "checked" : "";
+
+                    }
+                    <div style="padding-top:20px;" class="pull-right">
+                        <div class="checkbox c-checkbox" ">
+                            <label>
+                                <input type="checkbox" @EsRecurrente name="EsRecurrente" id="EsRecurrente" />
+                                <span class="fa fa-check"> </span>&nbsp; Recurrente
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="form-group">
+                        <label>Periodo de pago</label>
+                        <select name="PeriodoPagoId" id="PeriodoPagoId" class="form-control">
+                            @foreach (var item in Periodos)
+                            {
+                                <option value="@item.Id" @(Model.PeriodoPagoId == item.Id ? "selected" : "")>@item.Nombre</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+    </form>

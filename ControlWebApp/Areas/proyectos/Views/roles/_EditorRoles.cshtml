@@ -1,0 +1,87 @@
+﻿@using DBModelSQL.DataModel.Costos
+@{ 
+    List<Moneda> Monedas = (List<Moneda>)ViewBag.Monedas;
+    List<PeriodoPago> Periodos = (List<PeriodoPago>)ViewBag.Periodos;
+
+}
+
+<div id="modalRoles" tabindex="-1" role="dialog" aria-labelledby="modaladdremve" aria-hidden="true" class="modal fade">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h3 class="modal-title"><i class="fa fa-users  text-warning"></i>&nbsp;&nbsp;<span id="lblRoles">Adicionar</span></h3>
+            </div>
+            <div class="modal-body">
+                <form role="form" id="frmRoles">
+                    <input type="hidden" name="rolid" id="rolid" value="0" />
+                    <div class="row">
+                        <div class="col-lg-8 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label>Nombre</label>
+                                <input type="text" id="Nombre" name="Nombre" placeholder="Nombre del rol" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <div class="checkbox c-checkbox">
+                                    <br />
+                                    <label>
+                                        <input type="checkbox" name="EsSupervisor" id="EsSupervisor" />
+                                        <span class="fa fa-check"></span> Es supervisor
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="form-group">
+                                <label>Descripción</label>
+                                <textarea rows="5" id="Descripcion" name="Descripcion" placeholder="Descripción del rol" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label>Costo</label>
+                                <input type="number" id="Costo" name="Costo" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label>Moneda</label>
+                                <select name="MonedaId" id="MonedaId" class="form-control">
+                                    @foreach (var item in Monedas)
+                                    {
+                                        <option value="@item.Id">@item.Nombre</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label>Periodo de pago</label>
+                                <select name="PeriodoPagoId" id="PeriodoPagoId" class="form-control">
+                                    @foreach (var item in Periodos)
+                                    {
+                                        <option value="@item.Id">@item.Nombre</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-default">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="btnAURoles">Crear</button>
+            </div>
+        </div>
+    </div>
+</div>

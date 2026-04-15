@@ -1,0 +1,163 @@
+﻿@using DBModelSQL.DataModel
+@using ControlDefiniciones.enums;
+@{
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="block-center mt-xl wd-xl">
+    <!-- START panel-->
+    <div class="panel panel-dark panel-flat">
+        <div class="panel-heading text-center">
+            <div class="row">
+                <div class="col-lg-3 col-md-3 col-sm-3">
+                    &nbsp;
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                    <img src="~/Content/Images/LogoLogin.png" alt="Image" class="block-center img-responsive img-rounded" />
+                </div>
+                <div class="col-lg-3 col-md-3col-sm-3">
+                    &nbsp;
+                </div>
+            </div>
+
+
+            <div class="clock">
+                <div class="inside">
+                    <div class="content">
+                        <p class='days'><span id="sun">DOM</span>&nbsp;&nbsp;<span id="mon">LUN</span>&nbsp;&nbsp;<span id="tus">MAR</span>&nbsp;&nbsp;<span id="wed">MIE</span>&nbsp;&nbsp;<span id="thu">JUE</span>&nbsp;&nbsp;<span id="fri">VIE</span>&nbsp;&nbsp;<span id="sat">SAB</span></p>
+                        <p class='text'><span id='hours'></span> : <span id='min'></span> : <span id='sec'></span>&nbsp;&nbsp;<span id='time'></span></p>
+                        <p id=date>
+                            @*<span id='cal'><img src="https://i.imgur.com/DzEzjHh.png?1" alt="cal" /></span>*@
+                            <span id='cal'><i class="fa fa-calendar"></i></span>
+                            <span id='day'></span>
+                            <span id='month'></span>
+                            <span id='year'></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <p class="text-center pv">REGISTRO DE ASISTENCIA</p>
+
+            @{ ResultadoAsistencia result = ViewBag.Resultado; }
+
+            @switch (result)
+            {
+                case ResultadoAsistencia.sin_rol:
+                    <h3 class="text-success text-center">El empleado no tiene un rol asignado, contacte con el administrador.</h3>
+                    break;
+
+                case ResultadoAsistencia.sinHorario:
+                    <h4 style="color:red">El eimpleado no tiene un horario asignado, contacte con el administrador. </h4>
+                    break;
+
+                case ResultadoAsistencia.diaNoLaboral:
+                    <h3 class="text-warning text-center">El día de hoy no es laboral para el empleado.</h3>
+                    break;
+
+
+                case ResultadoAsistencia.registro_existente:
+                    <h3 class="text-warning text-center">Ya ha registrado previamente.</h3>
+                    break;
+
+
+                case ResultadoAsistencia.invalido:
+                    <h3 class="text-warning text-center">La contraseña es incorrecta.</h3>
+                    break;
+
+                case ResultadoAsistencia.error:
+                    <h4 class="text-danger text-center">Ha ocurrido un error</h4>
+                    break;
+
+                case ResultadoAsistencia.entrada:
+                    <h3 class="text-success text-center">Registro de entrada puntual</h3>
+                    break;
+                case ResultadoAsistencia.retardo:
+                    <h3 class="text-success text-center">Registro de entrada con retardo</h3>
+                    break;
+
+                case ResultadoAsistencia.salida:
+                    <h3 class="text-success text-center">Registro de salida correcto</h3>
+                    break;
+
+                case ResultadoAsistencia.noSalida:
+                    <h3 class="text-danger text-center">REgistro de salida fuera de intervalo.</h3>
+                    break;
+
+
+                default:
+                    break;
+            }
+
+
+
+            @if (result == ResultadoAsistencia.exito || result == ResultadoAsistencia.masDeUnSitio || result == ResultadoAsistencia.invalido)
+            {
+
+                     @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group has-feedback">
+                        <label>Proyecto</label>
+                        @Html.DropDownList("IdProyecto", ViewData["listaProyectos"] as SelectList, "--Seleccione Proyecto--", new { @class = "form-control" })
+                    </div>
+
+                    <div class="form-group has-feedback" id="divSitios" style="display:none;">
+                        <label>Sitio</label>
+                        <select id="IdSitioLaboral" name="IdSitioLaboral" class="form-control"></select>
+                    </div>
+                    <div class="form-group has-feedback" id="divTipo">
+                        <label>Tipo</label>
+                        <select id="Tipo" name="Tipo" class="form-control">
+                            <option value="entrada">Entrada</option>
+                            <option value="salida">Salida</option>
+                        </select>
+                    </div>
+                    <div class="form-group has-feedback">
+                        <label>Empleado</label>
+                        <select id="IdUnico" name="IdUnico" class="form-control">
+                            <option id="countEmpleados">-- Seleccione empleado--</option>
+                            <optgroup label="Empleados" id="optEmpleados"></optgroup>
+                        </select>
+                        <input type="text" class="form-control" id="BuscarNombre" onkeyup="buscarEmpleado()" placeholder="Buscar empleado.." style="display:none;" />
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <input id="password" name="password" type="password" placeholder="Password" required="required" class="form-control" />
+                        <span class="fa fa-lock form-control-feedback text-muted"></span>
+                    </div>
+
+
+                    <div class="clearfix">
+
+                    </div>
+                    <button type="button" class="btn btn-block btn-primary mt-lg" id="Login">Registrar</button>
+              
+            }
+        </div>
+        @*<button class="btn btn-block btn-info">Regresar</button>*@
+        @if (result != ResultadoAsistencia.exito && result != ResultadoAsistencia.masDeUnSitio && result != ResultadoAsistencia.invalido)
+        {
+            @Html.ActionLink("Regresar", "", new { result = ResultadoAsistencia.exito }, new { @class = "btn btn-block btn-info" })
+        }
+    </div>
+    <!-- END panel-->
+</div>
+<br /><br />
+
+      <div class="hidden">
+          @Html.ActionLink("linkAsistencia", "", "Asistencia", null, new { id = "linkAsistencia" })
+          @Html.ActionLink("linkAsistencia", "index", "Asistencia", null, new { id = "baseurl" })
+
+      </div>
+@section scripts{
+    <script src="~/Scripts/app/clock/clockScript.js"></script>
+    <script src="~/Scripts/app/publica/LoginAsistencia.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+}
+
+@section styles{
+
+    <link href="~/Content/app/clock/clockStyles.css" rel="stylesheet" />
+}

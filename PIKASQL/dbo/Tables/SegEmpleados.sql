@@ -1,0 +1,11 @@
+﻿CREATE TABLE [dbo].[SegEmpleados] (
+    [RFC]         VARCHAR (20)  NOT NULL,
+    [ID_EMPLEADO] VARCHAR (20)  NULL,
+    [CURP]        VARCHAR (20)  NULL,
+    [NOMBRE]      VARCHAR (100) NULL,
+    [APP]         VARCHAR (100) NULL,
+    [APM]         VARCHAR (100) NULL,
+    [SECCION]     VARCHAR (20)  NULL,
+    CONSTRAINT [PK_SEGEMPLEADOS] PRIMARY KEY CLUSTERED ([RFC] ASC)
+);
+

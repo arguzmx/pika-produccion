@@ -1,0 +1,46 @@
+﻿@model Angle.Models.CambioContrasena
+@{
+    ViewBag.Title = "CambiarContrasena";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@Model.NombreEmpleado</h2>
+
+<div>
+    <h4>Cambiar Contraseña</h4>
+    <hr />
+    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.IdProyecto )
+        @Html.HiddenFor(model => model.IdEmpleado )
+
+        <div class="row">
+            <div class="form-group">
+                @Html.Label("Contraseña", new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Contrasena, new { htmlAttributes = new { @class = "form-control", Type = "Password" } })
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="row">
+            <div class="form-group">
+                @Html.Label("Confirmación", new { @class = "control-label col-md-2" })
+                <div class="col-md-4">
+                    @Html.EditorFor(model => model.Confirmacion, new { htmlAttributes = new { @class = "form-control", Type = "Password" } })
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Cambiar contraseña" class="btn btn-default" /> |
+            @Html.ActionLink("Regresar", "Index")
+        </div>
+    }
+</div>
+
+

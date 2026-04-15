@@ -1,0 +1,112 @@
+﻿@model IEnumerable<DBModelSQL.DataModel.EtapaProceso>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@Html.AntiForgeryToken();
+
+<p id="labelCrear">
+    @Html.ActionLink("Crear nueva", "Create", "workflow", new { Area = "proyectos", id = @ViewBag.wfid }, new { id = "linkCrear" })
+</p>
+<div id="divCRUD" style="display:none;">
+
+</div>
+<div id="divTable">
+    <h2>Etapas del flujo de trabajo</h2>
+    <input type="hidden" id="wfid" name="wfid" value="@ViewBag.wfid" />
+    <table class="table table-condensed">
+        <thead>
+            <tr>
+                <th>
+                    &nbsp;
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Etapa)
+                </th>
+                <th>
+                    Acción a realizar
+                </th>
+                <th>
+                    Objeto aplicable
+                </th>
+                <th>
+                    Ejecutar por
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody class="js-sortable-table">
+            @foreach (var item in Model)
+            {
+                if (item.Plugin == null) {
+                    item.Plugin = new DBModelSQL.DataModel.WF.Plugin.Plugin() { ActorType = ControlDefiniciones.enums.TipoActorEtapaProceso.usuario, Id = "-", Name = "-" };
+                }
+                <tr class="js-sortable-tr">
+                    <td>
+                        <em class="fa fa-bars"></em>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Etapa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Plugin.Name)
+                    </td>
+                    <td>
+                        @switch (item.TipoObjetoAplicable)
+                        {
+                            case 0:
+                                <span>Caja</span>
+                                break;
+
+                            case 1:
+                                <span>Expediente</span>
+                                break;
+
+                            case 2:
+                                <span>Documento</span>
+                                break;
+                        }
+
+                    </td>
+                    <td>
+
+                        @switch (item.Plugin.ActorType)
+                        {
+                            case ControlDefiniciones.enums.TipoActorEtapaProceso.usuario:
+                                <span>Usuario</span>
+                                break;
+
+                            case ControlDefiniciones.enums.TipoActorEtapaProceso.sistema:
+                                <span>Sistema</span>
+                                break;
+
+
+                        }
+
+                    </td>
+                    <td>
+                        @Html.ActionLink("Editar", "Edit", new { id = item.IdEtapaProceso, wfid = @ViewBag.wfid }, new { @id = "linkEditar" }) |
+                        @Html.ActionLink("Elminar", "Delete", new { id = item.IdEtapaProceso }, new { @id = "linkBorrar" }) |
+                        @Html.ActionLink("Defectos", "Index", "DefectoEtapaLotes", new { area = "proyectos", p = item.IdEtapaProceso, l = item.IdTipoLote }, new { })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="hide">
+    @Html.ActionLink("Index", "", "workflow", null, new { id = "linkWorkflow" })
+
+</div>
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+}
+@section Scripts {
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+    @Scripts.Render("~/bundles/sortable")
+    <script src="~/Scripts/app/proyectos/workflowIndex.js"></script>
+}

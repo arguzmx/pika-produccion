@@ -1,0 +1,294 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0203DA2C-46CD-40A7-8BEC-038B241588AD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AgenteProcesamiento</RootNamespace>
+    <AssemblyName>AgenteProcesamiento</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="agente.cs" />
+    <Compile Include="Agentes\ImportadorFiscalia.cs" />
+    <Compile Include="Analisis\AnalizadorLote.cs" />
+    <Compile Include="Connected Services\RemotoAgente\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\wsagente\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="demo\DemoUnam.cs" />
+    <Compile Include="foundation\BitacoraProcesamientoCaja.cs" />
+    <Compile Include="foundation\EventoProcesamiento.cs" />
+    <Compile Include="foundation\ExpedienteDigitaizado.cs" />
+    <Compile Include="foundation\LFMetadateField.cs" />
+    <Compile Include="HistorialProceso.cs" />
+    <Compile Include="laserfiche\iLaserOps.cs" />
+    <Compile Include="laserfiche\LaserOpsV10.cs" />
+    <Compile Include="laserfiche\LaserOpsV100.cs" />
+    <Compile Include="laserfiche\LFConnectionData.cs" />
+    <Compile Include="network\FileSystem.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="DocumentProcessor100">
+      <Guid>{796BD6C2-2FAA-40C0-B3C8-C07B235CC4BD}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="LFSO100Lib">
+      <Guid>{E6829B23-17AB-4413-891F-91AC5416F438}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ActualizaIndiceExpedienteBulkResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ActualizaIndiceExpedienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ArrayOfString.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.AsignarCajaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.CajaAgente.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.CreaExpedienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.Dupla.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.EliminaIndiceExpedienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.EstableceRutaCajaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.EstablecEstadoCajaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.EtapasClienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.EtapasProcesoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ExpedienteAgente.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.FinalizarCajaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.LoginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneCajaPorCodigoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneCajasEnprocesoUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneCajasLoteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneCajasPersonalizadasResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneFormatoRutaLoteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneLotesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneProyectosResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.ObtieneRutasLoteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\AgenteProcesamiento.RemotoAgente.validaSesionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\RemotoAgente\ProcesoAgente.wsdl" />
+    <None Include="Connected Services\wsagente\agente.wsdl" />
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.ArrayOfMetadato.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.DTODocumentoTipoLote.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.ExpedienteProceso.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.FinalizarCajaAgenteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.ObtieneCajaSiguienteParaAgenteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.obtieneCajasPorEstadoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.ObtieneDocumentosLoteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.ObtieneExpedientesCajaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.ObtieneExpedientesProcesoByQueryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.obtieneExpedientesProcesoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.ObtieneMetadatodExpedienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.obtieneRutasCopiaDigitalizadoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.obtieneRutasDigitalizadoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.RutaRedLocal.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.UnidadTrabajoProcesamiento.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.UpdateExpedienteProcesoRutaIDResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.VistaResumenCajas.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\RemotoAgente\" />
+    <WCFMetadataStorage Include="Connected Services\wsagente\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsagente\AgenteProcesamiento.wsagente.VistaResumenLote.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\wsagente\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsagente\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsagente\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ControlDefiniciones\ControlDefiniciones.csproj">
+      <Project>{cd0c7106-ffeb-45f2-8823-031df8799168}</Project>
+      <Name>ControlDefiniciones</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ControlUtil\ControlUtil.csproj">
+      <Project>{0ba5f3c8-4511-4c0a-804c-233e69c836de}</Project>
+      <Name>ControlUtil</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DBModelSQL\DBModelSQL.csproj">
+      <Project>{baf9cc60-d78d-4e51-9925-3b7b168b1149}</Project>
+      <Name>DBModelSQL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\wsagente\agente.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\RemotoAgente\ProcesoAgente.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\RemotoAgente\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\RemotoAgente\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\RemotoAgente\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

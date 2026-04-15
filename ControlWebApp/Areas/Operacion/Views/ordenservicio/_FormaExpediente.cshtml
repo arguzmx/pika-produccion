@@ -1,0 +1,70 @@
+﻿@model DBModelSQL.DataModel.Expediente
+
+@{
+    bool actualiza = false;
+    if (Model.IdExpediente > 0)
+    {
+        actualiza = true;
+    }
+}
+
+@if (actualiza)
+{
+    <h3>Actualizar expediente <label class="text-danger">@Model.CodigoInterno</label></h3>
+}
+else
+{
+    <h3>Añadir Expediente</h3>
+}
+
+<hr />
+@using (Ajax.BeginForm("_FormaExpediente", new { }, new AjaxOptions
+{
+    AllowCache = false,
+    HttpMethod = "POST",
+    OnBegin = "clienteExpediente.OnBegin(clienteExpediente)",
+    OnComplete = "clienteExpediente.OnComplete(clienteExpediente)",
+    OnFailure = "clienteExpediente.OnFailure(clienteExpediente)",
+    OnSuccess = "clienteExpediente.OnSuccess(clienteExpediente)",
+    InsertionMode = InsertionMode.Replace,
+    UpdateTargetId = "contentModalOperacion"
+}, new { id = "formExpediente" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary()
+
+    <div id="partialCaja">
+        <div class="form-group">
+            <label>Código Interno</label>
+            @Html.TextBoxFor(x => x.CodigoInterno, new { @class = "form-control" })
+        </div>
+        <div class="form-group">
+            <label>Contenido</label>
+            @Html.TextAreaFor(x=>x.Contenido, new { @class = "form-control", rows = "5"})
+        </div>
+        <div class="form-group">
+            <label>Nota</label>
+            @Html.TextArea("NotaDeExpediente", ViewData["viewNotaExp"].ToString(), new { @class = "form-control", rows = "3" })
+        </div>
+        <div class="hide">
+            @Html.HiddenFor(x => x.IdExpediente)
+            @Html.HiddenFor(x => x.IdProyecto)
+            @Html.HiddenFor(x => x.IdSitioLaboral)
+            @Html.HiddenFor(x => x.IdCaja)
+
+            @Html.Hidden("NotaId")
+
+            @Html.Hidden("operacion", (string)ViewBag.operacion)
+            @Html.Hidden("Resultado", (string)ViewBag.Resultado)
+            @Html.Hidden("UltimoError", (string)ViewBag.UltimoError)
+        </div>
+        @if (actualiza)
+        {
+            <button type="submit" class="btn btn-default" id="sbtCaja" onclick="updateExpediente(event)">Actualizar</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-default" id="sbtCaja" onclick="addExpediente(event)">Añadir</button>
+        }
+    </div>
+}

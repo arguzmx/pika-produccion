@@ -1,0 +1,64 @@
+﻿@model IEnumerable<DBModelSQL.DataModel.DocumentoTipoLote>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Documentos por tipo</h2>
+
+<p>
+    @Html.ActionLink("Crear Nuevo", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Obligatorio)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CSVFormatoSalida)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CSVResolucion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CSVColor)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TipoLote.Nombre)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Nombre)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Obligatorio)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CSVFormatoSalida)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CSVResolucion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CSVColor)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TipoLote.Nombre)
+        </td>
+        <td>
+            @Html.ActionLink("Editar", "Edit", new { id=item.IdDocumentoTipoLote }) |
+            @Html.ActionLink("Detalles", "Details", new { id=item.IdDocumentoTipoLote }) |
+            @Html.ActionLink("Eliminar", "Delete", new { id=item.IdDocumentoTipoLote })
+        </td>
+    </tr>
+}
+
+</table>

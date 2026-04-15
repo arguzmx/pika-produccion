@@ -1,0 +1,142 @@
+﻿@using DBModelSQL.DataModel
+@using DBModelSQL.DataModel.Costos
+@using ControlViewModel.Comunes
+@using ControlViewModel.kpi.ConfigModels
+@model  TrackingStepGlobalConfigModel
+@{
+    string selected = "";
+
+}
+
+<div class="row">
+    <div class="col-lg-6 col-sm-6 col-md-12">
+        <div class="form-group">
+
+            <label>Metas</label>
+            <select id="SelectedMeta" name="SelectedMeta" class="form-control">
+                @foreach (var item in Model.Metas)
+                {
+                    selected = Model.Seleccion.SelectedMeta == item.IdMetaProduccion ? "selected" : "";
+
+                    <option @selected value="@item.IdMetaProduccion">@item.Nombre</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="col-lg-6 col-sm-6 col-md-12">
+        <div class="form-group">
+
+            <label>Tipos de lote</label>
+            <select id="SelectedTipoLote" name="SelectedTipoLote" class="form-control">
+                @foreach (var item in Model.TipoLote)
+                {
+                    selected = Model.Seleccion.SelectedTipoLote == item.IdTipoLote ? "selected" : "";
+
+                    <option @selected value="@item.IdTipoLote">@item.Nombre</option>
+                }
+            </select>
+        </div>
+
+    </div>
+    <div class="col-lg-6 col-sm-6 col-md-12">
+        <div class="form-group">
+
+            <label>Lotes</label>
+            <select id="Selectedlote" name="Selectedlote" class="form-control">
+                @foreach (var item in Model.Lotes)
+                {
+                    selected = Model.Seleccion.Selectedlote == item.IdLote ? "selected" : "";
+
+                    <option @selected value="@item.IdLote">@item.Nombre</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="col-lg-12 col-sm-12 col-md-12">
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-3 col-sm-3 col-md-4">
+        <div class="form-group">
+
+            <label>Color Finalizadas</label>
+            <div class="input-group colorpicker-component colorselector">
+                <input type="text" value="@Model.Seleccion.ColorFinalizado" class="form-control colorselector"  name="ColorFinalizado" id="ColorFinalizado">
+                <span class="input-group-addon">
+                    <i></i>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-3 col-md-4">
+        <div class="form-group">
+
+            <label>Color en proceso</label>
+            <div class="input-group colorpicker-component colorselector">
+                <input type="text" value="@Model.Seleccion.ColorEnProceso" class="form-control colorselector" name="ColorEnProceso" id="ColorEnProceso">
+                <span class="input-group-addon">
+                    <i></i>
+                </span>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-lg-3 col-sm-3 col-md-4">
+        <div class="form-group">
+
+            <label>Color pendientes</label>
+            <div class="input-group colorpicker-component colorselector">
+                <input type="text" value="@Model.Seleccion.ColorPendiente" class="form-control" name="ColorPendiente" id="ColorPendiente">
+                <span class="input-group-addon">
+                    <i></i>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-12 col-sm-12 col-md-12">
+        <hr />
+    </div>
+</div>
+
+
+@foreach (var ep in Model.TipoLote)
+{
+    if (ep.IdTipoLote != "0")
+    {
+
+
+
+        <div class="row">
+            <div class="col-lg-12 col-sm-12 col-md-12">
+                <label>Etapas de @ep.Nombre</label>
+            </div>
+
+
+            @foreach (var item in Model.Etapas.Where(x => x.IdTipoLote == ep.IdTipoLote).ToList())
+            {
+
+                selected = Model.Seleccion.SelectedEtapas.IndexOf(item.IdEtapaProceso) >= 0 ? "checked" : "";
+
+
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="checkbox c-checkbox">
+                        <label>
+                            <input type="checkbox" name="etapa-@item.IdEtapaProceso" @selected id="etapa-@item.IdEtapaProceso">
+                            <span class="fa fa-check text-gray-dark"></span>@item.Etapa
+                        </label>
+                    </div>
+                </div>
+            }
+            <div class="col-lg-12 col-sm-12 col-md-12">
+                <hr />
+            </div>
+        </div>
+    }
+
+}
+
+
+
+

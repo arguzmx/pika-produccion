@@ -1,0 +1,3 @@
+﻿CREATE TYPE [dbo].[tGUID]
+    FROM VARCHAR (50) NULL;
+

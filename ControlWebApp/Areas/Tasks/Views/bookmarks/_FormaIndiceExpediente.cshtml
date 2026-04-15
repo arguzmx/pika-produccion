@@ -1,0 +1,55 @@
+﻿@using DBModelSQL.DataModel
+
+@model IndiceDocumento
+
+
+@using (Ajax.BeginForm("_FormaIndiceExpediente", new { }, new AjaxOptions
+{
+    AllowCache = false,
+    HttpMethod = "POST",
+    OnBegin = "clienteIndiceExpediente.OnBegin(clienteIndiceExpediente)",
+    OnComplete = "clienteIndiceExpediente.OnComplete(clienteIndiceExpediente)",
+    OnFailure = "clienteIndiceExpediente.OnFailure(clienteIndiceExpediente)",
+    OnSuccess = "clienteIndiceExpediente.OnSuccess(clienteIndiceExpediente)",
+    InsertionMode = InsertionMode.Replace,
+    UpdateTargetId = "divFormaIndiceExpedientes"
+}, new { id = "formIndiceExpediente" }))
+{
+
+    @Html.AntiForgeryToken()
+    <div class="row">
+        <div class="form-group">
+            <label>Expediente</label> <b> &#91; @ViewBag.CodigoInternoExpediente &#93;</b>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Título</label>
+                @Html.TextBoxFor(x => x.Titulo, new{ @class = "form-control", placeholder = "Título del índice"@*, onblur = "convertTextUpperCase(this.value,this.id)"*@ })
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-group">
+                <label>Página</label>
+                @Html.TextBoxFor(x => x.Pagina, new { @class = "form-control", placeholder = "Página del índice", type = "number", min = "0", step = "1" })
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    <div style="display:none;">
+        @Html.HiddenFor(x => x.IndiceDocumentoId)
+        @Html.HiddenFor(x=>x.IdExpediente)
+        @Html.Hidden("operacion", (string)ViewBag.operacion)
+        @Html.Hidden("Resultado", (string)ViewBag.Resultado)
+        @Html.Hidden("UltimoError", (string)ViewBag.UltimoError)
+    </div>
+    @Html.ValidationSummary()
+}
+
+

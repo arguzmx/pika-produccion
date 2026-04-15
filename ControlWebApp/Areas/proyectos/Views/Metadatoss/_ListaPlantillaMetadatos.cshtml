@@ -1,0 +1,19 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<PlantillaMetadatos>
+
+
+<table id="tablePlantillaMetadatos" class="table table-bordered" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (PlantillaMetadatos t in Model)
+        {
+            <tr id="@t.IdPlantillaMetadatos">
+                <td>@t.Nombre</td>
+            </tr>
+        }
+    </tbody>
+</table>

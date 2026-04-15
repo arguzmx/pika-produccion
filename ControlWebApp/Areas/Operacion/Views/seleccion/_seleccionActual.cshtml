@@ -1,0 +1,62 @@
+﻿@using DBModelSQL.DataModel
+@model ControlViewModel.Lotes.SeleccionElementos
+@{
+    var listaExpedientes = Model.obtienExpedientesSeleccionadas("CARGA_LF", Model.IdGrupoSeleccion);
+}
+
+
+<div class="row">
+    <div class="col-lg-2">
+        <label>Selección actual</label>
+    </div>
+    <div class="col-lg-2">
+        <label>
+            Total Cajas: @Model.CajasSelecccionadas.Count
+        </label>
+    </div>
+    <div class="col-lg-2">
+        <label>
+            Total Expedientes: @Model.ExpedientesSeleccionados.Count
+        </label>
+    </div>
+    <div class="col-lg-6">
+        <div class="pull-right">
+            <a class="btn btn-info pull-right" id="btnUpdateLista">Actualizar lista</a>
+        </div>
+    </div>
+</div>
+
+
+<table class="table table-responsive">
+    <thead>
+        <tr>
+            <th>Caja</th>
+            <th>Total Expedientes</th>
+            <th>Expedientes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Caja caja in Model.CajasSelecccionadas)
+        {
+            var expedientesCaja = Model.getExpcSelecc(Model.ExpedientesSeleccionados, caja.IdCaja);
+            //var expedientesCaja = Model.obtienExpedientesSeleccionadas(caja.IdCaja);
+            string expedientes = "";
+            <tr>
+                <td>@caja.CodigoInterno</td>
+                <td>@expedientesCaja.Count</td>
+                <td>
+                    
+                    @foreach (var exp in expedientesCaja)
+                    {
+                         expedientes += exp.CodigoInterno + ", ";
+                    }
+
+                    <p>@expedientes.TrimEnd(' ').TrimEnd(',').</p>
+
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

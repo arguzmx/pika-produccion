@@ -1,0 +1,34 @@
+﻿@using ControlViewModel.Proyectos.AgentesRemotos
+@model List<ConfiguracionPluginValor>
+
+
+@using (Ajax.BeginForm("SetPluginsAgente", "RemoteAgent", new { Area = "proyectos" }, new AjaxOptions
+{
+    HttpMethod = "POST",
+    OnSuccess = "PropsUpdated",
+    OnFailure = "PropdFailed",
+}, new { id = "PliginPropsFrm" }))
+{
+    @Html.AntiForgeryToken();
+    <input type="hidden" value="@ViewBag.id" name="id" id="id" />
+    <div class="row">
+        @foreach (ConfiguracionPluginValor c in Model)
+        {
+        string id = "prop-" + c.Propiedad;
+
+
+
+        <div class="col-lg-6 col-sm-6 col-md-6">
+            <div class="form-group">
+                <label class="text-bold">@c.Descripcion</label>
+                <input type="text" class="form-control" placeholder="Introduzca un valor" id="@id" name="@id" value="@c.Valor"
+                       data-toggle="tooltip" data-placement="top" title="@Html.Raw(c.Instrucciones.Replace("\\r\\n","        ").Replace("\\t"," "))" />
+            </div>
+        </div>
+
+
+        }
+        </div>
+        }
+
+

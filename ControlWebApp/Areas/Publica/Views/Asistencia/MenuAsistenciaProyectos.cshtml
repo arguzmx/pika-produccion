@@ -1,0 +1,26 @@
+﻿@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "AsistenciaProyectos";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Proyecto proyecto = ((Proyecto)ViewBag.SelectedProject);
+    int indexAsistencia = ViewBag.SelectedTabAsistencia;
+}
+
+@Html.Partial("~/Areas/Proyectos/Views/proyectos/MenuProyectos.cshtml")
+<br />
+<div role="tabpanel">
+    <ul role="tablist" class="nav nav-tabs tabsAsistencia">
+        <li class="@(indexAsistencia == 0 ? "active" : "") tabsAsistencia" role="presentation">
+            @Html.ActionLink("Incidencias", "ReporteAsistencia", "Asistencia", new { Area = "publica", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>
+        <li class="@(indexAsistencia == 1 ? "active" : "") tabsAsistencia" role="presentation">
+            @Html.ActionLink("Detalle", "Index", "ReporteAsistencia", new { Area = "publica", IdProyecto = proyecto.IdProyecto }, new { })
+        </li>
+    </ul>
+</div>
+
+@section scripts{
+
+    <link href="~/Content/app/asistencia/tabsAsistencia.css" rel="stylesheet" />
+
+    }

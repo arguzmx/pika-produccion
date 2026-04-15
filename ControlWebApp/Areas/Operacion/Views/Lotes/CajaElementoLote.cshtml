@@ -1,0 +1,93 @@
+﻿@using DBModelSQL.DataModel
+@model IEnumerable<DBModelSQL.DataModel.VistaResumenLote>
+<hr />
+<h3>
+    <table>
+        <tr>
+            <td>Caja <b></b></td>
+            <td style="padding-left:25px;">Validados QA <b>@Model.Where(x => x.RevisadoQA == true).Count().ToString()</b></td>
+            <td style="padding-left:25px;">No Validados QA <b>@Model.Where(x => x.RevisadoQA == false).Count().ToString()</b></td>
+        </tr>
+    </table>
+</h3>
+<br />
+<h4>Validados QA</h4>
+<table class="table">
+    <tr>
+        <th>
+            Caja
+        </th>
+        <th>
+            Expediente
+        </th>
+        <th>
+            ID Expediente
+        </th>
+        <th>
+            Páginas
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model.Where(x => x.RevisadoQA == true).ToList())
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CICaja)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IndiceExpediente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CEExpediente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ConteoArchivos)
+            </td>
+            <td>
+                @*@Html.ActionLink("Editar", "Edit", new { id = item.IdLote }) |
+                    @Html.ActionLink("Detalles", "Details", new { id = item.IdLote }) |
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.IdLote }) |
+                    @Html.ActionLink("Contenido", "ElementosLote", new { id = item.IdLote })*@
+            </td>
+        </tr>
+    }
+
+</table>
+<h4>No Validados QA</h4>
+<table class="table">
+    <tr>
+        <th>
+            Caja
+        </th>
+        <th>
+            Expediente
+        </th>
+        <th>
+            ID Expediente
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model.Where(x => x.RevisadoQA == false ).ToList())
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CICaja)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IndiceExpediente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CEExpediente)
+            </td>
+            <td>
+                @*@Html.ActionLink("Editar", "Edit", new { id = item.IdLote }) |
+                    @Html.ActionLink("Detalles", "Details", new { id = item.IdLote }) |
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.IdLote }) |
+                    @Html.ActionLink("Contenido", "ElementosLote", new { id = item.IdLote })*@
+            </td>
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,233 @@
+﻿@model IEnumerable<DBModelSQL.DataModel.Lote>
+@using ControlDefiniciones.enums;
+@using DBModelSQL.DataModel
+@using ControlViewModel.Login
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<MetaProduccion> lmps = (List<MetaProduccion>)ViewBag.metas;
+    PermisosAcceso P = ViewBag.P as PermisosAcceso;
+}
+
+
+<div class="content-heading">
+    Lotes
+    <small>Administra los lotes del sistema</small>
+    @Html.AntiForgeryToken()
+</div>
+
+<div class="panel-container" id="mainrow">
+    <div class="panel-left">
+        <div class="row">
+            <div class="col-lg-12">
+                <div role="tabpanel" id="tabpanel">
+                    <!-- Nav tabs-->
+                    <ul role="tablist" class="nav nav-tabs">
+                        <li role="presentation" class="active">
+                            <a href="#panelsearch" aria-controls="panelsearch" role="tab" data-toggle="tab">Búsqueda</a>
+                        </li>
+                    </ul>
+                    <!-- Tab panes-->
+                    <div class="tab-content">
+                        <div id="panelsearch" role="tab" class="tab-pane active">
+                            <form role="form" id="frmfilter">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-left">
+                                            <button type="button" class="mb-sm btn btn-default" onclick="ClearFilter()">Limpiar</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12 col-sm-12">
+                                        <div class="pull-right">
+                                            <button type="button" class="mb-sm btn btn-warning" onclick="ApplyFilter()">Bucar</button>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Texto</label>
+                                            <input type="text" name="SContenido" id="SContenido" class="form-control" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Meta producción</label>
+                                            <select name="metaproduccionid" id="metaproduccionid" class="form-control">
+                                                <option value="">Todos</option>
+                                                @foreach (var item in lmps)
+                                                {
+                                                    <option value="@item.IdMetaProduccion">@item.Nombre</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Caja</label>
+                                            <input type="text" name="caja" id="caja" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Expediente</label>
+                                            <input type="text" name="expediente" id="expediente" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <label>Fecha de creación</label>
+                                        <div id="SFechaC" class="input-group date dtpick-date">
+                                            <input type="text" id="FechaC" name="FechaC" placeholder="" class="form-control" />
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <div class="checkbox c-checkbox">
+                                                <label>
+                                                    <input type="checkbox" name="boxEmpty" id="boxEmpty">
+                                                    <span class="fa fa-check text-gray-dark"></span>Cajas vacías
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" style="display:none;">
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="form-group">
+                                            <label>Estado</label>
+                                            <select class="form-control" name="EstadoLote" id="EstadoLote">
+                                                <option value="-1">Sin filtro</option>
+                                                <option value="@(((short)EstadoLote.listo).ToString())">Listo</option>
+                                                <option value="@(((short)EstadoLote.captura_orden_servicio).ToString())">Captura orden servicio</option>
+                                                <option value="@(((short)EstadoLote.llenado_orden_servicio).ToString())">Llenado orden servicio</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="splitter">
+
+    </div>
+    <div class="panel-right">
+        <div class="col-lg-12 col-md-12 col-sm-12" id="lotes">
+            <div class="row">
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    &nbsp;
+                </div>
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    <div class="pull-right">
+                        <div class="btn-group">
+                            @*<button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Resumen del lote"
+                                        class="btn btn-default" id="BtnResumeLote">
+                                    <i class="fa fa-list"></i>
+                                </button>
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Contenido del lote"
+                                        class="btn btn-default" id="BtnContentLote">
+                                    <i class="fa fa-folder-open-o"></i>
+                                </button>*@
+                            <button type="button"
+                                    data-toggle="tooltip" data-placement="top" title="Detalles del lote"
+                                    class="btn btn-default" id="BtnDetalleLote">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="btn-group">
+                            @if (P.Escritura)
+                            {
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Añade nuevo lote"
+                                        class="btn btn-default" id="BtnAddLote">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Editar el lote seleccionado"
+                                        class="btn btn-default" id="BtnEditLote">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                            }
+                            @if (P.Eliminacion)
+                            {
+                                <button type="button"
+                                        data-toggle="tooltip" data-placement="top" title="Eliminar los proyectos seleccionados"
+                                        class="btn btn-default" id="BtnDelLote">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            }
+                            <button type="button"
+                                    data-toggle="tooltip" data-placement="top" title="Seleccionar las columnas a mostrar"
+                                    class="btn btn-default" id="BtnPickColumn">
+                                <i class="fa fa-th"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-12" id="listaLotes">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="detalleLoteRow" style="display:none;">
+
+</div>
+
+<div class="hide">
+    @Html.ActionLink("Index", "Index", "Lotes", new { Area = "Operacion" }, new { id = "baseurl" })
+    <input type="hidden" name="pagesize" id="pagesize" value="@ViewBag.PageSize" />
+    <input type="hidden" value="@P.ToStringVal()" id="acl" />
+</div>
+
+@section BodyArea {
+    <div id="modals" class="">
+        @Html.Partial("_EditorLotes", new Lote())
+        @Html.Partial("_SelectorColumnasLotes")
+        @Html.Partial("_EditorRenombrarCaja")
+        @Html.Partial("_ModalGeneral")
+        @Html.Partial("_EditorAddExpedienteCaja")
+        @Html.Partial("_EditorAddElemtosLote")
+
+    </div>
+}
+
+@section Styles {
+    <link href="~/Vendor/sweetalert/dist/sweetalert.css" rel="stylesheet" />
+    <link href="~/Vendor/jquery-resizable/resizable.css" rel="stylesheet" />
+    @Styles.Render("~/bundles/LoadersCss")
+    @Styles.Render("~/bundles/datetimePickerCss")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/moment")
+    @Scripts.Render("~/bundles/datetimePicker")
+
+    <script src="~/Scripts/app/comunes/PluginTabla.js"></script>
+    <script src="~/Scripts/app/comunes/Ajaxer.js"></script>
+    <script src="~/Vendor/jquery-resizable/jquery-resizable.js"></script>
+    <script src="~/Vendor/sweetalert/dist/sweetalert.min.js"></script>
+
+    <script src="~/Scripts/app/operacion/Lotes/Lotes-detelle-cajas.js"></script>
+    <script src="~/Scripts/app/operacion/Lotes/Lotes-cajas-detalle.js"></script>
+    <script src="~/Scripts/app/operacion/Lotes/Lotes-cajas-expedientes.js"></script>
+
+    <script src="~/Scripts/app/operacion/Lotes/Lotes-main.js"></script>
+    <script src="~/Scripts/app/operacion/Lotes/Lotes-grid.js"></script>
+
+
+}

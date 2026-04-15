@@ -1,0 +1,10 @@
+﻿@using DBModelSQL.DataModel
+@{
+    ViewBag.Title = "Barcode";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    Empleado empleado = (Empleado)ViewBag.empleado;
+}
+
+<h2>Código de barras para @(empleado.Nombre + " " +  empleado.Apellidos) </h2>
+
+<img src=" @Url.Content( ViewBag.bcurl)" />
